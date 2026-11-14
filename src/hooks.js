@@ -1,10 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
+import { catalogEventMatchesResource, catalogResourceForKey, subscribeCatalogChanges } from './api/catalogEvents.js';
+import { apiOrigin } from './config/runtime.js';
 
-export function useResource(load, key = '') {
+export function useResource(load, key = '', resource = catalogResourceForKey(key)) {
   const [value, setValue] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [revision, setRevision] = useState(0);
+
+  useEffect(() => subscribeCatalogChanges((changed) => {
+    if (catalogEventMatchesResource(changed, resource)) setRevision((current) => current + 1);
+  }, apiOrigin), [resource]);
 
   useEffect(() => {
     const controller = new AbortController();

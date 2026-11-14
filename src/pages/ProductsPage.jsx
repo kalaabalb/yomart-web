@@ -26,8 +26,8 @@ export default function ProductsPage() {
     return () => window.clearTimeout(timer);
   }, [input, search, params, setParams]);
 
-  const categories = useResource((signal) => getCategories({ signal }), 'catalog-categories');
-  const resource = useResource((signal) => getProducts({ search, category, inStock: stockOnly ? 'true' : '' }, { signal }), `${search}|${category}|${stockOnly}`);
+  const categories = useResource((signal) => getCategories({ signal }), 'catalog-categories', 'categories');
+  const resource = useResource((signal) => getProducts({ search, category, inStock: stockOnly ? 'true' : '' }, { signal }), `${search}|${category}|${stockOnly}`, 'products');
   const products = resource.value || [];
 
   function changeCategory(value) {

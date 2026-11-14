@@ -13,7 +13,7 @@ import { deployment } from '../config/runtime.js';
 export default function ProductPage() {
   const { id = '' } = useParams();
   const { addProduct } = useCart();
-  const resource = useResource((signal) => getProduct(id, { signal }), id);
+  const resource = useResource((signal) => getProduct(id, { signal }), id, 'products');
   const product = resource.value;
   const images = [...(product?.images || [])].sort((a, b) => Number(a.image) - Number(b.image)).map((entry) => imageUrl(entry.url)).filter(Boolean);
   const [selected, setSelected] = useState(0);
