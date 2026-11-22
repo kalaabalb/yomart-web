@@ -1,26 +1,53 @@
 import { useCallback, useEffect, useState } from 'react';
+import { catalogEventMatchesResource, catalogResourceForKey, subscribeCatalogChanges } from './api/catalogEvents.js';
 
-export function useResource(load, key = '') {
+const apiOrigin = typeof __YOMART_DEPLOYMENT__ === 'undefined' ? '' : __YOMART_DEPLOYMENT__.apiOrigin;
+
+export function subscribeResourceInvalidations(resource, subscribe, invalidate) {
+  return subscribe((changed) => {
+    if (catalogEventMatchesResource(changed, resource)) invalidate();
+  });
+}
+
+export function runResourceRequest(load, { onStart, onValue, onError, onDone }) {
+  const controller = new AbortController();
+  onStart();
+  Promise.resolve()
+    .then(() => load(controller.signal))
+    .then((result) => {
+      if (!controller.signal.aborted) onValue(result);
+    })
+    .catch((failure) => {
+      if (!controller.signal.aborted && failure.name !== 'AbortError') {
+        onError(failure.message || 'Could not load this information.');
+      }
+    })
+    .finally(() => {
+      if (!controller.signal.aborted) onDone();
+    });
+  return () => controller.abort();
+}
+
+export function useResource(load, key = '', resource = catalogResourceForKey(key)) {
   const [value, setValue] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [revision, setRevision] = useState(0);
 
+  useEffect(() => subscribeResourceInvalidations(
+    resource,
+    (listener) => subscribeCatalogChanges(listener, apiOrigin),
+    () => setRevision((current) => current + 1),
+  ), [resource]);
+
   useEffect(() => {
-    const controller = new AbortController();
-    setLoading(true);
-    setError('');
-    setValue(null);
-    load(controller.signal)
-      .then((result) => setValue(result))
-      .catch((failure) => {
-        if (failure.name !== 'AbortError') setError(failure.message || 'Could not load this information.');
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-    return () => controller.abort();
-  }, [key, revision]);
+    return runResourceRequest(load, {
+      onStart: () => { setLoading(true); setError(''); setValue(null); },
+      onValue: setValue,
+      onError: setError,
+      onDone: () => setLoading(false),
+    });
+  }, [key, resource, revision]);
 
   const retry = useCallback(() => setRevision((current) => current + 1), []);
   return { value, error, loading, retry };
