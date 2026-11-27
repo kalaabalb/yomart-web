@@ -36,6 +36,7 @@ export function ProductCard({ product, index = 0 }) {
   const inventoryKnown = product.quantity !== null && product.quantity !== undefined && product.quantity !== '' && Number.isFinite(Number(product.quantity));
   const soldOut = inventoryKnown && Number(product.quantity) <= 0;
   const preview = deployment.buildEnv !== 'production';
+  const pricePending = preview || product.price === null || product.price === undefined || product.price === '';
   const name = product.name || 'Unnamed catalog item';
 
   function quickAdd() {
@@ -57,7 +58,7 @@ export function ProductCard({ product, index = 0 }) {
     <div className="product-card-copy">
       <div className="product-meta"><span>{category || 'YoMart catalog'}</span>{product.proBrandId?.name && <span>{product.proBrandId.name}</span>}</div>
       <h3>{name}</h3>
-      <div className="product-price-row"><strong>{preview ? 'Price to be confirmed' : priceLabel(price)}</strong>{!preview && percent > 0 && <del>{priceLabel(product.price)}</del>}{!preview && soldOut && <span className="out-label">Out of stock</span>}</div>
+      <div className="product-price-row"><strong>{pricePending ? 'Price to be confirmed' : priceLabel(price)}</strong>{!preview && percent > 0 && <del>{priceLabel(product.price)}</del>}{!preview && soldOut && <span className="out-label">Out of stock</span>}</div>
     </div>
     <Link className="product-card-link" to={`/products/${encodeURIComponent(id)}`} aria-label={`View ${name}`} />
   </article>;
