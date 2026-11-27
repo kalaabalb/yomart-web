@@ -46,12 +46,12 @@ export default function AuthPage() {
   const checkoutIntent = location.state?.reason === 'checkout' ||
     location.state?.from?.pathname === '/checkout' || location.state?.from === '/checkout';
   const protectedIntent = Boolean(location.state?.from);
-  return <div className="page-wrap account-page auth-page">
-    <aside className="auth-side auth-side-brand" aria-hidden="true">
+  return <div className={`page-wrap account-page auth-page auth-page-${mode}`} data-page-transition>
+    <aside className="auth-side auth-side-brand">
       <img src="/yomart_gold_mark.png" alt="" />
       <span className="eyebrow">YoMart customer account</span>
-      <h2>{mode === 'login' ? 'Welcome back.' : 'Create your account.'}</h2>
-      <p>{mode === 'login' ? 'Sign in to continue to your customer account.' : 'Register to continue with YoMart.'}</p>
+      <h2>{mode === 'login' ? 'Welcome back.' : 'A better way to browse.'}</h2>
+      <p>{mode === 'login' ? 'Sign in to continue your shopping journey.' : 'Create an account to continue with YoMart.'}</p>
       <span className="auth-side-orbit auth-side-orbit-one" />
       <span className="auth-side-orbit auth-side-orbit-two" />
     </aside>

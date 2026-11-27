@@ -1,4 +1,4 @@
-import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, ShoppingCart, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getProduct } from '../api/catalog.js';
@@ -49,12 +49,14 @@ export default function CartPage() {
     return Number.isFinite(Number(product?.price)) && Number(product.price) >= 0;
   });
 
-  if (!items.length) return <div className="page-wrap cart-page">
-    <div className="page-intro"><span className="eyebrow">Your selection</span><h1>Your cart is <em>empty.</em></h1><p>Products you add will stay in this browser until you remove them.</p></div>
-    <section className="cart-empty"><ShoppingBag size={34} /><h2>Nothing in your cart yet</h2><p>Browse the live catalog and add a product to get started.</p><Link className="button button-primary" to="/products">Browse products</Link></section>
+  if (!items.length) return <div className="page-wrap cart-page cart-page-empty" data-page-transition>
+    <section className="cart-empty" aria-labelledby="empty-cart-title">
+      <div className="cart-empty-art" aria-hidden="true"><span className="cart-empty-orbit" /><ShoppingCart size={86} strokeWidth={1.35} /></div>
+      <div className="cart-empty-copy"><span className="eyebrow">Your selection</span><h1 id="empty-cart-title">Your cart is <em>empty.</em></h1><p>Looks like you haven’t added anything yet. Browse the catalog and find something that fits your everyday.</p><Link className="button button-primary" to="/products">Start shopping <ArrowRight size={17} className="cart-empty-arrow" /></Link><small>Your cart stays on this device.</small></div>
+    </section>
   </div>;
 
-  return <div className="page-wrap cart-page">
+  return <div className="page-wrap cart-page" data-page-transition>
     <Link className="back-link" to="/products"><ArrowLeft size={16} /> Continue shopping</Link>
     <div className="page-intro"><span className="eyebrow">Your selection · {itemCount} {itemCount === 1 ? 'item' : 'items'}</span><h1>Your shopping <em>bag.</em></h1><p>Prices and stock below are refreshed from the current catalog and are not reserved.</p></div>
     {catalog.loading && <LoadingState label="Checking the live catalog" />}

@@ -40,10 +40,10 @@ export default function ProductPage() {
   const available = inventoryKnown && Number(product.quantity) > 0;
   const category = product.proCategoryId;
   const categoryId = category?._id || category?.id;
-  return <div className="product-detail page-wrap">
+  return <div className="product-detail page-wrap" data-page-transition>
     <Link className="back-link" to="/products"><ArrowLeft size={16} /> Back to catalog</Link>
     <div className="detail-layout">
-      <div className="detail-gallery">
+      <div className="detail-gallery" data-reveal>
         <div className="gallery-frame">
           <div className="detail-main-image" ref={scroller} onScroll={onGalleryScroll}>
             {images.length ? images.map((src, index) => <div className="detail-slide" key={src}><CatalogImage src={src} alt={index === 0 ? product.name : ''} loading={index === 0 ? 'eager' : 'lazy'} fallback={<div className="photo-missing"><ImageIcon size={36} /><span>Product image unavailable</span></div>} /></div>) : <div className="detail-slide"><div className="photo-missing"><ImageIcon size={36} /><span>Product image unavailable</span></div></div>}
@@ -52,7 +52,7 @@ export default function ProductPage() {
         </div>
         {images.length > 1 && <div className="detail-thumbnails">{images.map((src, index) => <button key={src} className={selected === index ? 'thumbnail is-selected' : 'thumbnail'} onClick={() => goTo(index)} aria-label={`Show product image ${index + 1}`}><CatalogImage src={src} alt="" fallback={<ImageIcon size={20} />} /></button>)}</div>}
       </div>
-      <div className="detail-copy">
+      <div className="detail-copy" data-reveal style={{ '--reveal-index': 1 }}>
         <div className="detail-kicker"><span>{category?.name || 'YoMart catalog'}</span>{product.proBrandId?.name && <><i /> <span>{product.proBrandId.name}</span></>}</div>
         <h1>{product.name}</h1>
         <div className="detail-price"><strong>{preview ? 'Price to be confirmed' : priceLabel(hasOffer ? product.offerPrice : product.price)}</strong>{!preview && hasOffer && <del>{priceLabel(product.price)}</del>}{!preview && hasOffer && <span className="save">Save {discountPercent(product)}%</span>}</div>

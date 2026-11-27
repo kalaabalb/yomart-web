@@ -64,7 +64,7 @@ export function SiteShell({ children }) {
         {user && <NavLink to="/orders">Orders</NavLink>}
         {user && <NavLink to="/account">Account</NavLink>}
         {!isHome && !isShop && <Link to="/#categories" onClick={() => setMenuOpen(false)}>Categories</Link>}
-        <Link className={isHome ? 'home-nav-brands-link' : undefined} to="/#brands" onClick={() => setMenuOpen(false)}>Brands</Link>
+        <Link className={isHome ? 'home-nav-brands-link' : undefined} to={isHome ? '/#brands' : '/collections#brands'} onClick={() => setMenuOpen(false)}>Brands</Link>
         {!user && <NavLink className={isHome ? 'home-nav-auth-link' : undefined} to="/login">Login</NavLink>}
         {!user && <NavLink className={isHome ? 'home-nav-auth-link' : undefined} to="/register">Register</NavLink>}
         {user && <button className="nav-logout" type="button" onClick={() => { logout(); setMenuOpen(false); navigate('/'); }}>Sign out <LogOut size={16} /></button>}
@@ -86,6 +86,7 @@ export function SiteShell({ children }) {
       <RetailerContacts placement="storefront_footer" className="footer-contacts" />
       <p>{deployment.buildEnv !== 'production' ? 'Preview catalogue. Prices and availability are being confirmed.' : 'Product details and availability are provided by the YoMart catalog.'}</p>
       <Link to="/products">Explore the catalog <ArrowRight size={16} /></Link>
+      <Link to="/collections">Explore collections <ArrowRight size={16} /></Link>
       <div className="footer-legal-links"><a href="/privacy-policy.html">Privacy policy</a><a href="/account-deletion.html">Account deletion</a></div>
     </footer>
   </div>;

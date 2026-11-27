@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
+
+test('collections route is API-backed and uses only published collection and product data', async () => {
+  const [routes, page] = await Promise.all([read('../src/main.jsx'), read('../src/pages/CollectionsPage.jsx')]);
+  assert.match(routes, /path="\/collections" element={<CollectionsPage \/>}/);
+  assert.match(page, /getCollections\(/);
+  assert.match(page, /getProducts\(/);
+  assert.match(page, /collection\.productIds/);
+  assert.match(page, /No collections available/);
+  assert.doesNotMatch(page, /Premium Wireless Headphones|Smart Fitness Watch|Ultra Performance Smartphone/);
+});
+
+test('authentication pages retain real login and registration flows without adding unsupported providers', async () => {
+  const page = await read('../src/pages/AuthPage.jsx');
+  assert.match(page, /loginCustomer\(/);
+  assert.match(page, /registerCustomer\(/);
+  assert.match(page, /validateLogin/);
+  assert.match(page, /validateRegistration/);
+  assert.match(page, /Visit support/);
+  assert.doesNotMatch(page, /Google|Apple|Facebook|Forgot password/);
+});
+
+test('empty cart stays empty and its action navigates to the API-backed catalog', async () => {
+  const page = await read('../src/pages/CartPage.jsx');
+  assert.match(page, /if \(!items\.length\)/);
+  assert.match(page, /Your cart is/);
+  assert.match(page, /Start shopping/);
+  assert.match(page, /to="\/products"/);
+  assert.doesNotMatch(page, /placeholderProduct|sampleProduct|mockCart/);
+});
+
+test('customer page motion respects reduced-motion preferences', async () => {
+  const styles = await read('../src/style.css');
+  assert.match(styles, /@keyframes route-arrive/);
+  assert.match(styles, /@keyframes collection-art-drift/);
+  assert.match(styles, /@keyframes cart-emblem-float/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.cart-empty-art \{ animation: none !important; \}/);
+});
