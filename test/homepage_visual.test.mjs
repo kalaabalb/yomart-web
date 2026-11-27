@@ -12,6 +12,8 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.equal(artwork.readUInt32BE(20), 941);
   assert.match(page, /Good things\./);
   assert.match(page, /Well chosen\./);
+  assert.match(page, /Clear Information/);
+  assert.match(page, /Product details shown/);
   assert.match(page, /hero-shop-button[\s\S]*?to="\/products"/);
   assert.match(page, /homepage-headphones-hero\.png/);
   assert.doesNotMatch(page, /hero-silver-arc|hero-indicators/);
@@ -33,6 +35,7 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.match(styles, /min-height: min\(610px, calc\(100svh - 214px\)\)/);
   assert.match(styles, /\.homepage \.hero-features \{[^}]*min-height: 100px/);
   assert.match(styles, /\.home-site-frame \.main-nav \.home-nav-auth-link \{ display: inline-flex; \}/);
+  assert.match(styles, /\.home-site-frame \.preview-catalog-notice \{[^}]*width: 100%; max-width: none;[^}]*background: #ededee/);
   assert.match(styles, /\.homepage \.hero-features small \{[^}]*font-size: \.72rem/);
   assert.match(styles, /\.homepage \.hero-features > div:nth-child\(3\) \{ grid-column: 1 \/ -1/);
 });

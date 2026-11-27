@@ -873,8 +873,8 @@ main > * { animation: page-enter 520ms var(--ease-emphasized) both; }
 .home-site-frame .bag-link { width: 42px; height: 44px; border: 0; border-radius: 0; }
 .home-site-frame .menu-toggle { display: none; }
 .home-site-frame .wordmark img { filter: grayscale(1) brightness(0) invert(1); }
-.home-site-frame .preview-catalog-notice { margin: 0; border: 0; border-bottom: 1px solid rgb(255 255 255 / 15%); border-radius: 0; color: #c4c5c7; background: #17181a; }
-.home-site-frame .preview-catalog-notice strong { color: #fff; }
+.home-site-frame .preview-catalog-notice { width: 100%; max-width: none; margin: 0; border: 0; border-bottom: 1px solid #c9c9cb; border-radius: 0; color: #3e3e40; background: #ededee; }
+.home-site-frame .preview-catalog-notice strong { color: #111214; }
 .homepage { color: #f7f7f8; background: #08090a; }
 .homepage .hero-wrap { position: relative; width: 100%; min-height: min(810px, calc(100svh - 150px)); margin: 0; padding: clamp(72px, 9vw, 150px) max(6.2vw, calc((100% - 1500px) / 2)) 148px; overflow: hidden; display: block; border: 0; border-radius: 0; isolation: isolate; background: #08090a; box-shadow: none; }
 .homepage .hero-artwork { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }

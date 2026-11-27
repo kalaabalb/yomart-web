@@ -32,7 +32,7 @@ export default function HomePage() {
       </div>
       <div className="hero-features" aria-label="Shopping information">
         <div><Store aria-hidden="true"/><span><strong>Wide Selection</strong><small>Across Categories</small></span></div>
-        <div><ShieldCheck aria-hidden="true"/><span><strong>Product Information</strong><small>Details shown in catalog</small></span></div>
+        <div><ShieldCheck aria-hidden="true"/><span><strong>Clear Information</strong><small>Product details shown</small></span></div>
         <div><Tag aria-hidden="true"/><span><strong>Offers</strong><small>When listed in catalog</small></span></div>
       </div>
     </section>
