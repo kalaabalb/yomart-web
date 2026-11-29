@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 test('homepage hero uses monochrome illustrative artwork and preserves real shopping routes', async () => {
   const page = await readFile(new URL('../src/pages/HomePage.jsx', import.meta.url), 'utf8');
   const shopPage = await readFile(new URL('../src/pages/ProductsPage.jsx', import.meta.url), 'utf8');
+  const cartPage = await readFile(new URL('../src/pages/CartPage.jsx', import.meta.url), 'utf8');
   const shell = await readFile(new URL('../src/components/SiteShell.jsx', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
   const artwork = await readFile(new URL('../public/homepage-headphones-hero.png', import.meta.url));
@@ -41,6 +42,8 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.doesNotMatch(shell, /Prices and availability are being confirmed\. Ordering is temporarily unavailable\./);
   assert.match(shopPage, /preview \? 'Prices to be confirmed'/);
   assert.doesNotMatch(shopPage, /Preview catalogue · Prices to be confirmed/);
+  assert.match(cartPage, /Preview mode\. Prices are to be confirmed and checkout is disabled\./);
+  assert.doesNotMatch(cartPage, /Prices and availability are being confirmed/);
   assert.match(styles, /\.preview-catalog-notice \{[^}]*background: transparent/);
   assert.match(styles, /\.homepage \.hero-artwork img \{[^}]*animation: hero-art-drift/);
   assert.match(styles, /\.homepage \.hero-features::before[^}]*animation: feature-light-sweep/);

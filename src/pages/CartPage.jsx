@@ -91,7 +91,7 @@ export default function CartPage() {
         <span className="eyebrow">Order summary</span>
         <div className="cart-summary-row"><span>Items</span><strong>{itemCount}</strong></div>
         <div className="cart-summary-row cart-subtotal"><span>{preview ? 'Catalog pricing' : 'Current catalog subtotal'}</span><strong>{preview ? 'To be confirmed' : allPricesAvailable ? priceLabel(subtotal) : 'Unavailable'}</strong></div>
-        <p>{preview ? 'This catalogue is for preview only. Prices and availability are being confirmed; ordering is temporarily unavailable.' : 'Delivery fee and final order totals are confirmed by the backend during checkout.'}</p>
+        <p>{preview ? 'Preview mode. Prices are to be confirmed and checkout is disabled.' : 'Delivery fee and final order totals are confirmed by the backend during checkout.'}</p>
         {!allProductsAvailable && <p className="cart-warning">Remove unavailable items or reconnect to refresh their details.</p>}
         {preview ? <button className="button button-primary cart-summary-button" type="button" disabled>Checkout unavailable in preview</button> : <Link className="button button-primary cart-summary-button" to="/checkout">Continue to checkout</Link>}
       </aside>
