@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 test('homepage hero uses monochrome illustrative artwork and preserves real shopping routes', async () => {
   const page = await readFile(new URL('../src/pages/HomePage.jsx', import.meta.url), 'utf8');
+  const shopPage = await readFile(new URL('../src/pages/ProductsPage.jsx', import.meta.url), 'utf8');
   const shell = await readFile(new URL('../src/components/SiteShell.jsx', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
   const artwork = await readFile(new URL('../public/homepage-headphones-hero.png', import.meta.url));
@@ -35,7 +36,16 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.match(styles, /min-height: min\(610px, calc\(100svh - 214px\)\)/);
   assert.match(styles, /\.homepage \.hero-features \{[^}]*min-height: 100px/);
   assert.match(styles, /\.home-site-frame \.main-nav \.home-nav-auth-link \{ display: inline-flex; \}/);
-  assert.match(styles, /\.home-site-frame \.preview-catalog-notice \{[^}]*width: 100%; max-width: none;[^}]*background: #ededee/);
+  assert.match(shell, /className="announcement"[\s\S]*?className="preview-catalog-notice" role="status" aria-label="Preview mode: catalog browsing only; checkout is disabled"[\s\S]*?<strong>PREVIEW MODE<\/strong>/);
+  assert.doesNotMatch(shell, /className="preview-status-wide"|className="preview-status-compact"/);
+  assert.doesNotMatch(shell, /Prices and availability are being confirmed\. Ordering is temporarily unavailable\./);
+  assert.match(shopPage, /preview \? 'Prices to be confirmed'/);
+  assert.doesNotMatch(shopPage, /Preview catalogue · Prices to be confirmed/);
+  assert.match(styles, /\.preview-catalog-notice \{[^}]*background: transparent/);
+  assert.match(styles, /\.homepage \.hero-artwork img \{[^}]*animation: hero-art-drift/);
+  assert.match(styles, /\.homepage \.hero-features::before[^}]*animation: feature-light-sweep/);
+  assert.match(styles, /\.shop-editorial-art img \{ animation: shop-art-drift/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?animation-duration: \.01ms !important/);
   assert.match(styles, /\.homepage \.hero-features small \{[^}]*font-size: \.72rem/);
   assert.match(styles, /\.homepage \.hero-features > div:nth-child\(3\) \{ grid-column: 1 \/ -1/);
 });
