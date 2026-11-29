@@ -42,6 +42,13 @@ export function resolveStorefrontTarget(env, { allowReservedTestHosts = false } 
   if (!['local', 'staging', 'production'].includes(buildEnv)) {
     throw new Error('YOMART_BUILD_ENV must be local, staging, or production.');
   }
+  const indexingFlag = env.YOMART_INDEXING_ENABLED;
+  if (indexingFlag !== undefined && !['true', 'false'].includes(indexingFlag)) {
+    throw new Error('YOMART_INDEXING_ENABLED must be true or false when set.');
+  }
+  if (buildEnv !== 'production' && indexingFlag === 'true') {
+    throw new Error('YOMART_INDEXING_ENABLED=true is valid only for production builds.');
+  }
   const allowLocal = buildEnv === 'local' && env.VITE_ALLOW_LOCAL_API === 'true';
   const originOptions = { allowLocal, allowReservedTestHosts };
   const api = parseOrigin(env.VITE_API_BASE_URL, 'VITE_API_BASE_URL', originOptions);
@@ -79,18 +86,40 @@ export function resolveStorefrontTarget(env, { allowReservedTestHosts = false } 
     if (deniedSites.has(site.origin)) throw new Error('A production site origin cannot be used for a staging build.');
   }
   if (buildEnv === 'production') {
-    const stagingApis = parseOrigins(env.YOMART_STAGING_API_ORIGINS, 'YOMART_STAGING_API_ORIGINS', { allowReservedTestHosts });
-    const stagingSites = parseOrigins(env.YOMART_STAGING_SITE_ORIGINS, 'YOMART_STAGING_SITE_ORIGINS', { allowReservedTestHosts });
+    const noStagingApi = env.YOMART_NO_STAGING_API;
+    const noStagingSite = env.YOMART_NO_STAGING_SITE;
+    if (noStagingApi !== undefined && !['true', 'false'].includes(noStagingApi)) {
+      throw new Error('YOMART_NO_STAGING_API must be true or false when set.');
+    }
+    if (noStagingSite !== undefined && !['true', 'false'].includes(noStagingSite)) {
+      throw new Error('YOMART_NO_STAGING_SITE must be true or false when set.');
+    }
+    if (noStagingApi === 'true' && typeof env.YOMART_STAGING_API_ORIGINS === 'string' && env.YOMART_STAGING_API_ORIGINS.trim()) {
+      throw new Error('YOMART_NO_STAGING_API=true cannot be combined with staging API origins.');
+    }
+    if (noStagingSite === 'true' && typeof env.YOMART_STAGING_SITE_ORIGINS === 'string' && env.YOMART_STAGING_SITE_ORIGINS.trim()) {
+      throw new Error('YOMART_NO_STAGING_SITE=true cannot be combined with staging site origins.');
+    }
+    const stagingApis = parseOrigins(env.YOMART_STAGING_API_ORIGINS, 'YOMART_STAGING_API_ORIGINS', {
+      allowEmpty: noStagingApi === 'true', allowUnset: noStagingApi === 'true', allowReservedTestHosts,
+    });
+    const stagingSites = parseOrigins(env.YOMART_STAGING_SITE_ORIGINS, 'YOMART_STAGING_SITE_ORIGINS', {
+      allowEmpty: noStagingSite === 'true', allowUnset: noStagingSite === 'true', allowReservedTestHosts,
+    });
     if (stagingApis.has(api.origin)) throw new Error('A staging API origin cannot be used for a production build.');
     if (stagingSites.has(site.origin)) throw new Error('A staging site origin cannot be used for a production build.');
     deniedApis = stagingApis;
     deniedSites = stagingSites;
+  }
+  if (buildEnv !== 'production' && (env.YOMART_NO_STAGING_API !== undefined || env.YOMART_NO_STAGING_SITE !== undefined)) {
+    throw new Error('YOMART_NO_STAGING_API and YOMART_NO_STAGING_SITE are valid only for production builds.');
   }
 
   // Keep opposite-environment origins available to the artifact validator,
   // but vite.config serializes only the three runtime values into browser code.
   return Object.freeze({
     buildEnv,
+    indexingEnabled: buildEnv === 'production' && indexingFlag === 'true',
     apiOrigin: api.origin,
     siteOrigin: site.origin,
     blockedApiOrigins: Object.freeze([...deniedApis]),
@@ -115,10 +144,10 @@ export async function validateStorefrontArtifact(outputDirectory, target) {
 
   const indexPath = path.join(outputDirectory, 'index.html');
   const indexHtml = await fs.readFile(indexPath, 'utf8');
-  if (target.buildEnv !== 'production') {
+  if (target.buildEnv !== 'production' || target.indexingEnabled !== true) {
     const directives = [...indexHtml.matchAll(/<meta\b(?=[^>]*\bname\s*=\s*['"]robots['"])[^>]*>/gi)];
     if (directives.length !== 1 || !/\bcontent\s*=\s*['"]noindex\s*,\s*nofollow\s*,\s*noarchive['"]/i.test(directives[0][0])) {
-      throw new Error('Non-production artifact must contain one noindex robots directive in index.html.');
+      throw new Error('Non-indexed artifact must contain one noindex robots directive in index.html.');
     }
     if (await fs.readFile(path.join(outputDirectory, 'robots.txt'), 'utf8') !== STAGING_ROBOTS_TXT) {
       throw new Error('Non-production robots.txt must allow crawlers to read the noindex page directive.');

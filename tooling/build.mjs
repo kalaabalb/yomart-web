@@ -32,7 +32,7 @@ try {
   const indexPath = path.join(output, 'index.html');
   let indexHtml = await fs.readFile(indexPath, 'utf8');
   if (!/<\/head\s*>/i.test(indexHtml)) throw new Error('Build artifact is missing a closing head tag.');
-  if (target.buildEnv !== 'production') {
+  if (target.buildEnv !== 'production' || !target.indexingEnabled) {
     indexHtml = indexHtml.replace(/<meta\b(?=[^>]*\bname\s*=\s*['"]robots['"])[^>]*>/gi, '');
     indexHtml = indexHtml.replace(/<\/head\s*>/i, '<meta name="robots" content="noindex,nofollow,noarchive">\n</head>');
     await fs.writeFile(path.join(output, 'robots.txt'), STAGING_ROBOTS_TXT, 'utf8');
