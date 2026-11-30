@@ -12,6 +12,11 @@ test('login validation requires an identifier and password', () => {
   assert.deepEqual(validateLogin({ identifier: 'buyer@example.com', password: 'not-empty' }), {});
 });
 
+test('login accepts a username without requiring an email while registration requires email', () => {
+  assert.deepEqual(validateLogin({ identifier: 'buyer_01', password: 'not-empty' }), {});
+  assert.equal(validateRegistration({ name: 'buyer_01', email: '', password: 'StrongPass1!', confirmPassword: 'StrongPass1!' }).email, 'Enter a valid email address.');
+});
+
 test('registration validation matches backend username, email, and password rules', () => {
   assert.deepEqual(validateRegistration({
     name: 'buyer_01',

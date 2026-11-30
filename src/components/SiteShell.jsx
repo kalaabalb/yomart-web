@@ -42,8 +42,9 @@ export function SiteShell({ children }) {
   const count = itemCount > 99 ? '99+' : itemCount;
 
   const isHome = location.pathname === '/';
-  return <div className={`site-frame${isHome ? ' home-site-frame' : ''}`}>
-    <div className="announcement">{isHome ? <span className="home-tagline">SHOP SMARTER. LIVE BETTER.</span> : <><span className="announcement-dot" aria-hidden="true" /> Explore the YoMart catalog <ArrowRight size={13} aria-hidden="true" /></>}</div>
+  const isAuth = location.pathname === '/login' || location.pathname === '/register';
+  return <div className={`site-frame${isHome ? ' home-site-frame' : ''}${isAuth ? ' auth-site-frame' : ''}`}>
+    <div className="announcement">{isHome || isAuth ? <span className="home-tagline">SHOP SMARTER. LIVE BETTER.</span> : <><span className="announcement-dot" aria-hidden="true" /> Explore the YoMart catalog <ArrowRight size={13} aria-hidden="true" /></>}</div>
     <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
       <Link className="wordmark" to="/" aria-label="YoMart home"><img src="/yomart_gold_mark.png" alt="" /><span>YoMart</span></Link>
       <nav id="main-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
@@ -71,7 +72,7 @@ export function SiteShell({ children }) {
       <Link className="bag-link" to="/cart" aria-label={`Shopping cart, ${itemCount} items`}><ShoppingBag size={20} />{itemCount > 0 && <span className="cart-count" key={itemCount}>{count}</span>}</Link>
       <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
     </header>
-    {deployment.buildEnv !== 'production' && <div className="preview-catalog-notice" role="status"><strong>Preview catalogue</strong><span>Prices and availability are being confirmed. Ordering is temporarily unavailable.</span></div>}
+    {deployment.buildEnv !== 'production' && !isAuth && <div className="preview-catalog-notice" role="status"><strong>Preview catalogue</strong><span>Prices and availability are being confirmed. Ordering is temporarily unavailable.</span></div>}
     {notice && <div className="cart-toast" role="status">{notice}</div>}
     <main className="route-stage">{children}</main>
     <footer className="site-footer">
