@@ -1,4 +1,4 @@
-import { ArrowRight, Eye, EyeOff, LifeBuoy, LockKeyhole, Mail, UserRound } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, UserRound } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { loginCustomer, registerCustomer } from '../api/customer.js';
@@ -52,9 +52,8 @@ export default function AuthPage() {
       <Link className="auth-side-wordmark" to="/" aria-label="YoMart home">
         <img src="/yomart_gold_mark.png" alt="" /><span>YoMart</span>
       </Link>
-      <div className="auth-laptop-art" aria-hidden="true"><span /></div>
+      <img className="auth-laptop-art" src="/auth-laptop-illustration.png" alt="" aria-hidden="true" />
       <div className="auth-side-copy">
-        <span className="eyebrow">Your YoMart account</span>
         <h2>{mode === 'login' ? 'Welcome Back!' : 'Join YoMart.'}</h2>
         <p>{mode === 'login' ? 'Sign in to continue your shopping journey.' : 'Create an account to continue your shopping journey.'}</p>
       </div>
@@ -66,11 +65,9 @@ export default function AuthPage() {
         <Link to="/register" state={location.state} aria-current={mode === 'register' ? 'page' : undefined}>Create Account</Link>
       </nav>
       <h1 id="auth-title" className="auth-card-heading">{mode === 'login' ? 'Sign In' : 'Create Account'}</h1>
-      <p className="auth-card-intro">{checkoutIntent
+      {(checkoutIntent || protectedIntent) && <p className="auth-card-intro">{checkoutIntent
         ? 'An account is required to place an order. Your cart is saved while you sign in or register.'
-        : protectedIntent
-          ? 'Sign in or create an account to continue to the page you requested.'
-          : mode === 'login' ? 'Sign in to continue your shopping journey.' : 'Create your YoMart customer account.'}</p>
+        : 'Sign in or create an account to continue to the page you requested.'}</p>}
       {(sessionNotice || message) && <div className="form-message form-message-error" role="alert">{message || sessionNotice}</div>}
       <form className="account-form" onSubmit={submit} noValidate>
         {mode === 'register' ? <>
@@ -88,13 +85,11 @@ export default function AuthPage() {
     </section>
 
     <aside className="auth-side auth-side-help">
-      <img className="auth-help-art" src="/homepage-headphones-hero.png" alt="" aria-hidden="true" />
+      <img className="auth-help-art" src="/auth-headphones-illustration.png" alt="" aria-hidden="true" />
       <div className="auth-help-copy">
-        <LifeBuoy size={20} aria-hidden="true" />
-        <span className="eyebrow">Customer support</span>
         <h2>Need Help?</h2>
-        <p>Find answers and view the contact options currently published by YoMart.</p>
-        <Link className="button button-ghost" to="/support">Visit Support <ArrowRight size={15} /></Link>
+        <p>Find answers to common questions and get support.</p>
+        <Link className="button button-ghost" to="/support">Visit Help Center <ArrowRight size={15} /></Link>
       </div>
     </aside>
   </div>;
