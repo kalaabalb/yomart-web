@@ -16,7 +16,10 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.match(page, /homepage-headphones-hero\.png/);
   assert.doesNotMatch(page, /hero-silver-arc|hero-indicators/);
   assert.doesNotMatch(page, /hero-float|hero-search|hero-panel/);
-  assert.match(shell, /SHOP SMARTER\. LIVE BETTER\./);
+  assert.doesNotMatch(shell, /SHOP SMARTER\. LIVE BETTER\.|preview-catalog-notice|Preview catalogue.*Prices and availability/);
+  assert.doesNotMatch(styles, /\.announcement\s*\{|\.preview-catalog-notice\s*\{/);
+  assert.match(styles, /html \{[^}]*overscroll-behavior-y: none/);
+  assert.match(styles, /body \{[^}]*overscroll-behavior-y: none/);
   for (const destination of ['Home', 'Shop', 'Categories', 'Deals', 'About', 'Contact', 'Brands', 'Login', 'Register']) {
     assert.match(shell, new RegExp(`>${destination}<`));
   }
@@ -30,7 +33,9 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.match(styles, /\.homepage \.hero-shop-button \{ min-height: 48px; margin-top: 24px/);
   assert.match(styles, /@media \(max-width: 700px\)[\s\S]*?\.homepage \.hero-artwork \{ inset: 205px/);
   assert.match(styles, /\.homepage \.hero-artwork img \{ object-position: 88% center/);
-  assert.match(styles, /min-height: min\(610px, calc\(100svh - 214px\)\)/);
+  assert.match(styles, /min-height: min\(610px, calc\(100svh - 170px\)\)/);
+  assert.match(styles, /@keyframes homepage-light-sweep/);
+  assert.match(styles, /@keyframes homepage-artwork-drift/);
   assert.match(styles, /\.homepage \.hero-features \{[^}]*min-height: 100px/);
   assert.match(styles, /\.home-site-frame \.main-nav \.home-nav-auth-link \{ display: inline-flex; \}/);
   assert.match(styles, /\.homepage \.hero-features small \{[^}]*font-size: \.72rem/);

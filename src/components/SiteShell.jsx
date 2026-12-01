@@ -5,7 +5,6 @@ import { useCart } from '../cart/CartContext.jsx';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { useRevealOnScroll } from '../hooks.js';
 import { RetailerContacts } from './RetailerContacts.jsx';
-import { deployment } from '../config/runtime.js';
 
 export function SiteShell({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -42,22 +41,23 @@ export function SiteShell({ children }) {
   const count = itemCount > 99 ? '99+' : itemCount;
 
   const isHome = location.pathname === '/';
+  const isCatalog = location.pathname === '/products';
+  const isEditorialNav = isHome || isCatalog;
   const isAuth = location.pathname === '/login' || location.pathname === '/register';
-  return <div className={`site-frame${isHome ? ' home-site-frame' : ''}${isAuth ? ' auth-site-frame' : ''}`}>
-    <div className="announcement">{isHome || isAuth ? <span className="home-tagline">SHOP SMARTER. LIVE BETTER.</span> : <><span className="announcement-dot" aria-hidden="true" /> Explore the YoMart catalog <ArrowRight size={13} aria-hidden="true" /></>}</div>
+  return <div className={`site-frame${isHome ? ' home-site-frame' : ''}${isCatalog ? ' catalog-site-frame' : ''}${isAuth ? ' auth-site-frame' : ''}`}>
     <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
       <Link className="wordmark" to="/" aria-label="YoMart home"><img src="/yomart_gold_mark.png" alt="" /><span>YoMart</span></Link>
       <nav id="main-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
         <NavLink to="/" end>Home</NavLink>
         <NavLink to="/products">Shop</NavLink>
-        {isHome && <Link to="/#categories" onClick={() => setMenuOpen(false)}>Categories</Link>}
-        {isHome && <NavLink to="/products?inStock=true">Deals</NavLink>}
-        {isHome && <Link to="/#about">About</Link>}
-        {isHome && <NavLink to="/support">Contact</NavLink>}
-        {!isHome && <NavLink to="/support">Support</NavLink>}
+        {isEditorialNav && <Link to="/#categories" onClick={() => setMenuOpen(false)}>Categories</Link>}
+        {isEditorialNav && <NavLink to="/products?inStock=true">Deals</NavLink>}
+        {isEditorialNav && <Link to="/#about">About</Link>}
+        {isEditorialNav && <NavLink to="/support">Contact</NavLink>}
+        {!isEditorialNav && <NavLink to="/support">Support</NavLink>}
         {user && <NavLink to="/orders">Orders</NavLink>}
         {user && <NavLink to="/account">Account</NavLink>}
-        {!isHome && <Link to="/#categories" onClick={() => setMenuOpen(false)}>Categories</Link>}
+        {!isEditorialNav && <Link to="/#categories" onClick={() => setMenuOpen(false)}>Categories</Link>}
         <Link className={isHome ? 'home-nav-brands-link' : undefined} to="/#brands" onClick={() => setMenuOpen(false)}>Brands</Link>
         {!user && <NavLink className={isHome ? 'home-nav-auth-link' : undefined} to="/login">Login</NavLink>}
         {!user && <NavLink className={isHome ? 'home-nav-auth-link' : undefined} to="/register">Register</NavLink>}
@@ -72,13 +72,12 @@ export function SiteShell({ children }) {
       <Link className="bag-link" to="/cart" aria-label={`Shopping cart, ${itemCount} items`}><ShoppingBag size={20} />{itemCount > 0 && <span className="cart-count" key={itemCount}>{count}</span>}</Link>
       <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
     </header>
-    {deployment.buildEnv !== 'production' && !isAuth && <div className="preview-catalog-notice" role="status"><strong>Preview catalogue</strong><span>Prices and availability are being confirmed. Ordering is temporarily unavailable.</span></div>}
     {notice && <div className="cart-toast" role="status">{notice}</div>}
     <main className="route-stage">{children}</main>
     <footer className="site-footer">
       <div className="footer-brand"><img src="/yomart_gold_mark.png" alt="" /><div><strong>YoMart</strong><span>Thoughtful finds, clearly presented.</span></div></div>
       <RetailerContacts placement="storefront_footer" className="footer-contacts" />
-      <p>{deployment.buildEnv !== 'production' ? 'Preview catalogue. Prices and availability are being confirmed.' : 'Product details and availability are provided by the YoMart catalog.'}</p>
+      <p>Browse product details from the YoMart catalog.</p>
       <Link to="/products">Explore the catalog <ArrowRight size={16} /></Link>
       <div className="footer-legal-links"><a href="/privacy-policy.html">Privacy policy</a><a href="/account-deletion.html">Account deletion</a></div>
     </footer>
