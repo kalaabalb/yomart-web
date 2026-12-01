@@ -28,7 +28,7 @@ export default function HomePage() {
         <Link className="hero-shop-button" to="/products">Shop Now <ArrowRight size={20} aria-hidden="true" /></Link>
       </div>
       <div className="hero-artwork" aria-hidden="true">
-        <img src="/homepage-headphones-hero.png" alt="" fetchPriority="high" />
+        <img src="/homepage-headphones-hero.png" alt="" fetchPriority="high" decoding="async" onLoad={(event) => event.currentTarget.classList.add('is-ready')} onError={(event) => event.currentTarget.classList.add('is-ready')} />
       </div>
       <div className="hero-features" aria-label="Shopping information">
         <div><Store aria-hidden="true"/><span><strong>Wide Selection</strong><small>Across Categories</small></span></div>

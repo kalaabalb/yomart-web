@@ -42,23 +42,24 @@ export function SiteShell({ children }) {
 
   const isHome = location.pathname === '/';
   const isCatalog = location.pathname === '/products';
-  const isEditorialNav = isHome || isCatalog;
+  const isDeals = isCatalog && new URLSearchParams(location.search).get('deals') === 'true';
+  const isShop = (isCatalog || location.pathname.startsWith('/products/')) && !isDeals;
+  const isCollections = location.pathname === '/collections';
+  const isSupport = location.pathname === '/support';
   const isAuth = location.pathname === '/login' || location.pathname === '/register';
-  return <div className={`site-frame${isHome ? ' home-site-frame' : ''}${isCatalog ? ' catalog-site-frame' : ''}${isAuth ? ' auth-site-frame' : ''}`}>
+  return <div className={`site-frame${isHome ? ' home-site-frame' : ''}${isCatalog ? ' catalog-site-frame' : ''}${isCollections ? ' collections-site-frame' : ''}${isSupport ? ' support-site-frame' : ''}${isAuth ? ' auth-site-frame' : ''}`}>
     <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
       <Link className="wordmark" to="/" aria-label="YoMart home"><img src="/yomart_gold_mark.png" alt="" /><span>YoMart</span></Link>
       <nav id="main-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
         <NavLink to="/" end>Home</NavLink>
-        <NavLink to="/products">Shop</NavLink>
-        {isEditorialNav && <Link to="/#categories" onClick={() => setMenuOpen(false)}>Categories</Link>}
-        {isEditorialNav && <NavLink to="/products?inStock=true">Deals</NavLink>}
-        {isEditorialNav && <Link to="/#about">About</Link>}
-        {isEditorialNav && <NavLink to="/support">Contact</NavLink>}
-        {!isEditorialNav && <NavLink to="/support">Support</NavLink>}
+        <Link className={isShop ? 'active' : undefined} aria-current={isShop ? 'page' : undefined} to="/products">Shop</Link>
+        <Link className={isHome && location.hash === '#categories' ? 'active' : undefined} aria-current={isHome && location.hash === '#categories' ? 'page' : undefined} to="/#categories" onClick={() => setMenuOpen(false)}>Categories</Link>
+        <Link className={isDeals ? 'active' : undefined} aria-current={isDeals ? 'page' : undefined} to="/products?deals=true">Deals</Link>
+        <Link className={isHome && location.hash === '#about' ? 'active' : undefined} aria-current={isHome && location.hash === '#about' ? 'page' : undefined} to="/#about" onClick={() => setMenuOpen(false)}>About</Link>
+        <NavLink to="/support">Contact</NavLink>
+        <Link className={isCollections ? 'active' : undefined} aria-current={isCollections ? 'page' : undefined} to="/collections">Collections</Link>
         {user && <NavLink to="/orders">Orders</NavLink>}
         {user && <NavLink to="/account">Account</NavLink>}
-        {!isEditorialNav && <Link to="/#categories" onClick={() => setMenuOpen(false)}>Categories</Link>}
-        <Link className={isHome ? 'home-nav-brands-link' : undefined} to={isHome ? '/#brands' : '/collections#brands'} onClick={() => setMenuOpen(false)}>Brands</Link>
         {!user && <NavLink className={isHome ? 'home-nav-auth-link' : undefined} to="/login">Login</NavLink>}
         {!user && <NavLink className={isHome ? 'home-nav-auth-link' : undefined} to="/register">Register</NavLink>}
         {user && <button className="nav-logout" type="button" onClick={() => { logout(); setMenuOpen(false); navigate('/'); }}>Sign out <LogOut size={16} /></button>}

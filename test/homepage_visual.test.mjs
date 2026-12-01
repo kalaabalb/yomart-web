@@ -24,9 +24,10 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.doesNotMatch(styles, /\.announcement\s*\{|\.preview-catalog-notice\s*\{/);
   assert.match(styles, /html \{[^}]*overscroll-behavior-y: none/);
   assert.match(styles, /body \{[^}]*overscroll-behavior-y: none/);
-  for (const destination of ['Home', 'Shop', 'Categories', 'Deals', 'About', 'Contact', 'Brands', 'Login', 'Register']) {
+  for (const destination of ['Home', 'Shop', 'Categories', 'Deals', 'About', 'Contact', 'Collections', 'Login', 'Register']) {
     assert.match(shell, new RegExp(`>${destination}<`));
   }
+  assert.doesNotMatch(shell, />Brands</);
   assert.match(shell, /Shopping cart, \$\{itemCount\} items/);
   assert.match(styles, /\.homepage \.hero-artwork::after[\s\S]*?linear-gradient/);
   assert.match(styles, /\.homepage \.hero-features/);
@@ -49,6 +50,8 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.doesNotMatch(cartPage, /Prices and availability are being confirmed/);
   assert.doesNotMatch(styles, /\.preview-catalog-notice\s*\{/);
   assert.match(styles, /\.homepage \.hero-artwork img \{[^}]*animation: homepage-artwork-drift/);
+  assert.match(styles, /\.homepage \.hero-artwork img \{[^}]*opacity: 0/);
+  assert.match(styles, /\.homepage \.hero-artwork img\.is-ready \{ opacity: 1/);
   assert.match(styles, /\.homepage \.hero-artwork::before[^}]*animation: homepage-light-sweep/);
   assert.match(styles, /\.catalog-hero-product \{[^}]*animation: catalog-product-float/);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?animation-duration: \.01ms !important/);

@@ -37,7 +37,8 @@ test('empty cart stays empty and its action navigates to the API-backed catalog'
 test('customer page motion respects reduced-motion preferences', async () => {
   const styles = await read('../src/style.css');
   assert.match(styles, /@keyframes page-enter/);
-  assert.match(styles, /@keyframes collection-art-drift/);
+  assert.match(styles, /@keyframes collections-card-float/);
+  assert.match(styles, /@keyframes collections-silver-drift/);
   assert.match(styles, /@keyframes cart-emblem-float/);
   assert.match(styles, /@keyframes auth-laptop-drift/);
   assert.match(styles, /@keyframes auth-headphones-drift/);
