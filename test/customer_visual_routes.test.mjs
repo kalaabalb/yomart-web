@@ -39,5 +39,10 @@ test('customer page motion respects reduced-motion preferences', async () => {
   assert.match(styles, /@keyframes page-enter/);
   assert.match(styles, /@keyframes collection-art-drift/);
   assert.match(styles, /@keyframes cart-emblem-float/);
+  assert.match(styles, /@keyframes auth-laptop-drift/);
+  assert.match(styles, /@keyframes auth-headphones-drift/);
+  assert.match(styles, /\.auth-side-brand \.auth-laptop-art \{[^}]*animation: auth-laptop-drift 9s ease-in-out infinite alternate/);
+  assert.match(styles, /\.auth-help-art \{[^}]*animation: auth-headphones-drift 8s ease-in-out infinite alternate/);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.cart-empty-art \{ animation: none !important; \}/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.auth-page \.auth-laptop-art,[\s\S]*?\.auth-page \.auth-help-art \{ animation: none !important/);
 });
