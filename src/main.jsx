@@ -13,6 +13,7 @@ import OrdersPage from './pages/OrdersPage.jsx';
 import OrderDetailsPage from './pages/OrderDetailsPage.jsx';
 import OrderConfirmationPage from './pages/OrderConfirmationPage.jsx';
 import SupportPage from './pages/SupportPage.jsx';
+import CollectionsPage from './pages/CollectionsPage.jsx';
 import { CartProvider } from './cart/CartContext.jsx';
 import { AuthProvider } from './auth/AuthContext.jsx';
 import { deployment } from './config/runtime.js';
@@ -38,6 +39,7 @@ function App() {
     <Route path="/" element={<HomePage />} />
     <Route path="/products" element={<ProductsPage />} />
     <Route path="/products/:id" element={<ProductPage />} />
+    <Route path="/collections" element={<CollectionsPage />} />
     <Route path="/support" element={<SupportPage />} />
     <Route path="/cart" element={<CartPage />} />
     <Route path="/checkout" element={protect(<CheckoutPage />)} />

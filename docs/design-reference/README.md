@@ -11,4 +11,4 @@ Expected filenames:
 - `cart-approved.png`
 - `authentication-help-approved.png`
 
-Only the homepage reference has been approved so far. Its image was included inline in the review conversation, but was not available as a local file in this workspace, so `homepage-approved.png` has not been fabricated or substituted. Add the original image at that path when it is available as a file.
+The approved Shop reference is stored as `shop-categories-approved.png`. The homepage headphone artwork is stored in `public/homepage-headphones-hero.png`; it is a hero asset, not a flattened page reference. The complete homepage reference image is not present as a standalone local file, so `homepage-approved.png` has not been fabricated or substituted.

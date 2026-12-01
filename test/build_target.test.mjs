@@ -20,6 +20,7 @@ const staging = {
 test('staging target normalizes the API origin and keeps API/site denylists separate', () => {
   assert.deepEqual(resolveTestTarget(staging), {
     buildEnv: 'staging',
+    indexingEnabled: false,
     apiOrigin: 'https://api.stage.invalid.test',
     siteOrigin: 'https://shop.stage.invalid.test',
     blockedApiOrigins: ['https://api.live.invalid.test'],
@@ -82,6 +83,63 @@ test('production requires non-empty staging API and site denylists and rejects o
   assert.throws(() => resolveTestTarget({ ...production, YOMART_STAGING_SITE_ORIGINS: 'https://*.invalid.test' }), /wildcard|placeholder/i);
   assert.throws(() => resolveTestTarget({ ...production, VITE_API_BASE_URL: 'https://api.stage.invalid.test', YOMART_EXPECTED_API_ORIGIN: 'https://api.stage.invalid.test' }), /staging API/);
   assert.throws(() => resolveTestTarget({ ...production, VITE_EXPECTED_SITE_ORIGIN: 'https://shop.stage.invalid.test' }), /staging site/);
+});
+
+test('production permits explicitly absent staging origins only with separate assertions', () => {
+  const production = {
+    YOMART_BUILD_ENV: 'production',
+    VITE_API_BASE_URL: 'https://yomart-api.onrender.com',
+    YOMART_EXPECTED_API_ORIGIN: 'https://yomart-api.onrender.com',
+    VITE_EXPECTED_SITE_ORIGIN: 'https://yomart.onrender.com',
+    YOMART_NO_STAGING_API: 'true',
+    YOMART_NO_STAGING_SITE: 'true',
+  };
+  assert.equal(resolveTestTarget(production).apiOrigin, 'https://yomart-api.onrender.com');
+  assert.equal(resolveTestTarget({ ...production, YOMART_STAGING_API_ORIGINS: '', YOMART_STAGING_SITE_ORIGINS: '' }).siteOrigin, 'https://yomart.onrender.com');
+  assert.throws(() => resolveTestTarget({ ...production, YOMART_NO_STAGING_API: undefined }), /YOMART_STAGING_API_ORIGINS/);
+  assert.throws(() => resolveTestTarget({ ...production, YOMART_NO_STAGING_SITE: undefined }), /YOMART_STAGING_SITE_ORIGINS/);
+  assert.throws(() => resolveTestTarget({ ...production, YOMART_STAGING_API_ORIGINS: 'https://stage.invalid.test' }), /cannot be combined/);
+  assert.throws(() => resolveTestTarget({ ...production, YOMART_STAGING_SITE_ORIGINS: 'https://stage.invalid.test' }), /cannot be combined/);
+  assert.throws(() => resolveTestTarget({ ...production, YOMART_NO_STAGING_API: 'yes' }), /must be true or false/);
+  assert.throws(() => resolveTestTarget({ ...production, YOMART_STAGING_API_ORIGINS: 'https://stage.invalid.test/path', YOMART_NO_STAGING_API: 'false' }), /origin|path/i);
+  assert.throws(() => resolveTestTarget({ ...production, YOMART_STAGING_API_ORIGINS: 'https://yomart-api.onrender.com', YOMART_NO_STAGING_API: 'false' }), /staging API/);
+  assert.throws(() => resolveTestTarget({ ...production, YOMART_STAGING_SITE_ORIGINS: 'https://yomart.onrender.com', YOMART_NO_STAGING_SITE: 'false' }), /staging site/);
+  assert.throws(() => resolveTestTarget({ ...production, YOMART_NO_STAGING_SITE: 'true', YOMART_BUILD_ENV: 'staging' }), /valid only for production/);
+});
+
+test('production indexing is opt-in and non-production builds cannot enable it', () => {
+  const production = {
+    YOMART_BUILD_ENV: 'production',
+    VITE_API_BASE_URL: 'https://yomart-api.onrender.com',
+    YOMART_EXPECTED_API_ORIGIN: 'https://yomart-api.onrender.com',
+    VITE_EXPECTED_SITE_ORIGIN: 'https://yomart.onrender.com',
+    YOMART_NO_STAGING_API: 'true',
+    YOMART_NO_STAGING_SITE: 'true',
+  };
+  assert.equal(resolveTestTarget(production).indexingEnabled, false);
+  assert.equal(resolveTestTarget({ ...production, YOMART_INDEXING_ENABLED: 'true' }).indexingEnabled, true);
+  assert.throws(() => resolveTestTarget({ ...staging, YOMART_INDEXING_ENABLED: 'true' }), /valid only for production/);
+  assert.throws(() => resolveTestTarget({ ...production, YOMART_INDEXING_ENABLED: 'yes' }), /must be true or false/);
+});
+
+test('production artifact is noindex by default and validates the explicit indexing opt-in', async (t) => {
+  const production = {
+    YOMART_BUILD_ENV: 'production',
+    VITE_API_BASE_URL: 'https://yomart-api.onrender.com',
+    YOMART_EXPECTED_API_ORIGIN: 'https://yomart-api.onrender.com',
+    VITE_EXPECTED_SITE_ORIGIN: 'https://yomart.onrender.com',
+    YOMART_NO_STAGING_API: 'true',
+    YOMART_NO_STAGING_SITE: 'true',
+  };
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'yomart-web-production-artifact-'));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  await fs.writeFile(path.join(directory, 'index.html'), '<html><head><meta name="robots" content="noindex,nofollow,noarchive"></head></html>');
+  await fs.writeFile(path.join(directory, 'robots.txt'), 'User-agent: *\nAllow: /\n');
+  await fs.writeFile(path.join(directory, 'app.js'), 'https://yomart-api.onrender.com https://yomart.onrender.com');
+  assert.deepEqual(await validateStorefrontArtifact(directory, resolveTestTarget(production)), { files: 3 });
+  await fs.writeFile(path.join(directory, 'index.html'), '<html><head></head></html>');
+  await assert.rejects(validateStorefrontArtifact(directory, resolveTestTarget(production)), /noindex robots directive/);
+  assert.deepEqual(await validateStorefrontArtifact(directory, resolveTestTarget({ ...production, YOMART_INDEXING_ENABLED: 'true' })), { files: 3 });
 });
 
 test('release origins reject credentials, paths, queries, fragments, loopback, wildcards, and placeholders', () => {

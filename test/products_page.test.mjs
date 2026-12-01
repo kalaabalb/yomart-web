@@ -13,7 +13,7 @@ test('shop page keeps API-backed search and category filters in accessible deskt
   assert.match(shell, /aria-label="Search products by name"/);
   assert.match(page, /const search = params\.get\('q'\)/);
   assert.match(page, /\{!preview && <label className="stock-filter"/);
-  assert.match(page, /<ProductGrid products=\{products\} \/>/);
+  assert.match(page, /<ProductGrid products=\{orderedProducts\} \/>/);
   assert.match(page, /categoryIcon\(item\.name\)/);
   assert.match(page, /aria-label="Product layout"/);
   assert.match(page, /className=\{`catalog-products \$\{viewMode\}`\}/);
@@ -22,7 +22,9 @@ test('shop page keeps API-backed search and category filters in accessible deskt
   assert.match(shell, /const isEditorialNav = isHome \|\| isCatalog/);
   for (const destination of ['Categories', 'Deals', 'About', 'Contact', 'Brands', 'Login', 'Register']) assert.match(shell, new RegExp(`>${destination}<`));
   assert.match(page, /resource\.error \? 'Catalog unavailable'/);
-  assert.doesNotMatch(page, /categoryCount|reviewCount|rating|Sort by:/i);
+  assert.match(page, /Sort products/);
+  assert.match(page, /setStockOnly\(!preview && params\.get\('inStock'\) === 'true'\)/);
+  assert.doesNotMatch(page, /categoryCount|reviewCount|rating/);
   assert.match(styles, /\.catalog-content \{[^}]*grid-template-columns: minmax\(270px, 320px\)/);
   assert.match(styles, /\.catalog-site-frame \.main-nav a \{[^}]*white-space: nowrap/);
   assert.match(styles, /@media \(max-width: 1350px\) and \(min-width: 901px\)[\s\S]*?\.catalog-site-frame \.header-search \{ flex-basis: 190px/);
@@ -38,7 +40,7 @@ test('shop page keeps API-backed search and category filters in accessible deskt
 
 test('shared product cards retain preview price and ordering restrictions with real detail links', async () => {
   const cards = await readFile(new URL('../src/components/CatalogCards.jsx', import.meta.url), 'utf8');
-  assert.match(cards, /preview \? 'Price to be confirmed' : priceLabel\(price\)/);
+  assert.match(cards, /pricePending \? 'Price to be confirmed' : priceLabel\(price\)/);
   assert.match(cards, /!preview && !soldOut && <button[^>]*className=\{added \? 'quick-add is-added' : 'quick-add'\}/);
   assert.match(cards, /to=\{`\/products\/\$\{encodeURIComponent\(id\)\}`\}/);
 });

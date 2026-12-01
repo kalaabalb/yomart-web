@@ -9,6 +9,12 @@ React customer storefront for the YoMart marketplace.
 - The static site remains a staging/noindex preview build; the API it calls is the production API.
 - Live desktop/mobile screenshots and direct-route smoke checks run in GitHub Actions.
 
+### Production build origin separation
+
+Builds use explicit `YOMART_BUILD_ENV`, `VITE_API_BASE_URL`, `YOMART_EXPECTED_API_ORIGIN`, and `VITE_EXPECTED_SITE_ORIGIN` values. When no separate staging deployment exists, a production build may use `YOMART_NO_STAGING_API=true` and `YOMART_NO_STAGING_SITE=true` with the respective staging-origin lists unset or empty. These are explicit production-only assertions; they cannot accompany non-empty staging-origin lists. Without an assertion, each staging list remains required and strictly validated. Any configured list is checked for exact-origin overlap with the target. For a local production build check against the currently intended temporary domains, set `YOMART_BUILD_ENV=production`, `VITE_API_BASE_URL=https://yomart-api.onrender.com`, `YOMART_EXPECTED_API_ORIGIN=https://yomart-api.onrender.com`, `VITE_EXPECTED_SITE_ORIGIN=https://yomart.onrender.com`, and both no-staging assertions. This does not deploy or approve indexing or sales.
+
+Production builds remain `noindex` unless `YOMART_INDEXING_ENABLED=true` is explicitly supplied. Do not enable indexing until owner-approved real inventory exists and the static catalog SEO work (route-specific crawlable pages, canonical metadata, and catalog sitemap generation) is complete. Staging/local builds reject the indexing opt-in and remain `noindex`.
+
 ## Preview catalogue behavior
 
 The active API database has 8 active synthetic review products. Prices and stock are not owner-approved retail offers.

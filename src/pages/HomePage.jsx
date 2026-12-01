@@ -32,7 +32,7 @@ export default function HomePage() {
       </div>
       <div className="hero-features" aria-label="Shopping information">
         <div><Store aria-hidden="true"/><span><strong>Wide Selection</strong><small>Across Categories</small></span></div>
-        <div><ShieldCheck aria-hidden="true"/><span><strong>Product Information</strong><small>Details shown in catalog</small></span></div>
+        <div><ShieldCheck aria-hidden="true"/><span><strong>Clear Information</strong><small>Product details shown</small></span></div>
         <div><Tag aria-hidden="true"/><span><strong>Offers</strong><small>When listed in catalog</small></span></div>
       </div>
     </section>
@@ -48,7 +48,7 @@ export default function HomePage() {
     </section>
 
     {(collections.loading || collections.error || collections.value?.length > 0) && <section className="content-section collection-section">
-      <div className="section-heading" data-reveal><div><span className="eyebrow">Curated</span><h2>Collections</h2></div><span className="muted-note">{preview ? 'Preview catalogue' : 'Selected from the live catalog'}</span></div>
+      <div className="section-heading" data-reveal><div><span className="eyebrow">Curated</span><h2>Collections</h2></div><Link className="text-link" to="/collections">Explore all collections <ArrowRight size={16} /></Link></div>
       {collections.loading ? <ProductSkeletons count={3} /> : collections.error ? <ErrorState message={collections.error} onRetry={collections.retry} /> : <div className="collection-list">{collections.value.slice(0, 3).map((collection, index) => {
         const items = (collection.productIds || []).map((item) => productsById.get(String(item?._id || item))).filter(Boolean).slice(0, 3);
         return <article className={`collection-card collection-tone-${index + 1}`} data-reveal style={{ '--reveal-index': index }} key={collection._id || collection.id}>

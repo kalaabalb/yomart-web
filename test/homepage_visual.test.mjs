@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises';
 
 test('homepage hero uses monochrome illustrative artwork and preserves real shopping routes', async () => {
   const page = await readFile(new URL('../src/pages/HomePage.jsx', import.meta.url), 'utf8');
+  const cards = await readFile(new URL('../src/components/CatalogCards.jsx', import.meta.url), 'utf8');
+  const cartPage = await readFile(new URL('../src/pages/CartPage.jsx', import.meta.url), 'utf8');
   const shell = await readFile(new URL('../src/components/SiteShell.jsx', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
   const artwork = await readFile(new URL('../public/homepage-headphones-hero.png', import.meta.url));
@@ -12,6 +14,8 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.equal(artwork.readUInt32BE(20), 941);
   assert.match(page, /Good things\./);
   assert.match(page, /Well chosen\./);
+  assert.match(page, /Clear Information/);
+  assert.match(page, /Product details shown/);
   assert.match(page, /hero-shop-button[\s\S]*?to="\/products"/);
   assert.match(page, /homepage-headphones-hero\.png/);
   assert.doesNotMatch(page, /hero-silver-arc|hero-indicators/);
@@ -38,6 +42,16 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.match(styles, /@keyframes homepage-artwork-drift/);
   assert.match(styles, /\.homepage \.hero-features \{[^}]*min-height: 100px/);
   assert.match(styles, /\.home-site-frame \.main-nav \.home-nav-auth-link \{ display: inline-flex; \}/);
+  assert.doesNotMatch(shell, /className="announcement"|preview-catalog-notice|preview-status-wide|preview-status-compact/);
+  assert.doesNotMatch(shell, /Prices and availability are being confirmed\. Ordering is temporarily unavailable\./);
+  assert.match(cards, /pricePending \? 'Price to be confirmed'/);
+  assert.match(cartPage, /Preview mode\. Prices are to be confirmed and checkout is disabled\./);
+  assert.doesNotMatch(cartPage, /Prices and availability are being confirmed/);
+  assert.doesNotMatch(styles, /\.preview-catalog-notice\s*\{/);
+  assert.match(styles, /\.homepage \.hero-artwork img \{[^}]*animation: homepage-artwork-drift/);
+  assert.match(styles, /\.homepage \.hero-artwork::before[^}]*animation: homepage-light-sweep/);
+  assert.match(styles, /\.catalog-hero-product \{[^}]*animation: catalog-product-float/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?animation-duration: \.01ms !important/);
   assert.match(styles, /\.homepage \.hero-features small \{[^}]*font-size: \.72rem/);
   assert.match(styles, /\.homepage \.hero-features > div:nth-child\(3\) \{ grid-column: 1 \/ -1/);
 });
