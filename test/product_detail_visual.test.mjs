@@ -11,6 +11,11 @@ test('product detail uses real API data and renders the editorial gallery and in
   assert.match(page, /detail-breadcrumb/);
   assert.match(page, /detail-thumbnails/);
   assert.match(page, /aria-pressed=\{selected === index\}/);
+  assert.match(page, /role="tablist"/);
+  assert.match(page, /role="tabpanel"/);
+  assert.match(page, /setActiveInfoTab\('information'\)/);
+  assert.match(page, /function moveInfoTab\(event\)/);
+  assert.match(page, /event\.key === 'ArrowRight'/);
   assert.match(page, /Price to be confirmed/);
   assert.match(page, /This item is currently unavailable in preview mode/);
   assert.match(page, /disabled=\{preview \|\|/);
