@@ -78,8 +78,8 @@ export function CategoryPill({ category, index = 0 }) {
 
 export function BrandMark({ brand }) {
   const logo = imageUrl(brand.logoUrl);
-  return <div className="brand-mark" title={brand.name}>
-    <CatalogImage src={logo} alt="" loading="lazy" fallback={<span>{brand.name?.slice(0, 1)?.toUpperCase() || '•'}</span>} />
+  return <div className={`brand-mark${logo ? ' has-logo' : ' no-logo'}`} title={brand.name}>
+    <CatalogImage className="brand-mark-image" src={logo} alt="" loading="lazy" decoding="async" fallback={<span className="brand-mark-fallback">{brand.name?.slice(0, 1)?.toUpperCase() || '•'}</span>} />
     <small>{brand.name}</small>
   </div>;
 }

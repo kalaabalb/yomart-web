@@ -10,9 +10,9 @@ import { deployment } from '../config/runtime.js';
 
 export default function CollectionsPage() {
   const [showAllBrands, setShowAllBrands] = useState(false);
-  const collections = useResource((signal) => getCollections({ signal }), 'collections-page', 'collections');
-  const products = useResource((signal) => getProducts({}, { signal }), 'collections-products', 'products');
-  const brands = useResource((signal) => getBrands({ signal }), 'collections-brands', 'brands');
+  const collections = useResource((signal) => getCollections({ signal }), 'catalog-collections', 'collections');
+  const products = useResource((signal) => getProducts({}, { signal }), '||false', 'products');
+  const brands = useResource((signal) => getBrands({ signal }), 'catalog-brands', 'brands');
   const productById = new Map((products.value || []).map((item) => [productId(item), item]));
   const collectionsArtProducts = useMemo(() => {
     const eligible = new Map();

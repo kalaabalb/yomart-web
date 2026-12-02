@@ -14,6 +14,21 @@ test('collections route is API-backed and uses only published collection and pro
   assert.doesNotMatch(page, /Premium Wireless Headphones|Smart Fitness Watch|Ultra Performance Smartphone/);
 });
 
+test('catalog presentation prefers uploaded brand logos and uses horizontally scrollable whole-card collection rails', async () => {
+  const [cards, pages, styles] = await Promise.all([
+    read('../src/components/CatalogCards.jsx'),
+    read('../src/pages/CollectionsPage.jsx'),
+    read('../src/style.css'),
+  ]);
+  assert.match(cards, /imageUrl\(brand\.logoUrl\)/);
+  assert.match(cards, /brand-mark-fallback/);
+  assert.match(pages, /className="collections-editorial-grid"/);
+  assert.match(styles, /\.collections-editorial-grid \{ display: flex; overflow-x: auto/);
+  assert.match(styles, /\.collection-editorial-card:hover[^}]*transform: translateY\(-5px\) scale\(1\.012\)/);
+  assert.match(styles, /\.collection-editorial-card:hover \.collection-editorial-image img \{ transform: none/);
+  assert.match(styles, /\.homepage \.category-pill:hover[^}]*transform: translateY\(-5px\)/);
+});
+
 test('authentication pages retain real login and registration flows without adding unsupported providers', async () => {
   const page = await read('../src/pages/AuthPage.jsx');
   assert.match(page, /loginCustomer\(/);

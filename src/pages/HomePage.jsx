@@ -7,16 +7,16 @@ import { deployment } from '../config/runtime.js';
 import { BrandMark, CatalogImage, CategoryPill, ProductGrid } from '../components/CatalogCards.jsx';
 import { CategorySkeletons, EmptyState, ErrorState, ProductSkeletons } from '../components/States.jsx';
 
-function useCatalogData(name, loader) {
-  return useResource(loader, name);
+function useCatalogData(key, loader, resource) {
+  return useResource(loader, key, resource);
 }
 
 export default function HomePage() {
   const preview = deployment.buildEnv !== 'production';
-  const products = useCatalogData('home-products', (signal) => getProducts({}, { signal }));
-  const categories = useCatalogData('home-categories', (signal) => getCategories({ signal }));
-  const brands = useCatalogData('home-brands', (signal) => getBrands({ signal }));
-  const collections = useCatalogData('home-collections', (signal) => getCollections({ signal }));
+  const products = useCatalogData('||false', (signal) => getProducts({}, { signal }), 'products');
+  const categories = useCatalogData('catalog-categories', (signal) => getCategories({ signal }), 'categories');
+  const brands = useCatalogData('catalog-brands', (signal) => getBrands({ signal }), 'brands');
+  const collections = useCatalogData('catalog-collections', (signal) => getCollections({ signal }), 'collections');
   const productList = products.value || [];
   const productsById = new Map(productList.map((product) => [productId(product), product]));
 

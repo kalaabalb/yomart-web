@@ -70,7 +70,7 @@ test('useResource invalidates only matching topics and refreshes on resync', asy
   let requests = 0;
   const load = async () => `result-${++requests}`;
   let tree;
-  await act(async () => { tree = TestRenderer.create(React.createElement(ResourceView, { load, resource: 'products' })); await flush(); });
+  await act(async () => { tree = TestRenderer.create(React.createElement(ResourceView, { load, resource: 'products', resourceKey: 'event-invalidation-case' })); await flush(); });
   assert.equal(requests, 1);
   const source = FakeEventSource.instances[0];
   source.emit('catalog.changed', JSON.stringify({ resources: ['categories'] }), 'instance:1');
@@ -122,6 +122,39 @@ test('changing only the resource reloads with the new loader, aborts the old req
   await act(async () => tree.unmount());
 });
 
+test('catalog data survives route-style remounts and matching events refresh without clearing the visible value', async () => {
+  FakeEventSource.instances = [];
+  browserWindow.handlers.clear();
+  browserDocument.handlers.clear();
+  browserWindow.timers.clear();
+  const resourceKey = 'cache-navigation-stale-while-revalidate';
+  let requests = 0;
+  let finishRefresh;
+  const load = () => {
+    requests += 1;
+    if (requests === 1) return Promise.resolve('catalog-v1');
+    return new Promise((resolve) => { finishRefresh = resolve; });
+  };
+  let tree;
+  await act(async () => { tree = TestRenderer.create(React.createElement(ResourceView, { load, resource: 'products', resourceKey })); await flush(); });
+  assert.equal(view(tree).props.value, 'catalog-v1');
+  await act(async () => tree.unmount());
+
+  await act(async () => { tree = TestRenderer.create(React.createElement(ResourceView, { load, resource: 'products', resourceKey })); await flush(); });
+  assert.equal(requests, 1, 'returning to a recently visited page reuses its cached API result');
+  assert.equal(view(tree).props.value, 'catalog-v1');
+  const source = FakeEventSource.instances.at(-1);
+  source.emit('catalog.changed', JSON.stringify({ resources: ['products'] }), 'cache:refresh');
+  await act(async () => { await flush(); });
+  assert.equal(requests, 2);
+  assert.equal(view(tree).props.value, 'catalog-v1', 'stale data stays visible while revalidation is pending');
+  assert.equal(view(tree).props.loading, false);
+  finishRefresh('catalog-v2');
+  await act(async () => { await flush(); });
+  assert.equal(view(tree).props.value, 'catalog-v2');
+  await act(async () => tree.unmount());
+});
+
 test('two React subscribers share a stream; removing one preserves the other and final cleanup clears all resources', async () => {
   FakeEventSource.instances = [];
   browserWindow.handlers.clear();
@@ -131,8 +164,8 @@ test('two React subscribers share a stream; removing one preserves the other and
   let secondLoads = 0;
   function TwoViews({ showFirst = true }) {
     return React.createElement(React.Fragment, null,
-      showFirst && React.createElement(ResourceView, { key: 'first', name: 'first', resource: 'products', load: async () => `first-${++firstLoads}` }),
-      React.createElement(ResourceView, { key: 'second', name: 'second', resource: 'products', load: async () => `second-${++secondLoads}` }));
+      showFirst && React.createElement(ResourceView, { key: 'first', name: 'first', resource: 'products', resourceKey: 'shared-subscribers-case', load: async () => `first-${++firstLoads}` }),
+      React.createElement(ResourceView, { key: 'second', name: 'second', resource: 'products', resourceKey: 'shared-subscribers-case', load: async () => `second-${++secondLoads}` }));
   }
   let tree;
   await act(async () => { tree = TestRenderer.create(React.createElement(TwoViews)); await flush(); });
@@ -147,7 +180,7 @@ test('two React subscribers share a stream; removing one preserves the other and
   source.emit('catalog.changed', JSON.stringify({ resources: ['products'] }), 'instance:shared');
   await act(async () => { await flush(); });
   assert.equal(firstLoads, firstAfterUnmount);
-  assert.equal(secondLoads, 2);
+  assert.equal(secondLoads, 1, 'the shared cache prevents a duplicate load during the invalidation');
 
   source.onerror();
   assert.equal(browserWindow.timers.size, 1);
@@ -166,7 +199,7 @@ test('StrictMode-style mount, cleanup, and repeated subscription cycles leave no
   for (let cycle = 0; cycle < 3; cycle += 1) {
     let tree;
     await act(async () => { tree = TestRenderer.create(React.createElement(React.StrictMode, null,
-      React.createElement(ResourceView, { resource: 'products', load: async () => cycle }))); await flush(); });
+      React.createElement(ResourceView, { resource: 'products', resourceKey: `strict-mode-cycle-${cycle}`, load: async () => cycle }))); await flush(); });
     const active = FakeEventSource.instances.at(-1);
     active.onerror();
     assert.equal(browserWindow.timers.size, 1);
