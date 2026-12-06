@@ -45,6 +45,30 @@ test('shop page keeps API-backed search and category filters in accessible deskt
   assert.match(styles, /@keyframes catalog-product-float/);
 });
 
+test('shop presentation follows the approved editorial composition without inventing catalog details', async () => {
+  const page = await readFile(new URL('../src/pages/ProductsPage.jsx', import.meta.url), 'utf8');
+  const shell = await readFile(new URL('../src/components/SiteShell.jsx', import.meta.url), 'utf8');
+  const styles = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
+
+  assert.match(shell, /isShopIndex && <div className="catalog-topline"><span>SHOP SMARTER\. LIVE BETTER\.<\/span><\/div>/);
+  assert.match(shell, /isShopIndex \? <Search size=\{16\} aria-hidden="true" \/> : <ArrowRight size=\{16\} \/>/);
+  assert.match(shell, /shop-index-site-frame/);
+  assert.match(page, /loading="eager" fetchPriority="high"/);
+  assert.match(page, /Discover premium products, handpicked for you\./);
+  assert.match(page, /catalog-sidebar-callout" to=\{heroProduct \?/);
+  assert.match(page, /<CatalogImage src=\{imageUrl\(heroImage\)\}/);
+  assert.match(page, /heroProduct\?\.name \|\| 'Browse the catalog'/);
+  assert.doesNotMatch(page, /247 products|\b124\b|\b96\b|categoryCount|productCount/);
+  assert.match(styles, /\.catalog-hero-product \{ position: absolute; top: 0; right: 18%; width: auto; height: 210%/);
+  assert.match(styles, /\.catalog-hero-product \{ top: 0; right: -34%; height: 250%/);
+  assert.match(styles, /\.catalog-products \.product-grid \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(styles, /\.catalog-category-list button svg \{ width: 27px; height: 27px/);
+  assert.match(styles, /\.catalog-sidebar-callout-art/);
+  assert.match(styles, /\.shop-index-site-frame \.main-nav \{ flex: 1 1 auto; justify-content: center/);
+  assert.match(styles, /\.shop-index-site-frame \.catalog-topline/);
+  assert.match(styles, /\.shop-index-site-frame \.main-nav\.is-open \{ display: flex; \}/);
+});
+
 test('shared product cards retain preview price and ordering restrictions with real detail links', async () => {
   const cards = await readFile(new URL('../src/components/CatalogCards.jsx', import.meta.url), 'utf8');
   assert.match(cards, /pricePending \? 'Price to be confirmed' : priceLabel\(price\)/);

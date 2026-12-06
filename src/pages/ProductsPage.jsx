@@ -59,12 +59,12 @@ export default function ProductsPage() {
   return <div className="catalog-page">
     <header className="catalog-hero">
       <div className="catalog-hero-art" aria-hidden="true">
-        {heroImage && <CatalogImage className="catalog-hero-product" src={imageUrl(heroImage)} alt="" loading="lazy" decoding="async" fallback={null} />}
+        {heroImage && <CatalogImage className="catalog-hero-product" src={imageUrl(heroImage)} alt="" loading="eager" fetchPriority="high" decoding="async" fallback={null} />}
       </div>
       <div className="catalog-hero-copy">
         <nav className="catalog-breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">›</span><span>{activeCategory?.name || 'Shop'}</span></nav>
         <h1>{activeCategory?.name || (dealsOnly ? 'Deals' : 'Shop')}</h1>
-        <p>{dealsOnly ? 'Browse products with offers listed in the catalog.' : 'Explore products and categories from the YoMart catalog.'}</p>
+        <p>{dealsOnly ? 'Browse products with offers listed in the catalog.' : 'Discover premium products, handpicked for you.'}</p>
       </div>
     </header>
     <div className="catalog-content">
@@ -74,7 +74,11 @@ export default function ProductsPage() {
           <button type="button" className={category ? '' : 'is-active'} aria-pressed={!category} onClick={() => changeCategory('')}><Grid2X2 size={19} aria-hidden="true" /><span>All products</span></button>
           {(categories.value || []).map((item) => { const value = item._id || item.id; const Icon = categoryIcon(item.name); return <button type="button" key={value} className={category === value ? 'is-active' : ''} aria-pressed={category === value} onClick={() => changeCategory(value)}><Icon size={20} aria-hidden="true" /><span>{item.name}</span></button>; })}
         </div>
-        <Link className="catalog-sidebar-callout" to="/products"><span>Explore the catalog</span><strong>Browse by category</strong><span className="catalog-callout-arrow" aria-hidden="true">↗</span></Link>
+        <Link className="catalog-sidebar-callout" to={heroProduct ? `/products/${encodeURIComponent(heroProduct._id || heroProduct.id)}` : '/products'} aria-label={heroProduct ? `View ${heroProduct.name}` : 'Browse the catalog'}>
+          <span className="catalog-callout-copy"><small>FROM THE CATALOG</small><strong>{heroProduct?.name || 'Browse the catalog'}</strong><span>{heroProduct ? 'View product details' : 'Explore available products'}</span></span>
+          <span className="catalog-sidebar-callout-art" aria-hidden="true">{heroImage ? <CatalogImage src={imageUrl(heroImage)} alt="" loading="lazy" decoding="async" fallback={<span className="catalog-sidebar-callout-orbit" />} /> : <span className="catalog-sidebar-callout-orbit" />}</span>
+          <span className="catalog-callout-arrow" aria-hidden="true">↗</span>
+        </Link>
       </aside>
       <section className="catalog-main" aria-label="Shop products">
         <div className={`catalog-toolbar${preview ? ' is-preview' : ''}`}>

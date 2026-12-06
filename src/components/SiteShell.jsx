@@ -65,17 +65,19 @@ export function SiteShell({ children }) {
   const isHome = location.pathname === '/';
   const isCatalog = location.pathname === '/products';
   const isDeals = isCatalog && new URLSearchParams(location.search).get('deals') === 'true';
+  const isShopIndex = isCatalog && !isDeals;
   const isShop = (isCatalog || location.pathname.startsWith('/products/')) && !isDeals;
   const isCollections = location.pathname === '/collections';
   const isSupport = location.pathname === '/support';
   const isAuth = location.pathname === '/login' || location.pathname === '/register';
   const atmosphereTone = isHome ? 'home' : isCatalog ? 'catalog' : isCollections ? 'collections' : isAuth ? 'auth' : isSupport ? 'support' : 'store';
-  return <div className={`site-frame${isHome ? ' home-site-frame' : ''}${isCatalog ? ' catalog-site-frame' : ''}${isCollections ? ' collections-site-frame' : ''}${isSupport ? ' support-site-frame' : ''}${isAuth ? ' auth-site-frame' : ''}`}>
+  return <div className={`site-frame${isHome ? ' home-site-frame' : ''}${isCatalog ? ' catalog-site-frame' : ''}${isShopIndex ? ' shop-index-site-frame' : ''}${isCollections ? ' collections-site-frame' : ''}${isSupport ? ' support-site-frame' : ''}${isAuth ? ' auth-site-frame' : ''}`}>
     <div className={`site-atmosphere tone-${atmosphereTone}`} aria-hidden="true">
       <span className="site-atmosphere-orbit site-atmosphere-orbit-outer" />
       <span className="site-atmosphere-orbit site-atmosphere-orbit-inner" />
       <span className="site-atmosphere-sweep" />
     </div>
+    {isShopIndex && <div className="catalog-topline"><span>SHOP SMARTER. LIVE BETTER.</span></div>}
     <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
       <Link className="wordmark" to="/" aria-label="YoMart home"><img src="/yomart_gold_mark.png" alt="" /><span>YoMart</span></Link>
       <nav id="main-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
@@ -95,7 +97,7 @@ export function SiteShell({ children }) {
       <form className="header-search" onSubmit={submitSearch} role="search">
         <Search size={17} aria-hidden="true" />
         <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products" aria-label="Search products by name" enterKeyHint="search" />
-        <button aria-label="Submit search"><ArrowRight size={16} /></button>
+        <button aria-label="Submit search">{isShopIndex ? <Search size={16} aria-hidden="true" /> : <ArrowRight size={16} />}</button>
       </form>
       <Link className="account-link" to={user ? '/account' : '/login'} aria-label={user ? `Account for ${user.name}` : 'Sign in or create an account'}><UserRound size={19} /><span>{user ? 'Account' : 'Sign in'}</span></Link>
       <Link className="bag-link" to="/cart" aria-label={`Shopping cart, ${itemCount} items`}><ShoppingBag size={20} />{itemCount > 0 && <span className="cart-count" key={itemCount}>{count}</span>}</Link>

@@ -20,7 +20,8 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.match(page, /homepage-headphones-hero\.png/);
   assert.doesNotMatch(page, /hero-silver-arc|hero-indicators/);
   assert.doesNotMatch(page, /hero-float|hero-search|hero-panel/);
-  assert.doesNotMatch(shell, /SHOP SMARTER\. LIVE BETTER\.|preview-catalog-notice|Preview catalogue.*Prices and availability/);
+  assert.doesNotMatch(shell, /preview-catalog-notice|Preview catalogue.*Prices and availability/);
+  assert.match(shell, /isShopIndex && <div className="catalog-topline"><span>SHOP SMARTER\. LIVE BETTER\./);
   assert.doesNotMatch(styles, /\.announcement\s*\{|\.preview-catalog-notice\s*\{/);
   assert.match(styles, /html \{[^}]*overscroll-behavior-y: none/);
   assert.match(styles, /body \{[^}]*overscroll-behavior-y: none/);
