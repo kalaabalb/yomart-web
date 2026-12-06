@@ -56,10 +56,12 @@ export default function ProductsPage() {
   }
 
   const activeCategory = (categories.value || []).find((item) => (item._id || item.id) === category);
-  return <div className="catalog-page">
+  return <div className={`catalog-page${dealsOnly ? ' is-deals-page' : ''}`}>
     <header className="catalog-hero">
       <div className="catalog-hero-art" aria-hidden="true">
-        {heroImage && <CatalogImage className="catalog-hero-product" src={imageUrl(heroImage)} alt="" loading="eager" fetchPriority="high" decoding="async" fallback={null} />}
+        {dealsOnly
+          ? heroImage && <CatalogImage className="catalog-hero-product" src={imageUrl(heroImage)} alt="" loading="eager" fetchPriority="high" decoding="async" fallback={null} />
+          : <img className="catalog-hero-artwork" src="/shop-floating-phone-hero.webp" alt="" loading="eager" fetchPriority="high" decoding="async" />}
       </div>
       <div className="catalog-hero-copy">
         <nav className="catalog-breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">›</span><span>{activeCategory?.name || 'Shop'}</span></nav>

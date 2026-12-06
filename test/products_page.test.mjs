@@ -49,18 +49,25 @@ test('shop presentation follows the approved editorial composition without inven
   const page = await readFile(new URL('../src/pages/ProductsPage.jsx', import.meta.url), 'utf8');
   const shell = await readFile(new URL('../src/components/SiteShell.jsx', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
+  const artwork = await readFile(new URL('../public/shop-floating-phone-hero.webp', import.meta.url));
 
   assert.match(shell, /isShopIndex && <div className="catalog-topline"><span>SHOP SMARTER\. LIVE BETTER\.<\/span><\/div>/);
   assert.match(shell, /isShopIndex \? <Search size=\{16\} aria-hidden="true" \/> : <ArrowRight size=\{16\} \/>/);
   assert.match(shell, /shop-index-site-frame/);
   assert.match(page, /loading="eager" fetchPriority="high"/);
+  assert.match(page, /shop-floating-phone-hero\.webp/);
+  assert.match(page, /dealsOnly[\s\S]*?CatalogImage className="catalog-hero-product"/);
+  assert.equal(artwork.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(artwork.toString('ascii', 8, 12), 'WEBP');
   assert.match(page, /Discover premium products, handpicked for you\./);
   assert.match(page, /catalog-sidebar-callout" to=\{heroProduct \?/);
   assert.match(page, /<CatalogImage src=\{imageUrl\(heroImage\)\}/);
   assert.match(page, /heroProduct\?\.name \|\| 'Browse the catalog'/);
   assert.doesNotMatch(page, /247 products|\b124\b|\b96\b|categoryCount|productCount/);
-  assert.match(styles, /\.catalog-hero-product \{ position: absolute; top: 0; right: 18%; width: auto; height: 210%/);
-  assert.match(styles, /\.catalog-hero-product \{ top: 0; right: -34%; height: 250%/);
+  assert.match(styles, /\.shop-index-site-frame \.catalog-hero::before \{ opacity: 0; \}/);
+  assert.match(styles, /\.catalog-page\.is-deals-page \.catalog-hero-product \{ position: absolute; top: 0; right: 18%; width: auto; height: 210%/);
+  assert.match(styles, /\.shop-index-site-frame \.catalog-hero-artwork \{ object-position: 40% center; \}/);
+  assert.match(styles, /\.catalog-page\.is-deals-page \.catalog-hero-product \{ top: 0; right: -34%; height: 250%/);
   assert.match(styles, /\.catalog-products \.product-grid \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
   assert.match(styles, /\.catalog-category-list button svg \{ width: 27px; height: 27px/);
   assert.match(styles, /\.catalog-sidebar-callout-art/);
