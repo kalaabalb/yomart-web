@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, ShieldCheck, Tag, Store } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BadgePercent, ShieldCheck, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getBrands, getCategories, getCollections, getProducts } from '../api/catalog.js';
 import { imageUrl, priceLabel, productId } from '../api/http.js';
@@ -11,6 +11,11 @@ function useCatalogData(key, loader, resource) {
   return useResource(loader, key, resource);
 }
 
+function isSyntheticCollection(collection) {
+  const copy = [collection?.title, collection?.subtitle, collection?.description].filter(Boolean).join(' ');
+  return collection?.active === false || /\b(staging|test|demo|sample)\b/i.test(copy);
+}
+
 export default function HomePage() {
   const preview = deployment.buildEnv !== 'production';
   const products = useCatalogData('||false', (signal) => getProducts({}, { signal }), 'products');
@@ -19,6 +24,16 @@ export default function HomePage() {
   const collections = useCatalogData('catalog-collections', (signal) => getCollections({ signal }), 'collections');
   const productList = products.value || [];
   const productsById = new Map(productList.map((product) => [productId(product), product]));
+  const brandProducts = new Map();
+  for (const product of productList) {
+    const brandId = String(product.proBrandId?._id || product.proBrandId?.id || product.proBrandId || '');
+    if (brandId && !brandProducts.has(brandId)) brandProducts.set(brandId, product);
+  }
+  const publicCollections = (collections.value || []).filter((collection) => !isSyntheticCollection(collection));
+  const featuredCollection = publicCollections[0];
+  const featuredCollectionProduct = featuredCollection?.productIds
+    ?.map((item) => productsById.get(String(item?._id || item)))
+    .find((product) => product?.images?.some((image) => image?.url));
 
   return <div className="homepage">
     <section className="hero-wrap" aria-labelledby="homepage-hero-title">
@@ -31,9 +46,9 @@ export default function HomePage() {
         <img src="/homepage-headphones-hero.png" alt="" fetchPriority="high" decoding="async" onLoad={(event) => event.currentTarget.classList.add('is-ready')} onError={(event) => event.currentTarget.classList.add('is-ready')} />
       </div>
       <div className="hero-features" aria-label="Shopping information">
-        <div><Store aria-hidden="true"/><span><strong>Wide Selection</strong><small>Across Categories</small></span></div>
-        <div><ShieldCheck aria-hidden="true"/><span><strong>Clear Information</strong><small>Product details shown</small></span></div>
-        <div><Tag aria-hidden="true"/><span><strong>Offers</strong><small>When listed in catalog</small></span></div>
+        <div><Truck aria-hidden="true"/><span><strong>Wide Selection</strong><small>Across Categories</small></span></div>
+        <div><ShieldCheck aria-hidden="true"/><span><strong>Trusted Marketplace</strong><small>Shop with Confidence</small></span></div>
+        <div><BadgePercent aria-hidden="true"/><span><strong>Great Deals</strong><small>Everyday</small></span></div>
       </div>
     </section>
 
@@ -42,14 +57,14 @@ export default function HomePage() {
       {categories.loading ? <CategorySkeletons /> : categories.error ? <ErrorState message={categories.error} onRetry={categories.retry} /> : categories.value?.length ? <div className="category-row">{categories.value.slice(0, 10).map((category, index) => <CategoryPill key={category._id || category.id} category={category} index={index} />)}</div> : <EmptyState title="No categories available" detail="Categories will appear here when they are available in the catalog." />}
     </section>
 
-    <section className="content-section">
+    <section className="content-section" id="featured-products">
       <div className="section-heading" data-reveal><div><span className="eyebrow">{preview ? 'Catalogue preview' : 'Catalog'}</span><h2>Products</h2></div><Link className="text-link" to="/products">View all <ArrowRight size={16} /></Link></div>
       {products.loading ? <ProductSkeletons /> : products.error ? <ErrorState message={products.error} onRetry={products.retry} /> : productList.length ? <ProductGrid products={productList.slice(0, 8)} /> : <EmptyState title="No products available" detail="Products will appear here when they are available in the catalog." />}
     </section>
 
-    {(collections.loading || collections.error || collections.value?.length > 0) && <section className="content-section collection-section">
+    {(collections.loading || collections.error || publicCollections.length > 0) && <section className="content-section collection-section" id="home-collections">
       <div className="section-heading" data-reveal><div><span className="eyebrow">Curated</span><h2>Collections</h2></div><Link className="text-link" to="/collections">Explore all collections <ArrowRight size={16} /></Link></div>
-      {collections.loading ? <ProductSkeletons count={3} /> : collections.error ? <ErrorState message={collections.error} onRetry={collections.retry} /> : <div className="collection-list">{collections.value.slice(0, 3).map((collection, index) => {
+      {collections.loading ? <ProductSkeletons count={3} /> : collections.error ? <ErrorState message={collections.error} onRetry={collections.retry} /> : <div className="collection-list">{publicCollections.slice(0, 3).map((collection, index) => {
         const items = (collection.productIds || []).map((item) => productsById.get(String(item?._id || item))).filter(Boolean).slice(0, 3);
         return <article className={`collection-card collection-tone-${index + 1}`} data-reveal style={{ '--reveal-index': index }} key={collection._id || collection.id}>
           <div className="collection-copy"><h3>{collection.title}</h3><p>{collection.subtitle}</p><Link to="/products">Explore <ArrowUpRight size={16} /></Link></div>
@@ -60,9 +75,21 @@ export default function HomePage() {
 
     {(brands.loading || brands.error || brands.value?.length > 0) && <section className="content-section" id="brands">
       <div className="section-heading" data-reveal><div><span className="eyebrow">Brands</span><h2>Brands in the catalog</h2></div></div>
-      {brands.loading ? <CategorySkeletons count={5} /> : brands.error ? <ErrorState message={brands.error} onRetry={brands.retry} /> : <div className="brand-row" data-reveal>{brands.value.slice(0, 12).map((brand) => <BrandMark key={brand._id || brand.id} brand={brand} />)}</div>}
+      {brands.loading ? <CategorySkeletons count={5} /> : brands.error ? <ErrorState message={brands.error} onRetry={brands.retry} /> : <div className="brand-row" data-reveal>{brands.value.slice(0, 12).map((brand) => {
+        const id = String(brand._id || brand.id || '');
+        const linkedProduct = brandProducts.get(id);
+        const mark = <BrandMark brand={brand} />;
+        return linkedProduct
+          ? <Link className="homepage-brand-link" key={id} to={`/products/${encodeURIComponent(productId(linkedProduct))}`} aria-label={`Explore ${brand.name} in the catalog`}>{mark}</Link>
+          : <div className="homepage-brand-link is-unavailable" key={id} title="No matching catalog product is currently listed">{mark}</div>;
+      })}</div>}
     </section>}
 
-    <section className="closing-callout" id="about" data-reveal><div><span className="eyebrow">Ready when you are</span><h2>Find what fits your everyday.</h2></div><Link className="button button-light" to="/products">Explore the catalog <ArrowUpRight size={18} /></Link></section>
+    <section className="closing-callout homepage-collection-callout" id="about" data-reveal>
+      <div className="homepage-collection-copy"><span className="eyebrow">Curated from the catalog</span><h2>{featuredCollection?.title || 'Explore YoMart collections'}</h2><p>{featuredCollection?.subtitle || 'Browse product groupings published in the YoMart catalog.'}</p>
+        <div className="homepage-collection-actions"><Link className="button button-light" to="/products">Explore the catalog <ArrowUpRight size={18} /></Link><Link className="button homepage-secondary-action" to="/collections">Explore collections <ArrowRight size={17} /></Link></div>
+      </div>
+      <div className="homepage-collection-art" aria-hidden="true">{featuredCollectionProduct ? <CatalogImage src={imageUrl(featuredCollectionProduct.images.find((image) => image?.url)?.url)} alt="" loading="lazy" decoding="async" /> : <span className="homepage-collection-silver" />}</div>
+    </section>
   </div>;
 }

@@ -5,6 +5,7 @@ import { useCart } from '../cart/CartContext.jsx';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { useRevealOnScroll } from '../hooks.js';
 import { RetailerContacts } from './RetailerContacts.jsx';
+import { HomepageFooter } from './HomepageFooter.jsx';
 
 export function SiteShell({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -75,13 +76,13 @@ export function SiteShell({ children }) {
     </header>
     {notice && <div className="cart-toast" role="status">{notice}</div>}
     <main className="route-stage">{children}</main>
-    <footer className="site-footer">
+    {isHome ? <HomepageFooter /> : <footer className="site-footer">
       <div className="footer-brand"><img src="/yomart_gold_mark.png" alt="" /><div><strong>YoMart</strong><span>Thoughtful finds, clearly presented.</span></div></div>
       <RetailerContacts placement="storefront_footer" className="footer-contacts" />
       <p>Browse product details from the YoMart catalog.</p>
       <Link to="/products">Explore the catalog <ArrowRight size={16} /></Link>
       <Link to="/collections">Explore collections <ArrowRight size={16} /></Link>
       <div className="footer-legal-links"><a href="/privacy-policy.html">Privacy policy</a><a href="/account-deletion.html">Account deletion</a></div>
-    </footer>
+    </footer>}
   </div>;
 }

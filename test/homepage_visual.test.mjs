@@ -14,8 +14,8 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.equal(artwork.readUInt32BE(20), 941);
   assert.match(page, /Good things\./);
   assert.match(page, /Well chosen\./);
-  assert.match(page, /Clear Information/);
-  assert.match(page, /Product details shown/);
+  assert.match(page, /Trusted Marketplace/);
+  assert.match(page, /Shop with Confidence/);
   assert.match(page, /hero-shop-button[\s\S]*?to="\/products"/);
   assert.match(page, /homepage-headphones-hero\.png/);
   assert.doesNotMatch(page, /hero-silver-arc|hero-indicators/);
