@@ -48,4 +48,5 @@ The API reports `production`, even though local screenshot generation used a loc
 - Explicit staging build (`YOMART_BUILD_ENV=staging`, expected API/site origins set): **passed**; artifact validation completed.
 - `git diff --check`: **passed**.
 - `package.json` defines no lint or type-check script.
-- No database/provider writes, deployment, or manual Render action were performed.
+- No database/provider writes or manual Render action were performed. Pushing `main` was followed by a refreshed public homepage bundle: the downloaded live JavaScript asset SHA-256 matched the local staging build asset exactly and contained the new homepage fallback copy. The public root returned HTTP 200 with a `Last-Modified` timestamp after the push. Render's deployment record/commit SHA was not available, so the exact deployed revision is not independently confirmed.
+- The live asset's embedded build target is `staging`, while the live API health endpoint reports `production`. This means the website artifact still carries staging behavior (including preview restrictions/noindex policy) even though its API target is the production API. Do not treat the live storefront configuration as a production launch configuration; the Render Static Site build environment needs owner review before checkout or indexing is enabled.
