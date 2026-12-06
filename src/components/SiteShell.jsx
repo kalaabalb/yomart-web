@@ -24,6 +24,27 @@ export function SiteShell({ children }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+    const root = document.documentElement;
+    let frame = 0;
+    const syncAtmosphere = () => {
+      if (reducedMotion || frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const shift = Math.min(window.scrollY, 1200) * 0.12;
+        root.style.setProperty('--ambient-scroll-shift', `${-shift.toFixed(1)}px`);
+      });
+    };
+    syncAtmosphere();
+    window.addEventListener('scroll', syncAtmosphere, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', syncAtmosphere);
+      if (frame) window.cancelAnimationFrame(frame);
+      root.style.removeProperty('--ambient-scroll-shift');
+    };
+  }, []);
+
   // Route changes start at the top; in-page navigation lands on its section.
   useEffect(() => {
     setMenuOpen(false);
@@ -48,7 +69,13 @@ export function SiteShell({ children }) {
   const isCollections = location.pathname === '/collections';
   const isSupport = location.pathname === '/support';
   const isAuth = location.pathname === '/login' || location.pathname === '/register';
+  const atmosphereTone = isHome ? 'home' : isCatalog ? 'catalog' : isCollections ? 'collections' : isAuth ? 'auth' : isSupport ? 'support' : 'store';
   return <div className={`site-frame${isHome ? ' home-site-frame' : ''}${isCatalog ? ' catalog-site-frame' : ''}${isCollections ? ' collections-site-frame' : ''}${isSupport ? ' support-site-frame' : ''}${isAuth ? ' auth-site-frame' : ''}`}>
+    <div className={`site-atmosphere tone-${atmosphereTone}`} aria-hidden="true">
+      <span className="site-atmosphere-orbit site-atmosphere-orbit-outer" />
+      <span className="site-atmosphere-orbit site-atmosphere-orbit-inner" />
+      <span className="site-atmosphere-sweep" />
+    </div>
     <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
       <Link className="wordmark" to="/" aria-label="YoMart home"><img src="/yomart_gold_mark.png" alt="" /><span>YoMart</span></Link>
       <nav id="main-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
