@@ -20,6 +20,7 @@ import { deployment } from './config/runtime.js';
 import { authGateDecision, authStateForRedirect } from './auth/routes.js';
 import { useAuth } from './auth/AuthContext.jsx';
 import './style.css';
+import './theme.css';
 
 function NotFound() {
   return <div className="not-found page-wrap"><span className="eyebrow">Page not found</span><h1>This page isn’t in the catalog.</h1><Link className="button button-primary" to="/">Return home</Link></div>;

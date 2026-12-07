@@ -10,7 +10,7 @@ export function HomepageFooter() {
         <span><strong>YoMart</strong><small>Thoughtful finds, clearly presented.</small></span>
       </Link>
       <p className="homepage-footer-summary">Browse products and collections currently published in the YoMart catalog.</p>
-      <Link className="homepage-footer-top" to="#homepage-hero-title">Back to top <ArrowUpRight size={16} aria-hidden="true" /></Link>
+      <Link className="homepage-footer-top" to="/#homepage-hero-title">Back to top <ArrowUpRight size={16} aria-hidden="true" /></Link>
     </div>
     <nav className="homepage-footer-links" aria-label="Footer navigation">
       <div><strong>Browse</strong><Link to="/#categories">Categories</Link><Link to="/products">Shop all products</Link><Link to="/collections">Collections</Link></div>

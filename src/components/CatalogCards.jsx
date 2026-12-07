@@ -79,7 +79,7 @@ export function CategoryPill({ category, index = 0 }) {
 export function BrandMark({ brand, textFallback = false }) {
   const logo = imageUrl(brand.logoUrl);
   return <div className={`brand-mark${logo ? ' has-logo' : ' no-logo'}`} title={brand.name}>
-    {logo ? <CatalogImage className="brand-mark-image" src={logo} alt={`${brand.name} logo`} loading="lazy" decoding="async" /> : <span className={`brand-mark-fallback${textFallback ? ' is-name-fallback' : ''}`}>{textFallback ? brand.name : brand.name?.slice(0, 1)?.toUpperCase() || '•'}</span>}
-    {(!textFallback || logo) && <small>{brand.name}</small>}
+    {logo ? <CatalogImage className="brand-mark-image" src={logo} alt={`${brand.name} logo`} loading="lazy" decoding="async" fallback={<span className={`brand-mark-fallback${textFallback ? ' is-name-fallback' : ''}`}>{textFallback ? brand.name : brand.name?.slice(0, 1)?.toUpperCase() || '•'}</span>} /> : <span className={`brand-mark-fallback${textFallback ? ' is-name-fallback' : ''}`}>{textFallback ? brand.name : brand.name?.slice(0, 1)?.toUpperCase() || '•'}</span>}
+    {!textFallback && <small>{brand.name}</small>}
   </div>;
 }

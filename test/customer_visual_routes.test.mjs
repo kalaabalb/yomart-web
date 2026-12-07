@@ -25,6 +25,8 @@ test('catalog presentation prefers uploaded brand logos and uses horizontally sc
     read('../src/style.css'),
   ]);
   assert.match(cards, /imageUrl\(brand\.logoUrl\)/);
+  assert.match(cards, /fallback=\{<span className=\{`brand-mark-fallback/);
+  assert.match(cards, /!textFallback && <small>\{brand\.name\}<\/small>/);
   assert.match(cards, /brand-mark-fallback/);
   assert.match(pages, /className="collections-editorial-grid"/);
   assert.match(styles, /\.collections-editorial-grid \{ display: flex; overflow-x: auto/);
@@ -36,6 +38,26 @@ test('catalog presentation prefers uploaded brand logos and uses horizontally sc
   assert.match(pages, /Next collections/);
   assert.match(styles, /\.collections-art-card:hover img \{ transform: none; \}/);
   assert.match(styles, /\.collections-brand-section \.brand-row \{ display: flex; gap: 14px; overflow-x: auto/);
+});
+
+test('site shell renders one shared footer and persistent lamp theme controller on every route', async () => {
+  const [shell, footer, lamp, main, boot, themeStyles] = await Promise.all([
+    read('../src/components/SiteShell.jsx'), read('../src/components/HomepageFooter.jsx'),
+    read('../src/components/VintageLampSwitch.jsx'), read('../src/main.jsx'),
+    read('../index.html'), read('../src/theme.css'),
+  ]);
+  assert.match(shell, /<HomepageFooter \/>/);
+  assert.doesNotMatch(shell, /<footer className="site-footer">/);
+  assert.match(shell, /<VintageLampSwitch theme=\{theme\}/);
+  assert.match(shell, /saveThemePreference\(next\)/);
+  assert.match(footer, /Privacy policy/);
+  assert.match(footer, /Account deletion/);
+  assert.match(lamp, /aria-pressed=\{theme === 'light'\}/);
+  assert.match(lamp, /onClick=\{pull\}/);
+  assert.match(main, /<SiteShell><Routes>/);
+  assert.match(boot, /localStorage\.getItem\('yomart-theme'\)/);
+  assert.match(themeStyles, /:root\[data-theme="light"\]/);
+  assert.match(themeStyles, /prefers-reduced-motion: reduce/);
 });
 
 test('category navigation exposes real API categories in an accessible folder-style dropdown', async () => {

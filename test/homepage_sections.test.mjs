@@ -38,7 +38,8 @@ test('homepage lower sections keep real catalog actions, visible benefit copy, a
   assert.match(home, /isSyntheticCollection/);
   assert.match(home, /staging\|test\|demo\|sample/);
   assert.match(home, /<BrandMark brand=\{brand\}/);
-  assert.match(shell, /isHome \? <HomepageFooter \/>/);
+  assert.match(shell, /<HomepageFooter \/>/);
+  assert.doesNotMatch(shell, /isHome \? <HomepageFooter/);
   assert.match(footer, /Privacy policy/);
   assert.match(footer, /Account deletion/);
   assert.match(footer, /Help &amp; Support/);
@@ -49,4 +50,7 @@ test('homepage lower sections keep real catalog actions, visible benefit copy, a
   assert.match(contactComponent, /to="\/support"/);
   assert.match(styles, /\.homepage-footer \{/);
   assert.match(styles, /\.homepage-collection-callout \{/);
+  assert.match(home, /getPosters\(/);
+  assert.match(home, /imageUrl\(poster\.imageUrl\)/);
+  assert.match(home, /poster\?\.isActive !== false/);
 });

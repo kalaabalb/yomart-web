@@ -5,14 +5,16 @@ import { getCategories } from '../api/catalog.js';
 import { useCart } from '../cart/CartContext.jsx';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { useResource, useRevealOnScroll } from '../hooks.js';
-import { RetailerContacts } from './RetailerContacts.jsx';
 import { HomepageFooter } from './HomepageFooter.jsx';
+import { VintageLampSwitch } from './VintageLampSwitch.jsx';
+import { readThemePreference, saveThemePreference } from '../theme.js';
 
 export function SiteShell({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState(readThemePreference);
   const categoryMenuRef = useRef(null);
   const categoryTriggerRef = useRef(null);
   const navigate = useNavigate();
@@ -22,6 +24,11 @@ export function SiteShell({ children }) {
   const categories = useResource((signal) => getCategories({ signal }), 'catalog-categories', 'categories');
   const visibleCategories = (categories.value || []).filter((category) => category?.isActive !== false && category?.active !== false && !/\b(staging|test|demo|sample)\b/i.test(category?.name || ''));
   useRevealOnScroll(location.pathname);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f4ecdf' : '#08090a');
+  }, [theme]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -97,6 +104,7 @@ export function SiteShell({ children }) {
   const isAuth = location.pathname === '/login' || location.pathname === '/register';
   const atmosphereTone = isHome ? 'home' : isCatalog ? 'catalog' : isCollections ? 'collections' : isAuth ? 'auth' : isSupport ? 'support' : 'store';
   return <div className={`site-frame${isHome ? ' home-site-frame' : ''}${isCatalog ? ' catalog-site-frame' : ''}${isShopIndex ? ' shop-index-site-frame' : ''}${isCollections ? ' collections-site-frame' : ''}${isSupport ? ' support-site-frame' : ''}${isAuth ? ' auth-site-frame' : ''}`}>
+    <VintageLampSwitch theme={theme} onToggle={() => { const next = theme === 'dark' ? 'light' : 'dark'; setTheme(next); saveThemePreference(next); }} />
     <div className={`site-atmosphere tone-${atmosphereTone}`} aria-hidden="true">
       <span className="site-atmosphere-orbit site-atmosphere-orbit-outer" />
       <span className="site-atmosphere-orbit site-atmosphere-orbit-inner" />
@@ -143,13 +151,6 @@ export function SiteShell({ children }) {
     </header>
     {notice && <div className="cart-toast" role="status">{notice}</div>}
     <main className="route-stage">{children}</main>
-    {isHome ? <HomepageFooter /> : <footer className="site-footer">
-      <div className="footer-brand"><img src="/yomart_gold_mark.png" alt="" /><div><strong>YoMart</strong><span>Thoughtful finds, clearly presented.</span></div></div>
-      <RetailerContacts placement="storefront_footer" className="footer-contacts" />
-      <p>Browse product details from the YoMart catalog.</p>
-      <Link to="/products">Explore the catalog <ArrowRight size={16} /></Link>
-      <Link to="/collections">Explore collections <ArrowRight size={16} /></Link>
-      <div className="footer-legal-links"><a href="/privacy-policy.html">Privacy policy</a><a href="/account-deletion.html">Account deletion</a></div>
-    </footer>}
+    <HomepageFooter />
   </div>;
 }
