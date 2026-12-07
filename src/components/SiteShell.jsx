@@ -1,20 +1,26 @@
-import { ArrowRight, LogOut, Menu, Search, ShoppingBag, UserRound, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { ArrowRight, ChevronDown, LogOut, Menu, Search, ShoppingBag, UserRound, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { getCategories } from '../api/catalog.js';
 import { useCart } from '../cart/CartContext.jsx';
 import { useAuth } from '../auth/AuthContext.jsx';
-import { useRevealOnScroll } from '../hooks.js';
+import { useResource, useRevealOnScroll } from '../hooks.js';
 import { RetailerContacts } from './RetailerContacts.jsx';
 import { HomepageFooter } from './HomepageFooter.jsx';
 
 export function SiteShell({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [scrolled, setScrolled] = useState(false);
+  const categoryMenuRef = useRef(null);
+  const categoryTriggerRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
   const { itemCount, notice } = useCart();
   const { user, logout } = useAuth();
+  const categories = useResource((signal) => getCategories({ signal }), 'catalog-categories', 'categories');
+  const visibleCategories = (categories.value || []).filter((category) => category?.isActive !== false && category?.active !== false && !/\b(staging|test|demo|sample)\b/i.test(category?.name || ''));
   useRevealOnScroll(location.pathname);
 
   useEffect(() => {
@@ -48,12 +54,31 @@ export function SiteShell({ children }) {
   // Route changes start at the top; in-page navigation lands on its section.
   useEffect(() => {
     setMenuOpen(false);
+    setCategoriesOpen(false);
     if (location.hash) {
       window.requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
   }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!categoriesOpen) return undefined;
+    const closeOutside = (event) => {
+      if (!categoryMenuRef.current?.contains(event.target)) setCategoriesOpen(false);
+    };
+    const closeOnEscape = (event) => {
+      if (event.key !== 'Escape') return;
+      setCategoriesOpen(false);
+      categoryTriggerRef.current?.focus();
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [categoriesOpen]);
 
   function submitSearch(event) {
     event.preventDefault();
@@ -83,7 +108,20 @@ export function SiteShell({ children }) {
       <nav id="main-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
         <NavLink to="/" end>Home</NavLink>
         <Link className={isShop ? 'active' : undefined} aria-current={isShop ? 'page' : undefined} to="/products">Shop</Link>
-        <Link className={isHome && location.hash === '#categories' ? 'active' : undefined} aria-current={isHome && location.hash === '#categories' ? 'page' : undefined} to="/#categories" onClick={() => setMenuOpen(false)}>Categories</Link>
+        <div className={`nav-dropdown${categoriesOpen ? ' is-open' : ''}`} ref={categoryMenuRef} onPointerEnter={() => setCategoriesOpen(true)} onPointerLeave={() => {
+          if (!categoryMenuRef.current?.contains(document.activeElement)) setCategoriesOpen(false);
+        }}>
+          <button className={`nav-dropdown-trigger${(isHome && location.hash === '#categories') || (isCatalog && new URLSearchParams(location.search).has('category')) ? ' active' : ''}`} type="button" aria-expanded={categoriesOpen} aria-controls="category-navigation-panel" ref={categoryTriggerRef} onClick={() => setCategoriesOpen((open) => !open)} onKeyDown={(event) => {
+            if (event.key === 'ArrowDown') { event.preventDefault(); setCategoriesOpen(true); requestAnimationFrame(() => categoryMenuRef.current?.querySelector('.nav-dropdown-panel a')?.focus()); }
+          }}>
+            <span>Categories</span> <ChevronDown size={14} aria-hidden="true" />
+          </button>
+          <div className="nav-dropdown-panel" id="category-navigation-panel" aria-label="Browse categories" aria-hidden={!categoriesOpen}>
+            <div className="nav-dropdown-tab" aria-hidden="true">Browse categories</div>
+            <Link className="nav-dropdown-all" to="/#categories" onClick={() => { setCategoriesOpen(false); setMenuOpen(false); }}>All categories <ArrowRight size={15} aria-hidden="true" /></Link>
+            {categories.loading ? <span className="nav-dropdown-status">Loading categories…</span> : categories.error ? <span className="nav-dropdown-status">Categories are temporarily unavailable.</span> : visibleCategories.map((category) => <Link key={category._id || category.id} to={`/products?category=${encodeURIComponent(category._id || category.id || '')}`} onClick={() => { setCategoriesOpen(false); setMenuOpen(false); }}>{category.name}</Link>)}
+          </div>
+        </div>
         <Link className={isDeals ? 'active' : undefined} aria-current={isDeals ? 'page' : undefined} to="/products?deals=true">Deals</Link>
         <Link className={isHome && location.hash === '#about' ? 'active' : undefined} aria-current={isHome && location.hash === '#about' ? 'page' : undefined} to="/#about" onClick={() => setMenuOpen(false)}>About</Link>
         <NavLink to="/support">Contact</NavLink>

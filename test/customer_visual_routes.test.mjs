@@ -12,6 +12,10 @@ test('collections route is API-backed and uses only published collection and pro
   assert.match(page, /collection\.productIds/);
   assert.match(page, /No collections available/);
   assert.doesNotMatch(page, /Premium Wireless Headphones|Smart Fitness Watch|Ultra Performance Smartphone/);
+  assert.match(page, /isActive !== false/);
+  assert.match(page, /collectionCards\.map/);
+  assert.match(page, /collection\.productIds/);
+  assert.doesNotMatch(page, /collectionsArtProducts|slice\(0, 4\)/);
 });
 
 test('catalog presentation prefers uploaded brand logos and uses horizontally scrollable whole-card collection rails', async () => {
@@ -27,6 +31,33 @@ test('catalog presentation prefers uploaded brand logos and uses horizontally sc
   assert.match(styles, /\.collection-editorial-card:hover[^}]*transform: translateY\(-5px\) scale\(1\.012\)/);
   assert.match(styles, /\.collection-editorial-card:hover \.collection-editorial-image img \{ transform: none/);
   assert.match(styles, /\.homepage \.category-pill:hover[^}]*transform: translateY\(-5px\)/);
+  assert.match(pages, /onWheel=\{handleRailWheel\}/);
+  assert.match(pages, /Previous collections/);
+  assert.match(pages, /Next collections/);
+  assert.match(styles, /\.collections-art-card:hover img \{ transform: none; \}/);
+  assert.match(styles, /\.collections-brand-section \.brand-row \{ display: flex; gap: 14px; overflow-x: auto/);
+});
+
+test('category navigation exposes real API categories in an accessible folder-style dropdown', async () => {
+  const [shell, styles] = await Promise.all([read('../src/components/SiteShell.jsx'), read('../src/style.css')]);
+  assert.match(shell, /getCategories\(/);
+  assert.match(shell, /aria-expanded=\{categoriesOpen\}/);
+  assert.match(shell, /category\?\.isActive !== false/);
+  assert.match(shell, /products\?category=/);
+  assert.match(shell, /closeOutside/);
+  assert.match(shell, /closeOnEscape/);
+  assert.match(styles, /\.nav-dropdown-panel::before/);
+  assert.match(styles, /\.nav-dropdown\.is-open \.nav-dropdown-panel/);
+});
+
+test('homepage scroll depth is lightweight, cleaned up, and respects reduced motion', async () => {
+  const [home, styles] = await Promise.all([read('../src/pages/HomePage.jsx'), read('../src/style.css')]);
+  assert.match(home, /prefers-reduced-motion: reduce/);
+  assert.match(home, /requestAnimationFrame/);
+  assert.match(home, /removeEventListener\('scroll', update\)/);
+  assert.match(home, /removeProperty\('--home-scroll-progress'\)/);
+  assert.match(styles, /--home-scroll-progress/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.homepage \.hero-copy, \.homepage \.hero-artwork, \.homepage \.hero-features/);
 });
 
 test('authentication pages retain real login and registration flows without adding unsupported providers', async () => {
