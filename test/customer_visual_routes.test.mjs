@@ -53,11 +53,29 @@ test('site shell renders one shared footer and persistent lamp theme controller 
   assert.match(footer, /Privacy policy/);
   assert.match(footer, /Account deletion/);
   assert.match(lamp, /aria-pressed=\{theme === 'light'\}/);
-  assert.match(lamp, /onClick=\{pull\}/);
+  assert.match(lamp, /onClick=\{clickPull\}/);
+  assert.match(lamp, /onPointerDown=\{startPull\}/);
+  assert.match(lamp, /onPointerUp=\{endPull\}/);
+  assert.match(lamp, /lamp-shade-art/);
+  assert.match(lamp, /lamp-bulb-art/);
+  assert.match(lamp, /lamp-handle-art/);
   assert.match(main, /<SiteShell><Routes>/);
   assert.match(boot, /localStorage\.getItem\('yomart-theme'\)/);
   assert.match(themeStyles, /:root\[data-theme="light"\]/);
   assert.match(themeStyles, /prefers-reduced-motion: reduce/);
+});
+
+test('warm theme covers editorial, authentication, product, commerce, errors, overlays, and shared footer', async () => {
+  const styles = await read('../src/theme.css');
+  for (const selector of [
+    '.homepage .hero-wrap', '.homepage .hero-features', '.auth-page .auth-side-brand',
+    '.auth-page .account-card', '.site-frame:has(.product-detail)', '.product-detail .detail-layout',
+    '.collections-page', '.support-page .state-panel', '.cart-line', '.checkout-card',
+    '.order-card', '.confirmation-card', '.state-error', '[role="dialog"]', '.homepage-footer',
+  ]) assert.ok(styles.includes(selector), `expected a warm theme rule for ${selector}`);
+  assert.match(styles, /\.brand-mark-image[^}]*filter: none/);
+  assert.match(styles, /homepage-contact-actions a, :root\[data-theme="light"\] \.homepage-footer \.homepage-contact-actions button/);
+  assert.match(styles, /prefers-reduced-motion: reduce/);
 });
 
 test('category navigation exposes real API categories in an accessible folder-style dropdown', async () => {
