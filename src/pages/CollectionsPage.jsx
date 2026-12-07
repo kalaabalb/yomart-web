@@ -21,6 +21,15 @@ export default function CollectionsPage() {
   const products = useResource((signal) => getProducts({}, { signal }), '||false', 'products');
   const brands = useResource((signal) => getBrands({ signal }), 'catalog-brands', 'brands');
   const productById = new Map((products.value || []).map((item) => [productId(item), item]));
+  const productByBrand = useMemo(() => {
+    const result = new Map();
+    for (const product of products.value || []) {
+      if (!isPublicRecord(product) || isSynthetic(product.name)) continue;
+      const brandId = String(product.proBrandId?._id || product.proBrandId?.id || product.proBrandId || '');
+      if (brandId && !result.has(brandId)) result.set(brandId, product);
+    }
+    return result;
+  }, [products.value]);
   const publishedCollections = useMemo(() => (collections.value || []).filter((collection) => isPublicRecord(collection) && !isSynthetic(collection.title)), [collections.value]);
   const publishedBrands = useMemo(() => (brands.value || []).filter((brand) => isPublicRecord(brand) && !isSynthetic(brand.name)), [brands.value]);
   const collectionCards = useMemo(() => publishedCollections.map((collection) => {
@@ -117,7 +126,14 @@ export default function CollectionsPage() {
       <div className="collections-section-heading" data-reveal><div><span className="eyebrow">Discover</span><h2 id="collections-brand-title">Top Brands</h2></div>
         {publishedBrands.length > 6 && <button className="collections-view-all" type="button" aria-expanded={showAllBrands} onClick={() => setShowAllBrands((shown) => !shown)}>{showAllBrands ? 'Show fewer' : 'View all'} <ArrowRight size={17} /></button>}
       </div>
-      {brands.loading ? <CategorySkeletons count={6} /> : brands.error ? <ErrorState message={brands.error} onRetry={brands.retry} /> : publishedBrands.length ? <div className="brand-row" data-reveal aria-label="Published brands">{visibleBrands.map((brand) => <BrandMark key={brand._id || brand.id} brand={brand} textFallback />)}</div> : <EmptyState title="No brands available" detail="Brand details will appear when they are published in the catalog." />}
+      {brands.loading ? <CategorySkeletons count={6} /> : brands.error ? <ErrorState message={brands.error} onRetry={brands.retry} /> : publishedBrands.length ? <div className="brand-row" data-reveal aria-label="Published brands">{visibleBrands.map((brand) => {
+        const id = String(brand._id || brand.id || '');
+        const product = productByBrand.get(id);
+        const mark = <BrandMark brand={brand} textFallback />;
+        return product
+          ? <Link className="collections-brand-link" key={id} to={`/products/${encodeURIComponent(productId(product))}`} aria-label={`Explore ${brand.name} products`}>{mark}</Link>
+          : <div className="collections-brand-link is-unavailable" key={id} title="No matching catalog product is currently listed">{mark}</div>;
+      })}</div> : <EmptyState title="No brands available" detail="Brand details will appear here when they are published in the catalog." />}
     </section>
   </div>;
 }

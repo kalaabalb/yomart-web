@@ -25,9 +25,10 @@ test('catalog presentation prefers uploaded brand logos and uses horizontally sc
     read('../src/style.css'),
   ]);
   assert.match(cards, /imageUrl\(brand\.logoUrl\)/);
-  assert.match(cards, /fallback=\{<span className=\{`brand-mark-fallback/);
-  assert.match(cards, /!textFallback && <small>\{brand\.name\}<\/small>/);
-  assert.match(cards, /brand-mark-fallback/);
+  assert.match(cards, /className="brand-mark-image" src=\{logo\} alt=\{`\$\{brand\.name\} logo`\}/);
+  assert.match(cards, /!textFallback && !showNameFallback && <small>\{brand\.name\}<\/small>/);
+  assert.match(cards, /brand-mark-fallback is-name-fallback">\{brand\.name\}<\/span>/);
+  assert.doesNotMatch(cards, /brand\.name\?\.slice\(0, 1\)/);
   assert.match(pages, /className="collections-editorial-grid"/);
   assert.match(styles, /\.collections-editorial-grid \{ display: flex; overflow-x: auto/);
   assert.match(styles, /\.collection-editorial-card:hover[^}]*transform: translateY\(-5px\) scale\(1\.012\)/);
@@ -76,6 +77,17 @@ test('warm theme covers editorial, authentication, product, commerce, errors, ov
   assert.match(styles, /\.brand-mark-image[^}]*filter: none/);
   assert.match(styles, /homepage-contact-actions a, :root\[data-theme="light"\] \.homepage-footer \.homepage-contact-actions button/);
   assert.match(styles, /prefers-reduced-motion: reduce/);
+});
+
+test('dark authentication surfaces use the dark design system instead of a stranded light form panel', async () => {
+  const styles = await read('../src/theme.css');
+  for (const selector of [
+    ':root[data-theme="dark"] .auth-page .account-card',
+    ':root[data-theme="dark"] .auth-page .account-form .auth-input-wrap input',
+    ':root[data-theme="dark"] .auth-page .auth-mode-tabs',
+    ':root[data-theme="dark"] .auth-page .account-submit',
+  ]) assert.ok(styles.includes(selector), `expected a dark authentication rule for ${selector}`);
+  assert.match(styles, /:root\[data-theme="dark"\] \.auth-page \.account-card[^}]*background: linear-gradient\(145deg, #202226, #151619\)/);
 });
 
 test('category navigation exposes real API categories in an accessible folder-style dropdown', async () => {

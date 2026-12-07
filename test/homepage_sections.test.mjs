@@ -33,7 +33,8 @@ test('homepage lower sections keep real catalog actions, visible benefit copy, a
   ]);
   for (const phrase of ['Wide Selection', 'Across Categories', 'Trusted Marketplace', 'Shop with Confidence', 'Great Deals', 'Everyday']) assert.match(home, new RegExp(phrase));
   assert.match(home, /<ProductGrid products=\{productList\.slice\(0, 8\)\}/);
-  assert.match(home, /Explore collections/);
+  assert.doesNotMatch(home, /homepage-collection-callout|featuredCollectionProduct|Explore the catalog/);
+  assert.match(home, /<Link[^>]*to="\/collections"/);
   assert.match(home, /brandProducts\.get\(id\)/);
   assert.match(home, /isSyntheticCollection/);
   assert.match(home, /staging\|test\|demo\|sample/);
@@ -49,7 +50,10 @@ test('homepage lower sections keep real catalog actions, visible benefit copy, a
   assert.match(contactComponent, /No contact options are currently published/);
   assert.match(contactComponent, /to="\/support"/);
   assert.match(styles, /\.homepage-footer \{/);
-  assert.match(styles, /\.homepage-collection-callout \{/);
+  assert.doesNotMatch(styles, /\.homepage-collection-callout|\.homepage-collection-art|\.homepage-collection-copy/);
+  assert.match(styles, /\.homepage > \.content-section \{[^}]*border: 0; border-radius: 0;[^}]*background: transparent; box-shadow: none/);
+  assert.match(await read('../src/theme.css'), /:root\[data-theme="light"\] \.homepage > \.content-section \{ color: #[a-f0-9]+; background: transparent; box-shadow: none/);
+  assert.doesNotMatch(footer, /to="\/#about"/);
   assert.match(home, /getPosters\(/);
   assert.match(home, /imageUrl\(poster\.imageUrl\)/);
   assert.match(home, /poster\?\.isActive !== false/);

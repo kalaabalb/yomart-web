@@ -14,7 +14,7 @@ export function HomepageFooter() {
     </div>
     <nav className="homepage-footer-links" aria-label="Footer navigation">
       <div><strong>Browse</strong><Link to="/#categories">Categories</Link><Link to="/products">Shop all products</Link><Link to="/collections">Collections</Link></div>
-      <div><strong>YoMart</strong><Link to="/#about">About</Link><Link to="/support">Help &amp; Support</Link><Link to="/login">Sign in</Link></div>
+      <div><strong>YoMart</strong><Link to="/support">Help &amp; Support</Link><Link to="/login">Sign in</Link></div>
       <div><strong>Policies</strong><a href="/privacy-policy.html">Privacy policy</a><a href="/account-deletion.html">Account deletion</a></div>
     </nav>
     <RetailerContacts placement="storefront_footer" className="footer-contacts homepage-footer-contacts" homepageFallback />

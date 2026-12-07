@@ -25,9 +25,10 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.doesNotMatch(styles, /\.announcement\s*\{|\.preview-catalog-notice\s*\{/);
   assert.match(styles, /html \{[^}]*overscroll-behavior-y: none/);
   assert.match(styles, /body \{[^}]*overscroll-behavior-y: none/);
-  for (const destination of ['Home', 'Shop', 'Categories', 'Deals', 'About', 'Contact', 'Collections', 'Login', 'Register']) {
+  for (const destination of ['Home', 'Shop', 'Categories', 'Deals', 'Contact', 'Collections', 'Login', 'Register']) {
     assert.match(shell, new RegExp(`>${destination}<`));
   }
+  assert.doesNotMatch(shell, /to="\/#about"|>About<\/a>/);
   assert.doesNotMatch(shell, />Brands</);
   assert.match(shell, /Shopping cart, \$\{itemCount\} items/);
   assert.match(styles, /\.homepage \.hero-artwork::after[\s\S]*?linear-gradient/);

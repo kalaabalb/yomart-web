@@ -26,7 +26,8 @@ test('shop page keeps API-backed search and category filters in accessible deskt
   assert.match(shell, /const isCollections = location\.pathname === '\/collections'/);
   assert.match(shell, /collections-site-frame/);
   assert.match(shell, /support-site-frame/);
-  for (const destination of ['Categories', 'Deals', 'About', 'Contact', 'Collections', 'Login', 'Register']) assert.match(shell, new RegExp(`>${destination}<`));
+  for (const destination of ['Categories', 'Deals', 'Contact', 'Collections', 'Login', 'Register']) assert.match(shell, new RegExp(`>${destination}<`));
+  assert.doesNotMatch(shell, /to="\/#about"|>About<\/a>/);
   assert.doesNotMatch(shell, />Brands</);
   assert.match(page, /resource\.error \? 'Catalog unavailable'/);
   assert.match(page, /Sort products/);

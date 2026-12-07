@@ -60,11 +60,6 @@ export default function HomePage() {
   const publicPosters = (posters.value || []).filter((poster) => poster?.isActive !== false && poster?.active !== false && poster?.imageUrl && !/\b(staging|test|demo|sample)\b/i.test(poster?.posterName || ''));
   const publicCategories = (categories.value || []).filter((category) => category?.isActive !== false && category?.active !== false && !/\b(staging|test|demo|sample)\b/i.test(category?.name || ''));
   const publicBrands = (brands.value || []).filter((brand) => brand?.isActive !== false && brand?.active !== false && !/\b(staging|test|demo|sample)\b/i.test(brand?.name || ''));
-  const featuredCollection = publicCollections[0];
-  const featuredCollectionProduct = featuredCollection?.productIds
-    ?.map((item) => productsById.get(String(item?._id || item)))
-    .find((product) => product && product?.isActive !== false && product?.active !== false && !/\b(staging|test|demo|sample)\b/i.test(product.name || '') && product?.images?.some((image) => image?.url));
-
   return <div className="homepage">
     <section className="hero-wrap" aria-labelledby="homepage-hero-title" ref={heroRef}>
       <div className="hero-copy">
@@ -121,11 +116,5 @@ export default function HomePage() {
       })}</div>}
     </section>}
 
-    <section className="closing-callout homepage-collection-callout" id="about" data-reveal>
-      <div className="homepage-collection-copy"><span className="eyebrow">Curated from the catalog</span><h2>{featuredCollection?.title || 'Explore YoMart collections'}</h2><p>{featuredCollection?.subtitle || 'Browse product groupings published in the YoMart catalog.'}</p>
-        <div className="homepage-collection-actions"><Link className="button button-light" to="/products">Explore the catalog <ArrowUpRight size={18} /></Link><Link className="button homepage-secondary-action" to="/collections">Explore collections <ArrowRight size={17} /></Link></div>
-      </div>
-      <div className="homepage-collection-art" aria-hidden="true">{featuredCollectionProduct ? <CatalogImage src={imageUrl(featuredCollectionProduct.images.find((image) => image?.url)?.url)} alt="" loading="lazy" decoding="async" /> : <span className="homepage-collection-silver" />}</div>
-    </section>
   </div>;
 }

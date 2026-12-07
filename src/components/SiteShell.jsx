@@ -131,7 +131,6 @@ export function SiteShell({ children }) {
           </div>
         </div>
         <Link className={isDeals ? 'active' : undefined} aria-current={isDeals ? 'page' : undefined} to="/products?deals=true">Deals</Link>
-        <Link className={isHome && location.hash === '#about' ? 'active' : undefined} aria-current={isHome && location.hash === '#about' ? 'page' : undefined} to="/#about" onClick={() => setMenuOpen(false)}>About</Link>
         <NavLink to="/support">Contact</NavLink>
         <Link className={isCollections ? 'active' : undefined} aria-current={isCollections ? 'page' : undefined} to="/collections">Collections</Link>
         {user && <NavLink to="/orders">Orders</NavLink>}
