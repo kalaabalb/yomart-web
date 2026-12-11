@@ -208,3 +208,15 @@ test('Shop category query changes use route transitions where supported and keep
   assert.match(styles, /\.catalog-products \{ animation: yomart-catalog-results-in/);
   assert.match(shell, /destination\.pathname === location\.pathname && destination\.search === location\.search/);
 });
+
+
+test('homepage atmosphere is one continuous scroll-aligned canvas and motion avoids stacked transforms', async () => {
+  const styles = await read('../src/theme.css');
+  assert.match(styles, /\.home-site-frame \.site-atmosphere\s*\{[^}]*position: absolute;[^}]*transform: none !important/s);
+  assert.match(styles, /\.homepage \.hero-artwork img,\s*\.homepage \.hero-artwork img\.is-ready\s*\{[^}]*animation: none !important;[^}]*transform: none !important/s);
+  assert.match(styles, /\.homepage \.hero-copy,\s*\.homepage \.hero-features\s*\{[^}]*transform: none !important;[^}]*opacity: 1 !important/s);
+  assert.match(styles, /\.js-reveal \[data-reveal\]\s*\{[^}]*translate: 0 16px;[^}]*filter: none !important/s);
+  assert.match(styles, /::view-transition-old\(root\)/);
+  assert.match(styles, /::view-transition-new\(root\)/);
+  assert.match(styles, /prefers-reduced-motion: reduce/);
+});
