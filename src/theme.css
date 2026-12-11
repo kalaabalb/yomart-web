@@ -1167,3 +1167,11 @@ body { background: #08090a; }
 :root[data-theme="dark"] .catalog-page {
   background: linear-gradient(180deg, rgb(8 9 10 / 42%) 0%, rgb(8 9 10 / 25%) 55%, rgb(8 9 10 / 34%) 100%) !important;
 }
+
+:root[data-theme="dark"] .catalog-page .catalog-controls {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
