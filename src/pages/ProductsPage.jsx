@@ -31,6 +31,32 @@ export default function ProductsPage() {
 
   useEffect(() => setStockOnly(!preview && params.get('inStock') === 'true'), [params, preview]);
 
+  useEffect(() => {
+    const hero = document.querySelector('.catalog-hero');
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+    if (!hero || reducedMotion) return undefined;
+    let frame = 0;
+    const update = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const rect = hero.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, -rect.top / Math.max(rect.height, 1)));
+        hero.style.setProperty('--catalog-scroll-progress', progress.toFixed(3));
+      });
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      if (frame) window.cancelAnimationFrame(frame);
+      hero.style.removeProperty('--catalog-scroll-progress');
+    };
+  }, []);
+
+
   const categories = useResource((signal) => getCategories({ signal }), 'catalog-categories', 'categories');
   const resource = useResource((signal) => getProducts({ search, category, inStock: stockOnly ? 'true' : '' }, { signal }), `${search}|${category}|${stockOnly}`, 'products');
   const products = resource.value || [];
