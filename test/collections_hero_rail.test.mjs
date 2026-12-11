@@ -10,7 +10,7 @@ test('collection hero cards form a keyboard and wheel-scrollable rail', async ()
   assert.match(page, /onWheel=\{handleIntroRailWheel\}/);
   assert.match(page, /event\.key === 'ArrowRight'/);
   assert.match(page, /event\.key === 'ArrowLeft'/);
-  assert.match(styles, /\.collections-intro-art\s*\{[^}]*overflow-x: auto/);
+  assert.match(styles, /\.collections-intro-art\s*\{[^}]*display: flex;[^}]*overflow-x: auto/);
   assert.match(styles, /\.collections-intro-art \.collections-art-card:hover,[\s\S]*?transform: translateY\(-12px\)/);
   assert.match(styles, /\.collections-intro-art \.collections-art-card img,[\s\S]*?transform: none/);
 });
