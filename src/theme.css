@@ -1612,3 +1612,33 @@ body { background: #08090a; }
   .catalog-hero-artwork,
   .catalog-hero-copy { transform: none !important; opacity: 1 !important; }
 }
+
+
+/* Explicitly choreograph the outgoing and incoming page snapshots. */
+@keyframes yomart-view-out {
+  to { opacity: 0; transform: translate3d(0, -9px, 0) scale(.992); filter: blur(2px); }
+}
+@keyframes yomart-view-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.992); filter: blur(2px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: yomart-view-out 300ms cubic-bezier(.4,0,1,1) both; }
+  ::view-transition-new(root) { animation: yomart-view-in 520ms cubic-bezier(.16,.84,.24,1) both; }
+  .main-nav.is-open { animation: yomart-nav-open 260ms cubic-bezier(.16,.84,.24,1) both; }
+  .nav-dropdown.is-open .nav-dropdown-panel { animation: yomart-menu-open 240ms cubic-bezier(.16,.84,.24,1) both; }
+}
+@keyframes yomart-nav-open {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes yomart-menu-open {
+  from { opacity: 0; transform: translateY(-7px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  .main-nav.is-open,
+  .nav-dropdown.is-open .nav-dropdown-panel { animation: none !important; }
+}
