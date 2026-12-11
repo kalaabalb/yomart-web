@@ -1153,3 +1153,7 @@ body { background: #08090a; }
 @media (prefers-reduced-motion: reduce) {
   .lamp-theme-wave { animation-duration: 1ms; }
 }
+
+
+/* Product cards are revealed by the shared observer; remove the legacy fill-mode animation so hover transforms remain interactive. */
+.product-card { animation: none; }
