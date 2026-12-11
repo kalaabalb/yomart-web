@@ -1040,3 +1040,116 @@ body { background: #08090a; }
 @media (prefers-reduced-motion: reduce) {
   .collections-intro-art .collections-art-card { transition: none; }
 }
+
+
+/* Storewide product cards: full-bleed photography, with hover motion that wins over scroll-reveal transforms. */
+.catalog-page .product-card {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--card-edge, var(--color-line));
+  border-radius: 14px;
+  background: var(--card-glass, var(--color-surface));
+  box-shadow: var(--shadow-card);
+  transition: transform 340ms cubic-bezier(.16,.84,.24,1), border-color 260ms ease, box-shadow 340ms ease;
+}
+.catalog-page .product-photo {
+  aspect-ratio: 1.18;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.catalog-page .product-card-copy { padding: 13px 15px 15px; }
+.js-reveal .product-card[data-reveal].is-in:hover,
+.js-reveal .product-card[data-reveal]:hover,
+.product-grid .product-card:hover,
+.product-grid .product-card:focus-within {
+  transform: translate3d(0, -7px, 0) scale(1.012);
+  border-color: var(--color-line-strong);
+  box-shadow: 0 22px 46px rgb(20 18 14 / 19%);
+}
+.catalog-page .product-card:hover .product-photo img,
+.homepage .product-card:hover .product-photo img {
+  transform: scale(1.045) !important;
+  filter: brightness(1.045);
+}
+.catalog-page .product-card .product-photo img { border-radius: 0; }
+
+/* Remove the opaque sticky strip that was masking the shared ambient hero layer on Shop. */
+.catalog-page .catalog-controls {
+  border-bottom: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:root[data-theme="light"] .catalog-page .catalog-controls {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Readable brand-name fallback when the admin has not uploaded a logo yet. */
+:root[data-theme="light"] .homepage .brand-mark-fallback.is-name-fallback {
+  color: #302a21;
+}
+
+/* Shared layered-glass atmosphere. The vector artwork sits behind every route, not only Home. */
+.site-atmosphere {
+  background-image: url('/yomart-glass-atmosphere.svg'), radial-gradient(ellipse at 72% 45%, rgb(219 186 119 / 18%), transparent 42%), radial-gradient(ellipse at 14% 78%, rgb(190 166 123 / 12%), transparent 38%);
+  background-size: cover, auto, auto;
+  background-position: center, center, center;
+  background-repeat: no-repeat;
+  opacity: .92;
+}
+.site-atmosphere-glass-ribbon {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  border: 1px solid rgb(230 218 194 / 15%);
+  border-radius: 48% 52% 42% 58%;
+  filter: blur(1px);
+  transform: rotate(-23deg);
+}
+.site-atmosphere-glass-ribbon-one {
+  top: 9%;
+  left: 24%;
+  width: 104vw;
+  height: 36vh;
+  background: linear-gradient(112deg, transparent 8%, rgb(226 220 207 / 3%) 32%, rgb(221 192 139 / 10%) 52%, rgb(255 255 255 / 3%) 72%, transparent 94%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 11%), 0 25px 90px rgb(195 166 116 / 5%);
+}
+.site-atmosphere-glass-ribbon-two {
+  top: 47%;
+  left: -18%;
+  width: 112vw;
+  height: 27vh;
+  border-color: rgb(221 211 193 / 10%);
+  background: linear-gradient(105deg, transparent 4%, rgb(255 255 255 / 3%) 28%, rgb(188 164 124 / 8%) 49%, rgb(255 255 255 / 4%) 72%, transparent 96%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 30px 100px rgb(255 255 255 / 3%);
+}
+:root[data-theme="light"] .site-atmosphere {
+  opacity: .95;
+  filter: sepia(.12) saturate(.94);
+}
+:root[data-theme="dark"] .site-atmosphere { opacity: .82; }
+
+/* The lamp's pull creates a radial lighting wave that travels across the whole storefront. */
+.lamp-theme-wave {
+  position: fixed;
+  z-index: 41;
+  inset: 0;
+  pointer-events: none;
+  background: #f2e6d2;
+  clip-path: circle(0 at calc(100% - 78px) 154px);
+  animation: lamp-theme-wave-spread 980ms cubic-bezier(.18,.72,.18,1) both;
+}
+.lamp-theme-wave[data-theme="dark"] { background: #090b10; }
+@keyframes lamp-theme-wave-spread {
+  0% { clip-path: circle(0 at calc(100% - 78px) 154px); opacity: .98; }
+  78% { clip-path: circle(165vmax at calc(100% - 78px) 154px); opacity: .98; }
+  100% { clip-path: circle(165vmax at calc(100% - 78px) 154px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lamp-theme-wave { animation-duration: 1ms; }
+}
