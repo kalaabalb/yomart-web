@@ -73,6 +73,13 @@ export default function CollectionsPage() {
     rail.scrollBy({ left: direction * Math.max(280, rail.clientWidth * 0.78), behavior: 'smooth' });
   };
 
+  const handleIntroRailWheel = (event) => {
+    const rail = event.currentTarget;
+    if (rail.scrollWidth <= rail.clientWidth + 2 || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    event.preventDefault();
+    rail.scrollBy({ left: event.deltaY, behavior: 'auto' });
+  };
+
   const handleRailWheel = (event) => {
     const rail = railRef.current;
     if (!rail || rail.scrollWidth <= rail.clientWidth + 2 || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
@@ -89,7 +96,17 @@ export default function CollectionsPage() {
         <p>Curated collections for every lifestyle.</p>
         <Link className="collections-explore-button" to="/collections#collection-list-title">Explore Collections <ArrowRight size={17} /></Link>
       </div>
-      <div className="collections-intro-art" aria-label="Published collections">
+      <div
+        className="collections-intro-art"
+        role="region"
+        aria-label="Published collection highlights; horizontally scrollable"
+        tabIndex={0}
+        onWheel={handleIntroRailWheel}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowRight') { event.preventDefault(); event.currentTarget.scrollBy({ left: Math.max(240, event.currentTarget.clientWidth * 0.65), behavior: 'smooth' }); }
+          if (event.key === 'ArrowLeft') { event.preventDefault(); event.currentTarget.scrollBy({ left: -Math.max(240, event.currentTarget.clientWidth * 0.65), behavior: 'smooth' }); }
+        }}
+      >
         {products.loading || collections.loading ? <div className="collections-art-loading" aria-hidden="true" /> : collectionCards.length ? collectionCards.map(({ collection, lead, id, image }, index) => <Link className={`collections-art-card collections-art-card-${index + 1}`} to={`/collections#collection-${encodeURIComponent(id)}`} aria-label={`Explore collection ${collection.title}`} key={id}>
           {image ? <CatalogImage src={image} alt={lead?.name || ''} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" fallback={<span className="collections-art-image-fallback" aria-hidden="true" />} /> : <span className="collections-art-image-fallback" aria-hidden="true" />}
           <span className="collections-art-title">{collection.title}</span>
