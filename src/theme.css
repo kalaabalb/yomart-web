@@ -1818,3 +1818,139 @@ body { background: #08090a; }
   .js-reveal .collections-page [data-reveal],
   .js-reveal .catalog-page [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
 }
+
+
+/* Unified motion + one continuous homepage canvas.
+   The hero artwork stays anchored to its own section; the ambient artwork scrolls
+   with the full page so the two layers cannot drift apart. */
+.home-site-frame .site-atmosphere {
+  position: absolute;
+  inset: 0;
+  transform: none !important;
+  opacity: .9;
+  background-attachment: scroll;
+  will-change: auto;
+}
+.home-site-frame .site-atmosphere-sweep {
+  animation: none;
+  transform: rotate(-17deg);
+}
+.homepage,
+.homepage .hero-wrap,
+.homepage > .content-section {
+  background-color: transparent !important;
+}
+.homepage .hero-wrap {
+  background-image: none !important;
+}
+.homepage .hero-artwork {
+  transform: none !important;
+  will-change: auto;
+}
+.homepage .hero-artwork img,
+.homepage .hero-artwork img.is-ready {
+  animation: none !important;
+  transform: none !important;
+  transition: opacity 420ms cubic-bezier(.22,.68,0,1);
+  will-change: opacity;
+}
+.homepage .hero-copy,
+.homepage .hero-features {
+  transform: none !important;
+  opacity: 1 !important;
+  will-change: auto;
+}
+:root[data-theme="light"] .homepage .hero-wrap {
+  background: transparent !important;
+}
+:root[data-theme="light"] .homepage .hero-artwork {
+  background: radial-gradient(70% 110% at 78% 50%, #51432f 0%, #30271d 58%, #e8dcc8 100%);
+}
+:root[data-theme="light"] .homepage .hero-artwork img.is-ready {
+  opacity: 1;
+  mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 18%) 23%, #000 48%);
+}
+:root[data-theme="light"] .homepage .hero-artwork::after {
+  background: linear-gradient(90deg, #f4ead8 0%, rgb(244 234 216 / 96%) 24%, rgb(244 234 216 / 66%) 42%, transparent 66%);
+}
+:root[data-theme="light"] .homepage .hero-copy h1,
+:root[data-theme="light"] .homepage .hero-copy h1 span,
+:root[data-theme="light"] .homepage .hero-copy h1 strong {
+  color: #302719;
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: 0 1px 0 rgb(255 250 240 / 18%);
+}
+:root[data-theme="light"] .homepage .hero-copy > p {
+  color: #594a34;
+  text-shadow: 0 1px 0 rgb(255 250 240 / 22%);
+}
+
+/* Keep one motion language: short, low-distance reveals and no stacked transforms. */
+main > * { animation: none !important; }
+.route-stage > * {
+  animation: route-content-enter 360ms cubic-bezier(.2,.72,.2,1) both;
+}
+@keyframes route-content-enter {
+  from { opacity: .01; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.js-reveal [data-reveal] {
+  opacity: 0;
+  translate: 0 16px;
+  transform: none !important;
+  filter: none !important;
+  transition:
+    opacity 460ms cubic-bezier(.2,.72,.2,1),
+    translate 460ms cubic-bezier(.2,.72,.2,1);
+  transition-delay: 0ms;
+  will-change: opacity, translate;
+}
+.js-reveal [data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+.js-reveal .product-card[data-reveal].is-in:hover,
+.js-reveal .product-card[data-reveal]:hover,
+.product-grid .product-card:hover,
+.product-grid .product-card:focus-within {
+  translate: 0 -5px;
+  transform: none;
+}
+.site-header,
+.site-atmosphere,
+.site-atmosphere-orbit,
+.site-atmosphere-sweep,
+.site-atmosphere-glass-ribbon {
+  transition-duration: 420ms;
+}
+::view-transition-old(root) {
+  animation: 170ms cubic-bezier(.4,0,1,1) both route-view-out;
+}
+::view-transition-new(root) {
+  animation: 300ms cubic-bezier(.2,.72,.2,1) both route-view-in;
+}
+@keyframes route-view-out {
+  to { opacity: 0; filter: blur(2px); }
+}
+@keyframes route-view-in {
+  from { opacity: 0; filter: blur(2px); transform: translateY(8px) scale(.995); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-site-frame .site-atmosphere,
+  .homepage .hero-artwork,
+  .homepage .hero-artwork img,
+  .homepage .hero-copy,
+  .homepage .hero-features,
+  .js-reveal [data-reveal],
+  .route-stage > *,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
+    translate: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
