@@ -1642,3 +1642,179 @@ body { background: #08090a; }
   .main-nav.is-open,
   .nav-dropdown.is-open .nav-dropdown-panel { animation: none !important; }
 }
+
+
+/* Final homepage polish: brighter graphite glass for catalog cards and brand tiles.
+   The product photography stays untouched; only the surrounding surfaces are lifted. */
+:root[data-theme="dark"] .homepage .category-pill,
+:root[data-theme="dark"] .homepage .product-card {
+  border-color: rgb(214 222 235 / 19%) !important;
+  color: #f1f3f6 !important;
+  background: linear-gradient(145deg, rgb(48 54 64 / 94%), rgb(30 35 43 / 91%)) !important;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 22%), inset 0 1px rgb(255 255 255 / 5%);
+  backdrop-filter: blur(16px) saturate(1.16);
+  -webkit-backdrop-filter: blur(16px) saturate(1.16);
+}
+:root[data-theme="dark"] .homepage .category-pill:hover,
+:root[data-theme="dark"] .homepage .product-card:hover,
+:root[data-theme="dark"] .homepage .product-card:focus-within {
+  border-color: rgb(220 207 176 / 52%) !important;
+  background: linear-gradient(145deg, rgb(59 66 77 / 96%), rgb(35 41 50 / 94%)) !important;
+  box-shadow: 0 22px 48px rgb(0 0 0 / 30%), inset 0 1px rgb(255 255 255 / 8%);
+}
+:root[data-theme="dark"] .homepage .category-orb,
+:root[data-theme="dark"] .homepage .product-photo {
+  border-color: rgb(222 229 239 / 12%) !important;
+  background: radial-gradient(ellipse at 50% 35%, #343b46 0%, #252b34 74%, #20252d 100%) !important;
+}
+:root[data-theme="dark"] .homepage .product-card-copy,
+:root[data-theme="dark"] .homepage .category-name {
+  color: #f1f1ee !important;
+}
+:root[data-theme="dark"] .homepage .product-meta,
+:root[data-theme="dark"] .homepage .product-meta span:first-child {
+  color: #c2c8d1 !important;
+}
+:root[data-theme="dark"] .homepage .brand-mark {
+  border-color: rgb(218 226 238 / 22%) !important;
+  color: #f4f2ed !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(132 151 180 / 22%), transparent 72%),
+    linear-gradient(145deg, #343b46, #252b35 78%) !important;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 22%), inset 0 1px rgb(255 255 255 / 7%);
+}
+:root[data-theme="dark"] .homepage .brand-mark:hover,
+:root[data-theme="dark"] .homepage .brand-mark:focus-within {
+  border-color: rgb(223 207 169 / 60%) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(160 173 194 / 27%), transparent 72%),
+    linear-gradient(145deg, #404958, #2b323d 78%) !important;
+  box-shadow: 0 20px 42px rgb(0 0 0 / 30%), inset 0 1px rgb(255 255 255 / 10%);
+}
+:root[data-theme="dark"] .homepage .brand-mark small,
+:root[data-theme="dark"] .homepage .brand-mark-fallback.is-name-fallback {
+  color: #f0eee9 !important;
+}
+:root[data-theme="dark"] .homepage .brand-mark-image {
+  max-width: min(100%, 118px);
+  border-radius: 8px;
+  background: rgb(247 244 237 / 96%) !important;
+  box-shadow: 0 5px 18px rgb(0 0 0 / 14%);
+}
+
+/* Collections brand tiles receive the same lifted material without changing
+   the admin-supplied logo or its proportions. */
+:root[data-theme="dark"] .collections-brand-section .brand-mark {
+  border-color: rgb(218 226 238 / 22%) !important;
+  color: #f4f2ed !important;
+  background: radial-gradient(ellipse at 50% 0%, rgb(132 151 180 / 20%), transparent 72%), linear-gradient(145deg, #343b46, #252b35 78%) !important;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 22%), inset 0 1px rgb(255 255 255 / 7%);
+}
+:root[data-theme="dark"] .collections-brand-section .brand-mark small { color: #f0eee9 !important; }
+:root[data-theme="dark"] .collections-brand-section .brand-mark-image { background: rgb(247 244 237 / 96%) !important; border-radius: 8px; }
+
+/* The lead homepage hero keeps its existing composition. Motion is now tied to
+   actual scroll progress, with a very restrained idle float on the headphones. */
+@media (prefers-reduced-motion: no-preference) {
+  .homepage .hero-artwork img.is-ready {
+    animation: yomart-headphone-float 8.5s ease-in-out infinite alternate;
+    transform-origin: 72% 52%;
+  }
+  .homepage .hero-copy,
+  .homepage .hero-features { will-change: transform, opacity; }
+}
+@keyframes yomart-headphone-float {
+  from { translate: 0 0; }
+  to { translate: 0 -9px; }
+}
+
+/* Scroll reveals were previously too subtle to notice. Give each section and
+   card a clear, staggered entrance as it enters the viewport. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal .homepage [data-reveal]:not(.is-in),
+  .js-reveal .collections-page [data-reveal]:not(.is-in),
+  .js-reveal .catalog-page [data-reveal]:not(.is-in) {
+    opacity: 0 !important;
+    transform: translate3d(0, 38px, 0) scale(.975) !important;
+    filter: blur(5px);
+  }
+  .js-reveal .homepage [data-reveal].is-in,
+  .js-reveal .collections-page [data-reveal].is-in,
+  .js-reveal .catalog-page [data-reveal].is-in {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+    filter: blur(0);
+    transition: opacity 780ms cubic-bezier(.16,.84,.24,1), transform 850ms cubic-bezier(.16,.84,.24,1), filter 780ms ease;
+    transition-delay: calc(var(--reveal-index, 0) * 65ms);
+  }
+  .js-reveal .homepage .category-pill,
+  .js-reveal .homepage .product-card,
+  .js-reveal .homepage .brand-mark,
+  .js-reveal .homepage .collection-card {
+    transition: transform 420ms cubic-bezier(.16,.84,.24,1), border-color 280ms ease, box-shadow 420ms ease, background 420ms ease;
+  }
+}
+
+/* A route receives an elegant entrance even where the View Transition API is
+   unavailable; supported browsers also animate the outgoing page snapshot. */
+@media (prefers-reduced-motion: no-preference) {
+  .route-stage > * { animation: yomart-route-arrive 680ms cubic-bezier(.16,.84,.24,1) both; }
+  @keyframes yomart-route-arrive {
+    from { opacity: 0; transform: translate3d(0, 22px, 0) scale(.99); filter: blur(4px); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+  }
+  ::view-transition-old(root) { animation: yomart-view-out 360ms cubic-bezier(.4,0,1,1) both !important; }
+  ::view-transition-new(root) { animation: yomart-view-in 620ms cubic-bezier(.16,.84,.24,1) both !important; }
+}
+
+/* Mobile navigation now animates both opening and closing instead of vanishing
+   immediately when its display switches to none. */
+@media (max-width: 900px) {
+  .site-header .main-nav,
+  .home-site-frame .site-header .main-nav {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, -12px, 0) scale(.985);
+    transform-origin: top center;
+    transition: opacity 230ms ease, transform 320ms cubic-bezier(.16,.84,.24,1), visibility 230ms;
+  }
+  .site-header .main-nav.is-open,
+  .home-site-frame .site-header .main-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .site-header .main-nav a,
+  .site-header .main-nav .nav-dropdown-trigger { transition: background 220ms ease, color 220ms ease, transform 260ms ease; }
+}
+.nav-dropdown-panel[aria-hidden="true"] {
+  opacity: 0;
+  transform: translate3d(0, -7px, 0) scale(.985);
+  visibility: hidden;
+  transition: opacity 180ms ease, transform 220ms ease, visibility 180ms;
+}
+.nav-dropdown-panel[aria-hidden="false"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  visibility: visible;
+  transition: opacity 220ms ease, transform 280ms cubic-bezier(.16,.84,.24,1), visibility 0s;
+}
+.nav-dropdown-panel[aria-hidden="false"] { animation: none !important; }
+
+/* Filter changes in Shop also transition, even though the route stays /products. */
+.catalog-products { animation: yomart-catalog-results-in 480ms cubic-bezier(.16,.84,.24,1) both; }
+@keyframes yomart-catalog-results-in {
+  from { opacity: .45; transform: translate3d(0, 12px, 0); filter: blur(2px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homepage .hero-artwork img.is-ready,
+  .route-stage > *,
+  .catalog-products { animation: none !important; }
+  .js-reveal .homepage [data-reveal],
+  .js-reveal .collections-page [data-reveal],
+  .js-reveal .catalog-page [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+}
