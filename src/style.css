@@ -1757,3 +1757,17 @@ main > * { animation: page-enter 520ms var(--ease-emphasized) both; }
 @media (prefers-reduced-motion: reduce) {
   .homepage .hero-copy, .homepage .hero-artwork, .homepage .hero-features { transform: none !important; opacity: 1 !important; }
 }
+
+
+/* Premium interaction and route motion refinements. */
+.route-stage { transform-origin: 50% 0; }
+.route-stage > * { animation: yomart-route-enter 560ms cubic-bezier(.16,.84,.24,1) both; }
+@keyframes yomart-route-enter {
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.995); filter: blur(3px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+.main-nav a, .nav-dropdown-trigger, .account-link, .bag-link, .menu-toggle { transition: color 220ms ease, background 220ms ease, border-color 220ms ease, box-shadow 260ms ease, transform 260ms var(--ease-emphasized); }
+.main-nav a:hover, .nav-dropdown-trigger:hover, .account-link:hover, .bag-link:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) {
+  .route-stage > * { animation: none; }
+}
