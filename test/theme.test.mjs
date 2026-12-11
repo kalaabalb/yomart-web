@@ -55,3 +55,9 @@ test('product gallery preserves full product imagery and cart interactions use s
   assert.match(productPage, /aria-pressed=\{selected === index\}/);
   assert.match(cartPage, /updateQuantity\(item\.productId, item\.quantity \+ 1\)/);
 });
+
+test('Shop route wrapper stays transparent so the shared atmosphere is not covered', async () => {
+  const styles = await readFile(new URL('../src/theme.css', import.meta.url), 'utf8');
+  assert.match(styles, /:root\[data-theme="dark"\] \.catalog-page\s*\{\s*background: transparent !important;/);
+  assert.doesNotMatch(styles, /:root\[data-theme="light"\] \.catalog-page\s*\{\s*background: linear-gradient/);
+});
