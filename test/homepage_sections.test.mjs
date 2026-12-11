@@ -54,8 +54,7 @@ test('homepage lower sections keep real catalog actions, visible benefit copy, a
   assert.match(styles, /\.homepage > \.content-section \{[^}]*border: 0; border-radius: 0;[^}]*background: transparent; box-shadow: none/);
   assert.match(await read('../src/theme.css'), /:root\[data-theme="light"\] \.homepage > \.content-section \{ color: #[a-f0-9]+; background: transparent; box-shadow: none/);
   assert.doesNotMatch(footer, /to="\/#about"/);
-  assert.match(home, /getPosters\(/);
-  assert.match(home, /imageUrl\(poster\.imageUrl\)/);
-  assert.match(home, /poster\?\.isActive !== false/);
-  assert.ok(home.indexOf('homepage-poster-rail') > home.indexOf('id="brands"'), 'admin-managed posters follow catalog sections, not the hero');
+  assert.doesNotMatch(home, /getPosters\(|publicPosters|homepage-poster-rail|homepage-poster/);
+  assert.match(home, /id="home-collections"/);
+  assert.ok(home.indexOf('id="home-collections"') < home.indexOf('id="brands"'), 'the intended collections rail remains above brands');
 });
