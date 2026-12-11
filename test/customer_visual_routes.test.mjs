@@ -156,6 +156,8 @@ test('storefront product cards lift on hover, Shop photography is full-bleed, an
   assert.match(theme, /\.product-card \{ animation: none; \}/);
   assert.match(theme, /\.catalog-page \.product-photo \{[\s\S]*?border: 0;[\s\S]*?border-radius: 0/);
   assert.match(theme, /catalog-page \.catalog-controls \{[\s\S]*?background: transparent/);
+  assert.match(theme, /:root\[data-theme="light"\] \.catalog-page \{[\s\S]*?rgb\(247 240 229 \/ 42%\)/);
+  assert.match(theme, /:root\[data-theme="dark"\] \.catalog-page \{[\s\S]*?rgb\(8 9 10 \/ 42%\)/);
   assert.match(theme, /url\('\/yomart-glass-atmosphere\.svg'\)/);
   assert.match(theme, /@keyframes lamp-theme-wave-spread/);
   assert.match(shell, /key=\{location\.pathname\}/);
