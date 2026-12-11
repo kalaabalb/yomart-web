@@ -1157,3 +1157,13 @@ body { background: #08090a; }
 
 /* Product cards are revealed by the shared observer; remove the legacy fill-mode animation so hover transforms remain interactive. */
 .product-card { animation: none; }
+
+
+/* Let the shared glass-and-light second layer show through the Shop page in both themes. */
+.catalog-page { background: transparent !important; }
+:root[data-theme="light"] .catalog-page {
+  background: linear-gradient(180deg, rgb(247 240 229 / 42%) 0%, rgb(241 231 214 / 26%) 48%, rgb(244 236 223 / 34%) 100%) !important;
+}
+:root[data-theme="dark"] .catalog-page {
+  background: linear-gradient(180deg, rgb(8 9 10 / 42%) 0%, rgb(8 9 10 / 25%) 55%, rgb(8 9 10 / 34%) 100%) !important;
+}
