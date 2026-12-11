@@ -179,3 +179,32 @@ test('lamp lighting transition is a translucent backdrop effect, atmosphere is s
   assert.match(styles, /\.homepage-footer\s*\{[\s\S]*?padding: 26px[\s\S]*?!important/);
   assert.match(styles, /\.homepage-footer \.homepage-footer-contacts\s*\{[\s\S]*?padding: 10px 14px !important/);
 });
+
+
+test('homepage brand and commerce cards use lifted graphite glass instead of near-black slabs', async () => {
+  const styles = await read('../src/theme.css');
+  assert.match(styles, /:root\[data-theme="dark"\] \.homepage \.category-pill,[\s\S]*?:root\[data-theme="dark"\] \.homepage \.product-card\s*\{[\s\S]*?linear-gradient\(145deg, rgb\(48 54 64 \/ 94%\), rgb\(30 35 43 \/ 91%\)\)/);
+  assert.match(styles, /:root\[data-theme="dark"\] \.homepage \.brand-mark\s*\{[\s\S]*?linear-gradient\(145deg, #343b46, #252b35 78%\)/);
+  assert.match(styles, /:root\[data-theme="dark"\] \.collections-brand-section \.brand-mark/);
+  assert.match(styles, /brand-mark-image\s*\{[\s\S]*?background: rgb\(247 244 237 \/ 96%\) !important/);
+});
+
+test('homepage and collection content visibly reveals on scroll and mobile navigation animates both directions', async () => {
+  const [styles, shell] = await Promise.all([read('../src/theme.css'), read('../src/components/SiteShell.jsx')]);
+  assert.match(styles, /\.js-reveal \.homepage \[data-reveal\]:not\(\.is-in\)[\s\S]*?translate3d\(0, 38px, 0\) scale\(\.975\)/);
+  assert.match(styles, /\.js-reveal \.homepage \[data-reveal\]\.is-in/);
+  assert.match(styles, /visibility: hidden;[\s\S]*?transform: translate3d\(0, -12px, 0\) scale\(\.985\)/);
+  assert.match(styles, /\.site-header \.main-nav\.is-open[\s\S]*?visibility: visible/);
+  assert.match(styles, /\.nav-dropdown-panel\[aria-hidden="false"\][\s\S]*?transition: opacity 220ms ease/);
+  assert.match(styles, /::view-transition-old\(root\)/);
+  assert.match(shell, /document\.startViewTransition\(\(\) => navigate\(next\)\)/);
+});
+
+test('Shop category query changes use route transitions where supported and keep scroll parallax', async () => {
+  const [page, shell, styles] = await Promise.all([
+    read('../src/pages/ProductsPage.jsx'), read('../src/components/SiteShell.jsx'), read('../src/theme.css'),
+  ]);
+  assert.match(page, /--catalog-scroll-progress/);
+  assert.match(styles, /\.catalog-products \{ animation: yomart-catalog-results-in/);
+  assert.match(shell, /destination\.pathname === location\.pathname && destination\.search === location\.search/);
+});
