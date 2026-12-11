@@ -69,7 +69,7 @@ export function SiteShell({ children }) {
       if (destination.origin !== window.location.origin) return;
       const next = `${destination.pathname}${destination.search}${destination.hash}`;
       const current = `${location.pathname}${location.search}${location.hash}`;
-      if (next === current || destination.pathname === location.pathname || typeof document.startViewTransition !== 'function') return;
+      if (next === current || (destination.pathname === location.pathname && destination.search === location.search) || typeof document.startViewTransition !== 'function') return;
       event.preventDefault();
       document.startViewTransition(() => navigate(next));
     };
