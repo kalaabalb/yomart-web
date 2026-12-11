@@ -1175,3 +1175,60 @@ body { background: #08090a; }
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+
+
+/* Final interaction pass: keep card lift animated, restore folder tabs, and align the lighting wave with the left-side pendant. */
+.homepage .product-card {
+  transition: transform 340ms cubic-bezier(.16,.84,.24,1), border-color 260ms ease, box-shadow 340ms ease;
+}
+.homepage .product-card:hover,
+.homepage .product-card:focus-within {
+  transform: translate3d(0, -7px, 0) scale(1.012);
+}
+.site-header .main-nav a.active,
+.site-header .main-nav .nav-dropdown-trigger.active {
+  min-height: 44px;
+  border: 1px solid var(--card-edge);
+  border-bottom-color: transparent;
+  border-radius: 10px 10px 0 0;
+  color: var(--color-text);
+  background: var(--card-glass);
+  box-shadow: 0 -1px rgb(255 255 255 / 5%);
+}
+.site-header .main-nav a.active:hover,
+.site-header .main-nav .nav-dropdown-trigger.active:hover {
+  background: var(--card-glass);
+}
+.vintage-lamp {
+  top: 76px;
+  right: auto;
+  left: clamp(13px, 2vw, 30px);
+}
+.lamp-theme-wave {
+  clip-path: circle(0 at 78px 154px);
+}
+@keyframes lamp-theme-wave-spread {
+  0% { clip-path: circle(0 at 78px 154px); opacity: .98; }
+  78% { clip-path: circle(165vmax at 78px 154px); opacity: .98; }
+  100% { clip-path: circle(165vmax at 78px 154px); opacity: 0; }
+}
+@media (max-width: 720px) {
+  .vintage-lamp {
+    top: 132px;
+    right: auto;
+    left: 8px;
+  }
+  .lamp-theme-wave {
+    clip-path: circle(0 at 40px 170px);
+  }
+  @keyframes lamp-theme-wave-spread {
+    0% { clip-path: circle(0 at 40px 170px); opacity: .98; }
+    78% { clip-path: circle(165vmax at 40px 170px); opacity: .98; }
+    100% { clip-path: circle(165vmax at 40px 170px); opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homepage .product-card { transition: none !important; }
+  .homepage .product-card:hover,
+  .homepage .product-card:focus-within { transform: none !important; }
+}
