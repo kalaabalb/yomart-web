@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, BadgeCheck, ShieldCheck, Truck } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { getBrands, getCategories, getCollections, getPosters, getProducts } from '../api/catalog.js';
+import { getBrands, getCategories, getCollections, getProducts } from '../api/catalog.js';
 import { imageUrl, priceLabel, productId } from '../api/http.js';
 import { useResource } from '../hooks.js';
 import { deployment } from '../config/runtime.js';
@@ -22,7 +22,6 @@ export default function HomePage() {
   const categories = useCatalogData('catalog-categories', (signal) => getCategories({ signal }), 'categories');
   const brands = useCatalogData('catalog-brands', (signal) => getBrands({ signal }), 'brands');
   const collections = useCatalogData('catalog-collections', (signal) => getCollections({ signal }), 'collections');
-  const posters = useCatalogData('catalog-posters', (signal) => getPosters({ signal }), 'posters');
   const heroRef = useRef(null);
   useEffect(() => {
     const hero = heroRef.current;
@@ -57,7 +56,6 @@ export default function HomePage() {
     if (brandId && !brandProducts.has(brandId)) brandProducts.set(brandId, product);
   }
   const publicCollections = (collections.value || []).filter((collection) => !isSyntheticCollection(collection));
-  const publicPosters = (posters.value || []).filter((poster) => poster?.isActive !== false && poster?.active !== false && poster?.imageUrl && !/\b(staging|test|demo|sample)\b/i.test(poster?.posterName || ''));
   const publicCategories = (categories.value || []).filter((category) => category?.isActive !== false && category?.active !== false && !/\b(staging|test|demo|sample)\b/i.test(category?.name || ''));
   const publicBrands = (brands.value || []).filter((brand) => brand?.isActive !== false && brand?.active !== false && !/\b(staging|test|demo|sample)\b/i.test(brand?.name || ''));
   return <div className="homepage">
@@ -110,11 +108,6 @@ export default function HomePage() {
       })}</div>}
     </section>}
 
-    {publicPosters.length > 0 && <section className="homepage-poster-rail" aria-label="Published YoMart banners" data-reveal>
-      {publicPosters.slice(0, 3).map((poster) => <figure className="homepage-poster" key={poster._id || poster.id}>
-        <CatalogImage src={imageUrl(poster.imageUrl)} alt={`${poster.posterName}${poster.subtitle ? ` — ${poster.subtitle}` : ''}`} loading="lazy" decoding="async" fallback={null} />
-      </figure>)}
-    </section>}
 
   </div>;
 }
