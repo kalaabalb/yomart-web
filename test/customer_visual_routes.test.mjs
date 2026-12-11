@@ -166,3 +166,16 @@ test('storefront product cards lift on hover, Shop photography is full-bleed, an
   assert.doesNotMatch(home, /getPosters\(|homepage-poster-rail/);
   assert.match(atmosphere, /linearGradient id="glassA"/);
 });
+
+
+test('lamp lighting transition is a translucent backdrop effect, atmosphere is shared across themes and routes, and footer spacing is compact', async () => {
+  const styles = await readFile(new URL('../src/theme.css', import.meta.url), 'utf8');
+  assert.match(styles, /\.lamp-theme-wave\s*\{[^}]*z-index: 0 !important/);
+  assert.match(styles, /\.lamp-theme-wave\s*\{[^}]*pointer-events: none !important/);
+  assert.match(styles, /\.lamp-theme-wave\s*\{[\s\S]*?mix-blend-mode: soft-light/);
+  assert.match(styles, /:root\[data-theme="light"\] \.site-atmosphere\s*\{[\s\S]*?url\('\/yomart-glass-atmosphere\.svg'\)/);
+  assert.match(styles, /:root\[data-theme="dark"\] \.site-atmosphere \{ opacity: \.9 !important; \}/);
+  assert.match(styles, /\.site-atmosphere\.tone-home \.site-atmosphere-orbit-outer,[\s\S]*?\.site-atmosphere\.tone-store \.site-atmosphere-orbit-outer/);
+  assert.match(styles, /\.homepage-footer\s*\{[\s\S]*?padding: 26px[\s\S]*?!important/);
+  assert.match(styles, /\.homepage-footer \.homepage-footer-contacts\s*\{[\s\S]*?padding: 10px 14px !important/);
+});
