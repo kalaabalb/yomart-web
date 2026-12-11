@@ -15,6 +15,7 @@ export function SiteShell({ children }) {
   const [search, setSearch] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const [theme, setTheme] = useState(readThemePreference);
+  const [themeWave, setThemeWave] = useState(0);
   const categoryMenuRef = useRef(null);
   const categoryTriggerRef = useRef(null);
   const navigate = useNavigate();
@@ -104,12 +105,15 @@ export function SiteShell({ children }) {
   const isAuth = location.pathname === '/login' || location.pathname === '/register';
   const atmosphereTone = isHome ? 'home' : isCatalog ? 'catalog' : isCollections ? 'collections' : isAuth ? 'auth' : isSupport ? 'support' : 'store';
   return <div className={`site-frame${isHome ? ' home-site-frame' : ''}${isCatalog ? ' catalog-site-frame' : ''}${isShopIndex ? ' shop-index-site-frame' : ''}${isCollections ? ' collections-site-frame' : ''}${isSupport ? ' support-site-frame' : ''}${isAuth ? ' auth-site-frame' : ''}`}>
-    <VintageLampSwitch theme={theme} onToggle={() => { const next = theme === 'dark' ? 'light' : 'dark'; setTheme(next); saveThemePreference(next); }} />
+    <VintageLampSwitch theme={theme} onToggle={() => { const next = theme === 'dark' ? 'light' : 'dark'; setTheme(next); setThemeWave((wave) => wave + 1); saveThemePreference(next); }} />
     <div className={`site-atmosphere tone-${atmosphereTone}`} aria-hidden="true">
       <span className="site-atmosphere-orbit site-atmosphere-orbit-outer" />
       <span className="site-atmosphere-orbit site-atmosphere-orbit-inner" />
       <span className="site-atmosphere-sweep" />
+      <span className="site-atmosphere-glass-ribbon site-atmosphere-glass-ribbon-one" />
+      <span className="site-atmosphere-glass-ribbon site-atmosphere-glass-ribbon-two" />
     </div>
+    {themeWave > 0 && <span key={themeWave} className="lamp-theme-wave" data-theme={theme} aria-hidden="true" />}
     <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
       <Link className="wordmark" to="/" aria-label="YoMart home"><img src="/yomart_gold_mark.png" alt="" /><span>YoMart</span></Link>
       <nav id="main-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
@@ -147,7 +151,7 @@ export function SiteShell({ children }) {
       <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
     </header>
     {notice && <div className="cart-toast" role="status">{notice}</div>}
-    <main className="route-stage">{children}</main>
+    <main className="route-stage" key={location.pathname}>{children}</main>
     <HomepageFooter />
   </div>;
 }
