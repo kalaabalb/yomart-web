@@ -145,3 +145,22 @@ test('customer page motion respects reduced-motion preferences', async () => {
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.cart-empty-art \{ animation: none !important; \}/);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.auth-page \.auth-laptop-art,[\s\S]*?\.auth-page \.auth-help-art \{ animation: none !important/);
 });
+
+
+test('storefront product cards lift on hover, Shop photography is full-bleed, and the lamp controls shared motion', async () => {
+  const [theme, styles, shell, home, atmosphere] = await Promise.all([
+    read('../src/theme.css'), read('../src/style.css'), read('../src/components/SiteShell.jsx'),
+    read('../src/pages/HomePage.jsx'), read('../public/yomart-glass-atmosphere.svg'),
+  ]);
+  assert.match(theme, /\.js-reveal \.product-card\[data-reveal\]\.is-in:hover/);
+  assert.match(theme, /\.product-card \{ animation: none; \}/);
+  assert.match(theme, /\.catalog-page \.product-photo \{[\s\S]*?border: 0;[\s\S]*?border-radius: 0/);
+  assert.match(theme, /catalog-page \.catalog-controls \{[\s\S]*?background: transparent/);
+  assert.match(theme, /url\('\/yomart-glass-atmosphere\.svg'\)/);
+  assert.match(theme, /@keyframes lamp-theme-wave-spread/);
+  assert.match(shell, /key=\{location\.pathname\}/);
+  assert.match(shell, /className="lamp-theme-wave"/);
+  assert.match(styles, /@keyframes yomart-route-enter/);
+  assert.doesNotMatch(home, /getPosters\(|homepage-poster-rail/);
+  assert.match(atmosphere, /linearGradient id="glassA"/);
+});
