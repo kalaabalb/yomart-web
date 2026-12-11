@@ -39,3 +39,19 @@ test('storefront product cards, folder navigation and left pendant use the share
   assert.match(lamp, /M320 347V448/);
   assert.match(lamp, /y="432" width="26" height="56"/);
 });
+
+
+test('product gallery preserves full product imagery and cart interactions use shared motion', async () => {
+  const styles = await readFile(new URL('../src/theme.css', import.meta.url), 'utf8');
+  const productPage = await readFile(new URL('../src/pages/ProductPage.jsx', import.meta.url), 'utf8');
+  const cartPage = await readFile(new URL('../src/pages/CartPage.jsx', import.meta.url), 'utf8');
+
+  assert.match(styles, /\.detail-slide img\s*\{[^}]*object-fit: contain/);
+  assert.match(styles, /\.thumbnail\.is-selected\s*\{[^}]*border-color: var\(--color-gold-500\)/);
+  assert.match(styles, /\.cart-line:hover\s*\{[^}]*transform: translateY\(-3px\)/);
+  assert.match(styles, /\.cart-line:hover \.cart-line-photo img\s*\{[^}]*transform: scale\(1\.045\)/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(productPage, /onScroll=\{onGalleryScroll\}/);
+  assert.match(productPage, /aria-pressed=\{selected === index\}/);
+  assert.match(cartPage, /updateQuantity\(item\.productId, item\.quantity \+ 1\)/);
+});
