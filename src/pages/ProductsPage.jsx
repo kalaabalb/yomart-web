@@ -25,7 +25,6 @@ export default function ProductsPage() {
   const preview = deployment.buildEnv !== 'production';
   const search = params.get('q') || '';
   const category = params.get('category') || '';
-  const dealsOnly = params.get('deals') === 'true';
   const [stockOnly, setStockOnly] = useState(!preview && params.get('inStock') === 'true');
   const [viewMode, setViewMode] = useState('grid');
   const [sortOrder, setSortOrder] = useState('default');
@@ -35,18 +34,13 @@ export default function ProductsPage() {
   const categories = useResource((signal) => getCategories({ signal }), 'catalog-categories', 'categories');
   const resource = useResource((signal) => getProducts({ search, category, inStock: stockOnly ? 'true' : '' }, { signal }), `${search}|${category}|${stockOnly}`, 'products');
   const products = resource.value || [];
-  const matchingProducts = dealsOnly ? products.filter((item) => {
-    const price = Number(item.price);
-    const offerPrice = Number(item.offerPrice);
-    return Number.isFinite(price) && Number.isFinite(offerPrice) && price > 0 && offerPrice > 0 && offerPrice < price;
-  }) : products;
+  const matchingProducts = products;
   const orderedProducts = [...matchingProducts].sort((first, second) => {
     if (sortOrder === 'name-asc') return String(first.name || '').localeCompare(String(second.name || ''));
     if (sortOrder === 'name-desc') return String(second.name || '').localeCompare(String(first.name || ''));
     return 0;
   });
-  const heroPool = dealsOnly ? matchingProducts : products;
-  const heroProduct = heroPool.find((item) => !/\b(staging|test|demo|sample)\b/i.test(item.name || '') && /phone|iphone|galaxy|smartphone/i.test(item.name || '') && item.images?.some((image) => image?.url));
+  const heroProduct = products.find((item) => !/\b(staging|test|demo|sample)\b/i.test(item.name || '') && /phone|iphone|galaxy|smartphone/i.test(item.name || '') && item.images?.some((image) => image?.url));
   const heroImage = heroProduct && [...heroProduct.images].sort((a, b) => Number(a.image) - Number(b.image))[0]?.url;
 
   function changeCategory(value) {
@@ -56,17 +50,15 @@ export default function ProductsPage() {
   }
 
   const activeCategory = (categories.value || []).find((item) => (item._id || item.id) === category);
-  return <div className={`catalog-page${dealsOnly ? ' is-deals-page' : ''}`}>
+  return <div className="catalog-page">
     <header className="catalog-hero">
       <div className="catalog-hero-art" aria-hidden="true">
-        {dealsOnly
-          ? heroImage && <CatalogImage className="catalog-hero-product" src={imageUrl(heroImage)} alt="" loading="eager" fetchPriority="high" decoding="async" fallback={null} />
-          : <img className="catalog-hero-artwork" src="/shop-floating-phone-hero.webp" alt="" loading="eager" fetchPriority="high" decoding="async" />}
+        <img className="catalog-hero-artwork" src="/shop-floating-phone-hero.webp" alt="" loading="eager" fetchPriority="high" decoding="async" />
       </div>
       <div className="catalog-hero-copy">
         <nav className="catalog-breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">›</span><span>{activeCategory?.name || 'Shop'}</span></nav>
-        <h1>{activeCategory?.name || (dealsOnly ? 'Deals' : 'Shop')}</h1>
-        <p>{dealsOnly ? 'Browse products with offers listed in the catalog.' : 'Discover premium products, handpicked for you.'}</p>
+        <h1>{activeCategory?.name || 'Shop'}</h1>
+        <p>Discover premium products, handpicked for you.</p>
       </div>
     </header>
     <div className="catalog-content">
@@ -89,7 +81,7 @@ export default function ProductsPage() {
         </div>
         <div className="catalog-results"><span>{resource.loading ? 'Loading catalog' : resource.error ? 'Catalog unavailable' : `${matchingProducts.length} ${matchingProducts.length === 1 ? 'product' : 'products'}`}</span><div className="catalog-view-controls" role="group" aria-label="Product layout"><label className="catalog-sort"><span>Sort</span><select aria-label="Sort products" value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}><option value="default">Featured</option><option value="name-asc">Name: A–Z</option><option value="name-desc">Name: Z–A</option></select></label><button type="button" aria-label="Grid view" aria-pressed={viewMode === 'grid'} className={viewMode === 'grid' ? 'is-active' : ''} onClick={() => setViewMode('grid')}><Grid2X2 size={19} /></button><button type="button" aria-label="List view" aria-pressed={viewMode === 'list'} className={viewMode === 'list' ? 'is-active' : ''} onClick={() => setViewMode('list')}><List size={20} /></button></div></div>
         <div className={`catalog-products ${viewMode}`}>
-          {resource.loading ? <ProductSkeletons /> : resource.error ? <ErrorState message={resource.error} onRetry={resource.retry} /> : orderedProducts.length ? <ProductGrid products={orderedProducts} /> : <EmptyState title={dealsOnly ? 'No current offers' : 'No matching products'} detail={dealsOnly ? 'Offers will appear here when they are listed in the catalog.' : preview ? 'Try another name or category.' : 'Try another name or category, or clear the in-stock filter.'} />}
+          {resource.loading ? <ProductSkeletons /> : resource.error ? <ErrorState message={resource.error} onRetry={resource.retry} /> : orderedProducts.length ? <ProductGrid products={orderedProducts} /> : <EmptyState title="No matching products" detail={preview ? 'Try another name or category.' : 'Try another name or category, or clear the in-stock filter.'} />}
         </div>
         {categories.error && <p className="inline-warning">Categories could not be loaded. Product search is still available.</p>}
       </section>

@@ -17,16 +17,16 @@ test('shop page keeps API-backed search and category filters in accessible deskt
   assert.match(page, /categoryIcon\(item\.name\)/);
   assert.match(page, /aria-label="Product layout"/);
   assert.match(page, /className=\{`catalog-products \$\{viewMode\}`\}/);
-  assert.match(page, /heroProduct = heroPool\.find/);
+  assert.match(page, /heroProduct = products\.find/);
   assert.match(page, /staging\|test\|demo\|sample/);
-  assert.match(shell, /const isDeals = isCatalog && new URLSearchParams\(location\.search\)\.get\('deals'\) === 'true'/);
-  assert.match(shell, /const isShop = .*&& !isDeals/);
-  assert.match(shell, /className=\{isDeals \? 'active' : undefined\}[^>]*to="\/products\?deals=true"/);
+  assert.match(shell, /const isCategoryView = isCatalog && Boolean\(new URLSearchParams\(location\.search\)\.get\('category'\)\)/);
+  assert.match(shell, /const isShop = \(isCatalog \|\| location\.pathname\.startsWith\('\/products\/'\)\) && !isCategoryView/);
+  assert.doesNotMatch(shell, /deals=true|isDeals|>Deals</);
   assert.match(shell, /const isSupport = location\.pathname === '\/support'/);
   assert.match(shell, /const isCollections = location\.pathname === '\/collections'/);
   assert.match(shell, /collections-site-frame/);
   assert.match(shell, /support-site-frame/);
-  for (const destination of ['Categories', 'Deals', 'Contact', 'Collections', 'Login', 'Register']) assert.match(shell, new RegExp(`>${destination}<`));
+  for (const destination of ['Categories', 'Contact', 'Collections', 'Login', 'Register']) assert.match(shell, new RegExp(`>${destination}<`));
   assert.doesNotMatch(shell, /to="\/#about"|>About<\/a>/);
   assert.doesNotMatch(shell, />Brands</);
   assert.match(page, /resource\.error \? 'Catalog unavailable'/);
@@ -52,12 +52,12 @@ test('shop presentation follows the approved editorial composition without inven
   const styles = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
   const artwork = await readFile(new URL('../public/shop-floating-phone-hero.webp', import.meta.url));
 
-  assert.match(shell, /isShopIndex && <div className="catalog-topline"><span>SHOP SMARTER\. LIVE BETTER\.<\/span><\/div>/);
-  assert.match(shell, /isShopIndex \? <Search size=\{16\} aria-hidden="true" \/> : <ArrowRight size=\{16\} \/>/);
+  assert.doesNotMatch(shell, /catalog-topline|SHOP SMARTER\. LIVE BETTER\./);
+  assert.match(shell, /<button aria-label="Submit search"><Search size=\{16\} aria-hidden="true" \/><\/button>/);
   assert.match(shell, /shop-index-site-frame/);
   assert.match(page, /loading="eager" fetchPriority="high"/);
   assert.match(page, /shop-floating-phone-hero\.webp/);
-  assert.match(page, /dealsOnly[\s\S]*?CatalogImage className="catalog-hero-product"/);
+  assert.doesNotMatch(page, /dealsOnly|catalog-hero-product|deals=true/);
   assert.equal(artwork.toString('ascii', 0, 4), 'RIFF');
   assert.equal(artwork.toString('ascii', 8, 12), 'WEBP');
   assert.match(page, /Discover premium products, handpicked for you\./);
@@ -66,15 +66,11 @@ test('shop presentation follows the approved editorial composition without inven
   assert.match(page, /heroProduct\?\.name \|\| 'Browse the catalog'/);
   assert.doesNotMatch(page, /247 products|\b124\b|\b96\b|categoryCount|productCount/);
   assert.match(styles, /\.shop-index-site-frame \.catalog-hero::before \{ opacity: 0; \}/);
-  assert.match(styles, /\.catalog-page\.is-deals-page \.catalog-hero-product \{ position: absolute; top: 0; right: 18%; width: auto; height: 210%/);
   assert.match(styles, /\.shop-index-site-frame \.catalog-hero-artwork \{ object-position: 40% center; \}/);
-  assert.match(styles, /\.catalog-page\.is-deals-page \.catalog-hero-product \{ top: 0; right: -34%; height: 250%/);
   assert.match(styles, /\.catalog-products \.product-grid \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
   assert.match(styles, /\.catalog-category-list button svg \{ width: 27px; height: 27px/);
   assert.match(styles, /\.catalog-sidebar-callout-art/);
-  assert.match(styles, /\.shop-index-site-frame \.main-nav \{ flex: 1 1 auto; justify-content: center/);
-  assert.match(styles, /\.shop-index-site-frame \.catalog-topline/);
-  assert.match(styles, /\.shop-index-site-frame \.main-nav\.is-open \{ display: flex; \}/);
+  assert.match(await readFile(new URL('../src/theme.css', import.meta.url), 'utf8'), /\.site-header \.main-nav,\s*\.home-site-frame \.site-header \.main-nav,\s*\.shop-index-site-frame \.site-header \.main-nav/);
 });
 
 test('shared product cards retain preview price and ordering restrictions with real detail links', async () => {

@@ -8,6 +8,7 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   const cartPage = await readFile(new URL('../src/pages/CartPage.jsx', import.meta.url), 'utf8');
   const shell = await readFile(new URL('../src/components/SiteShell.jsx', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
+  const themeStyles = await readFile(new URL('../src/theme.css', import.meta.url), 'utf8');
   const artwork = await readFile(new URL('../public/homepage-headphones-hero.png', import.meta.url));
   assert.deepEqual([...artwork.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
   assert.equal(artwork.readUInt32BE(16), 1672);
@@ -21,11 +22,13 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.doesNotMatch(page, /hero-silver-arc|hero-indicators/);
   assert.doesNotMatch(page, /hero-float|hero-search|hero-panel/);
   assert.doesNotMatch(shell, /preview-catalog-notice|Preview catalogue.*Prices and availability/);
-  assert.match(shell, /isShopIndex && <div className="catalog-topline"><span>SHOP SMARTER\. LIVE BETTER\./);
+  assert.doesNotMatch(shell, /catalog-topline|SHOP SMARTER\. LIVE BETTER\./);
+  assert.match(themeStyles, /@media \(min-width: 901px\)[\s\S]*?:root\[data-theme="dark"\] \.site-header \.main-nav,[\s\S]*?\.site-header \.main-nav \{ background: transparent; \}/);
+  assert.match(themeStyles, /@media \(max-width: 700px\)[\s\S]*?:root\[data-theme="light"\] \.homepage \.hero-artwork::after/);
   assert.doesNotMatch(styles, /\.announcement\s*\{|\.preview-catalog-notice\s*\{/);
   assert.match(styles, /html \{[^}]*overscroll-behavior-y: none/);
   assert.match(styles, /body \{[^}]*overscroll-behavior-y: none/);
-  for (const destination of ['Home', 'Shop', 'Categories', 'Deals', 'Contact', 'Collections', 'Login', 'Register']) {
+  for (const destination of ['Home', 'Shop', 'Categories', 'Contact', 'Collections', 'Login', 'Register']) {
     assert.match(shell, new RegExp(`>${destination}<`));
   }
   assert.doesNotMatch(shell, /to="\/#about"|>About<\/a>/);
@@ -55,7 +58,7 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.match(styles, /\.homepage \.hero-artwork img \{[^}]*opacity: 0/);
   assert.match(styles, /\.homepage \.hero-artwork img\.is-ready \{ opacity: 1/);
   assert.match(styles, /\.homepage \.hero-artwork::before[^}]*animation: homepage-light-sweep/);
-  assert.match(styles, /\.catalog-hero-product \{[^}]*animation: catalog-product-float/);
+  assert.match(styles, /\.catalog-hero-artwork \{[^}]*animation: catalog-product-float/);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?animation-duration: \.01ms !important/);
   assert.match(styles, /\.homepage \.hero-features small \{[^}]*font-size: \.72rem/);
   assert.match(styles, /\.homepage \.hero-features > div:nth-child\(3\) \{ grid-column: 1 \/ -1/);

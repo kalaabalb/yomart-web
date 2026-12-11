@@ -55,7 +55,7 @@ export function VintageLampSwitch({ theme, onToggle }) {
   }
 
   return <div className={`vintage-lamp${theme === 'light' ? ' is-lit' : ''}${pulled ? ' is-pulled' : ''}${dragging ? ' is-dragging' : ''}`}>
-    <svg className="lamp-art" viewBox="0 0 640 1120" role="img" aria-label="Vintage brass pendant lamp with pull cord">
+    <svg className="lamp-art" viewBox="210 0 220 580" role="img" aria-label="Vintage brass pendant lamp with pull cord">
       <defs>
         <radialGradient id="lampAmbient" cx="50%" cy="23%" r="55%"><stop offset="0" stopColor="#FFD98A" stopOpacity=".42"/><stop offset=".38" stopColor="#F5B94E" stopOpacity=".16"/><stop offset="1" stopColor="#F5B94E" stopOpacity="0"/></radialGradient>
         <radialGradient id="lampBulbGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#FFF6C7"/><stop offset=".2" stopColor="#FFE58D" stopOpacity=".88"/><stop offset=".56" stopColor="#FFC85B" stopOpacity=".32"/><stop offset="1" stopColor="#FFC85B" stopOpacity="0"/></radialGradient>
@@ -82,8 +82,8 @@ export function VintageLampSwitch({ theme, onToggle }) {
         <path d="M296 279C296 263 307 251 320 251C333 251 344 263 344 279V294C344 307 337 318 331 327H309C303 318 296 307 296 294V279Z" fill="#FFF2B9" stroke="#E9C66F" strokeWidth="2"/>
         <path d="M307 326H333V339H307z" fill="url(#lampBrass)"/><path d="M312 339V347M328 339V347" stroke="#A27B3C" strokeWidth="2"/>
       </g>
-      <g className="lamp-cord-art"><path d="M320 347V1020" stroke="#44351F" strokeWidth="4" opacity=".55"/><path d="M320 347V1020" stroke="url(#lampWire)" strokeWidth="2"/><path d="M320 347V1020" stroke="#FFF0B8" strokeWidth=".6" opacity=".8"/></g>
-      <g className="lamp-handle-art"><rect x="303" y="1004" width="34" height="78" rx="15" fill="#4A391F" opacity=".28" filter="url(#lampShadow)"/><rect x="307" y="986" width="26" height="77" rx="12" fill="url(#lampHandle)" stroke="#E8CF94" strokeWidth="2"/><path d="M312 994V1054" stroke="#FFF1C3" strokeWidth="2" strokeLinecap="round" opacity=".7"/><path d="M328 994V1054" stroke="#72552C" strokeWidth="1.5" strokeLinecap="round" opacity=".8"/><ellipse cx="320" cy="1024" rx="8" ry="29" fill="#FFF0B8" opacity=".12"/></g>
+      <g className="lamp-cord-art"><path d="M320 347V508" stroke="#44351F" strokeWidth="4" opacity=".55"/><path d="M320 347V508" stroke="url(#lampWire)" strokeWidth="2"/><path d="M320 347V508" stroke="#FFF0B8" strokeWidth=".6" opacity=".8"/></g>
+      <g className="lamp-handle-art"><rect x="303" y="505" width="34" height="58" rx="15" fill="#4A391F" opacity=".28" filter="url(#lampShadow)"/><rect x="307" y="492" width="26" height="56" rx="12" fill="url(#lampHandle)" stroke="#E8CF94" strokeWidth="2"/><path d="M312 499V540" stroke="#FFF1C3" strokeWidth="2" strokeLinecap="round" opacity=".7"/><path d="M328 499V540" stroke="#72552C" strokeWidth="1.5" strokeLinecap="round" opacity=".8"/><ellipse cx="320" cy="520" rx="8" ry="21" fill="#FFF0B8" opacity=".12"/></g>
     </svg>
     <button className="lamp-pull" type="button" onClick={clickPull} onPointerDown={startPull} onPointerMove={movePull} onPointerUp={endPull} onPointerCancel={endPull} aria-pressed={theme === 'light'} aria-label={`Pull the lamp cord to turn ${theme === 'dark' ? 'warm light' : 'dark'} mode on`} title="Pull the lamp cord to change the site lighting"><span className="sr-only">Toggle warm light theme</span></button>
   </div>;

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BadgePercent, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BadgeCheck, ShieldCheck, Truck } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { getBrands, getCategories, getCollections, getPosters, getProducts } from '../api/catalog.js';
@@ -73,15 +73,9 @@ export default function HomePage() {
       <div className="hero-features" aria-label="Shopping information">
         <div><Truck aria-hidden="true"/><span><strong>Wide Selection</strong><small>Across Categories</small></span></div>
         <div><ShieldCheck aria-hidden="true"/><span><strong>Trusted Marketplace</strong><small>Shop with Confidence</small></span></div>
-        <div><BadgePercent aria-hidden="true"/><span><strong>Great Deals</strong><small>Everyday</small></span></div>
+        <div><BadgeCheck aria-hidden="true"/><span><strong>Clear Offers</strong><small>When listed in catalog</small></span></div>
       </div>
     </section>
-
-    {publicPosters.length > 0 && <section className="homepage-poster-rail" aria-label="Published YoMart banners" data-reveal>
-      {publicPosters.slice(0, 3).map((poster) => <figure className="homepage-poster" key={poster._id || poster.id}>
-        <CatalogImage src={imageUrl(poster.imageUrl)} alt={`${poster.posterName}${poster.subtitle ? ` — ${poster.subtitle}` : ''}`} loading="lazy" decoding="async" fallback={null} />
-      </figure>)}
-    </section>}
 
     <section className="content-section" id="categories">
       <div className="section-heading" data-reveal><div><span className="eyebrow">Browse</span><h2>Shop by category</h2></div><Link className="text-link" to="/products">All products <ArrowRight size={16} /></Link></div>
@@ -114,6 +108,12 @@ export default function HomePage() {
           ? <Link className="homepage-brand-link" key={id} to={`/products/${encodeURIComponent(productId(linkedProduct))}`} aria-label={`Explore ${brand.name} in the catalog`}>{mark}</Link>
           : <div className="homepage-brand-link is-unavailable" key={id} title="No matching catalog product is currently listed">{mark}</div>;
       })}</div>}
+    </section>}
+
+    {publicPosters.length > 0 && <section className="homepage-poster-rail" aria-label="Published YoMart banners" data-reveal>
+      {publicPosters.slice(0, 3).map((poster) => <figure className="homepage-poster" key={poster._id || poster.id}>
+        <CatalogImage src={imageUrl(poster.imageUrl)} alt={`${poster.posterName}${poster.subtitle ? ` — ${poster.subtitle}` : ''}`} loading="lazy" decoding="async" fallback={null} />
+      </figure>)}
     </section>}
 
   </div>;

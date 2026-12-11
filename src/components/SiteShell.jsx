@@ -96,9 +96,9 @@ export function SiteShell({ children }) {
 
   const isHome = location.pathname === '/';
   const isCatalog = location.pathname === '/products';
-  const isDeals = isCatalog && new URLSearchParams(location.search).get('deals') === 'true';
-  const isShopIndex = isCatalog && !isDeals;
-  const isShop = (isCatalog || location.pathname.startsWith('/products/')) && !isDeals;
+  const isShopIndex = isCatalog;
+  const isCategoryView = isCatalog && Boolean(new URLSearchParams(location.search).get('category'));
+  const isShop = (isCatalog || location.pathname.startsWith('/products/')) && !isCategoryView;
   const isCollections = location.pathname === '/collections';
   const isSupport = location.pathname === '/support';
   const isAuth = location.pathname === '/login' || location.pathname === '/register';
@@ -110,7 +110,6 @@ export function SiteShell({ children }) {
       <span className="site-atmosphere-orbit site-atmosphere-orbit-inner" />
       <span className="site-atmosphere-sweep" />
     </div>
-    {isShopIndex && <div className="catalog-topline"><span>SHOP SMARTER. LIVE BETTER.</span></div>}
     <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
       <Link className="wordmark" to="/" aria-label="YoMart home"><img src="/yomart_gold_mark.png" alt="" /><span>YoMart</span></Link>
       <nav id="main-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
@@ -130,7 +129,6 @@ export function SiteShell({ children }) {
             {categories.loading ? <span className="nav-dropdown-status">Loading categories…</span> : categories.error ? <span className="nav-dropdown-status">Categories are temporarily unavailable.</span> : visibleCategories.map((category) => <Link key={category._id || category.id} to={`/products?category=${encodeURIComponent(category._id || category.id || '')}`} onClick={() => { setCategoriesOpen(false); setMenuOpen(false); }}>{category.name}</Link>)}
           </div>
         </div>
-        <Link className={isDeals ? 'active' : undefined} aria-current={isDeals ? 'page' : undefined} to="/products?deals=true">Deals</Link>
         <NavLink to="/support">Contact</NavLink>
         <Link className={isCollections ? 'active' : undefined} aria-current={isCollections ? 'page' : undefined} to="/collections">Collections</Link>
         {user && <NavLink to="/orders">Orders</NavLink>}
@@ -142,7 +140,7 @@ export function SiteShell({ children }) {
       <form className="header-search" onSubmit={submitSearch} role="search">
         <Search size={17} aria-hidden="true" />
         <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products" aria-label="Search products by name" enterKeyHint="search" />
-        <button aria-label="Submit search">{isShopIndex ? <Search size={16} aria-hidden="true" /> : <ArrowRight size={16} />}</button>
+        <button aria-label="Submit search"><Search size={16} aria-hidden="true" /></button>
       </form>
       <Link className="account-link" to={user ? '/account' : '/login'} aria-label={user ? `Account for ${user.name}` : 'Sign in or create an account'}><UserRound size={19} /><span>{user ? 'Account' : 'Sign in'}</span></Link>
       <Link className="bag-link" to="/cart" aria-label={`Shopping cart, ${itemCount} items`}><ShoppingBag size={20} />{itemCount > 0 && <span className="cart-count" key={itemCount}>{count}</span>}</Link>

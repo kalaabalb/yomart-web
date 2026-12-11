@@ -31,7 +31,7 @@ test('homepage lower sections keep real catalog actions, visible benefit copy, a
     read('../src/pages/HomePage.jsx'), read('../src/components/SiteShell.jsx'),
     read('../src/components/HomepageFooter.jsx'), read('../src/style.css'), read('../src/components/RetailerContacts.jsx'),
   ]);
-  for (const phrase of ['Wide Selection', 'Across Categories', 'Trusted Marketplace', 'Shop with Confidence', 'Great Deals', 'Everyday']) assert.match(home, new RegExp(phrase));
+  for (const phrase of ['Wide Selection', 'Across Categories', 'Trusted Marketplace', 'Shop with Confidence', 'Clear Offers', 'When listed in catalog']) assert.match(home, new RegExp(phrase));
   assert.match(home, /<ProductGrid products=\{productList\.slice\(0, 8\)\}/);
   assert.doesNotMatch(home, /homepage-collection-callout|featuredCollectionProduct|Explore the catalog/);
   assert.match(home, /<Link[^>]*to="\/collections"/);
@@ -57,4 +57,5 @@ test('homepage lower sections keep real catalog actions, visible benefit copy, a
   assert.match(home, /getPosters\(/);
   assert.match(home, /imageUrl\(poster\.imageUrl\)/);
   assert.match(home, /poster\?\.isActive !== false/);
+  assert.ok(home.indexOf('homepage-poster-rail') > home.indexOf('id="brands"'), 'admin-managed posters follow catalog sections, not the hero');
 });
