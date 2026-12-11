@@ -59,6 +59,24 @@ export function SiteShell({ children }) {
     };
   }, []);
 
+  // Use the browser's View Transition API for a real outgoing + incoming route transition.
+  useEffect(() => {
+    const onInternalNavigation = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!anchor || anchor.target || anchor.hasAttribute('download') || anchor.getAttribute('aria-disabled') === 'true') return;
+      const destination = new URL(anchor.href, window.location.href);
+      if (destination.origin !== window.location.origin) return;
+      const next = `${destination.pathname}${destination.search}${destination.hash}`;
+      const current = `${location.pathname}${location.search}${location.hash}`;
+      if (next === current || destination.pathname === location.pathname || typeof document.startViewTransition !== 'function') return;
+      event.preventDefault();
+      document.startViewTransition(() => navigate(next));
+    };
+    document.addEventListener('click', onInternalNavigation, true);
+    return () => document.removeEventListener('click', onInternalNavigation, true);
+  }, [location.pathname, location.search, location.hash, navigate]);
+
   // Route changes start at the top; in-page navigation lands on its section.
   useEffect(() => {
     setMenuOpen(false);
