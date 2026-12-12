@@ -229,3 +229,11 @@ test('light homepage hero feathers the photographic edge and bottom into the war
   assert.match(styles, /:root\[data-theme="light"\] \.homepage \.hero-artwork::after\s*\{[^}]*linear-gradient\(0deg,[\s\S]*transparent 23%/);
   assert.match(styles, /\.homepage \.hero-copy h1,[\s\S]*-webkit-text-fill-color: #302719 !important/);
 });
+
+
+test('light hero suppresses the stepped source backdrop and uses a clean studio gradient', async () => {
+  const styles = await read('../src/theme.css');
+  assert.match(styles, /transparent 42%,[\s\S]*rgb\(0 0 0 \/ 3%\) 49%[\s\S]*#000 76%/);
+  assert.match(styles, /:root\[data-theme="light"\] \.homepage \.hero-artwork::before\s*\{[^}]*display: none !important;[^}]*content: none !important/s);
+  assert.match(styles, /linear-gradient\(112deg, #f3e8d5 0%, #eee1cb 48%, #d8c7a8 72%, #8a7960 100%\)/);
+});
