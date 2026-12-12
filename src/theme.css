@@ -1954,3 +1954,80 @@ main > * { animation: none !important; }
     filter: none !important;
   }
 }
+
+
+/* Light hero: feather the photographic backdrop into the warm page instead
+   of exposing its hard, irregular dark edge on the lamp/text side. */
+:root[data-theme="light"] .homepage .hero-wrap {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f2e7d4 !important;
+}
+:root[data-theme="light"] .homepage .hero-artwork {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 100% at 82% 46%, #25221d 0%, #393126 50%, #b7a384 82%, #f2e7d4 100%);
+}
+:root[data-theme="light"] .homepage .hero-artwork img,
+:root[data-theme="light"] .homepage .hero-artwork img.is-ready {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 63% center;
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(90deg,
+    transparent 0%,
+    rgb(0 0 0 / 0%) 20%,
+    rgb(0 0 0 / 8%) 31%,
+    rgb(0 0 0 / 28%) 42%,
+    rgb(0 0 0 / 72%) 56%,
+    #000 70%);
+  mask-image: linear-gradient(90deg,
+    transparent 0%,
+    rgb(0 0 0 / 0%) 20%,
+    rgb(0 0 0 / 8%) 31%,
+    rgb(0 0 0 / 28%) 42%,
+    rgb(0 0 0 / 72%) 56%,
+    #000 70%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+:root[data-theme="light"] .homepage .hero-artwork::before {
+  display: none !important;
+  animation: none !important;
+}
+:root[data-theme="light"] .homepage .hero-artwork::after {
+  background:
+    linear-gradient(90deg,
+      #f2e7d4 0%,
+      rgb(242 231 212 / 99%) 22%,
+      rgb(242 231 212 / 91%) 34%,
+      rgb(242 231 212 / 62%) 46%,
+      rgb(242 231 212 / 18%) 60%,
+      transparent 73%),
+    linear-gradient(0deg,
+      #f2e7d4 0%,
+      rgb(242 231 212 / 68%) 5%,
+      transparent 23%);
+}
+:root[data-theme="light"] .homepage .hero-copy {
+  z-index: 4;
+  width: min(47%, 650px);
+}
+:root[data-theme="light"] .homepage .hero-copy h1,
+:root[data-theme="light"] .homepage .hero-copy h1 span,
+:root[data-theme="light"] .homepage .hero-copy h1 strong {
+  color: #302719 !important;
+  -webkit-text-fill-color: #302719 !important;
+  text-shadow: none !important;
+}
+:root[data-theme="light"] .homepage .hero-copy > p {
+  color: #554832 !important;
+  text-shadow: none !important;
+}
+:root[data-theme="light"] .homepage .hero-features {
+  z-index: 5;
+}
