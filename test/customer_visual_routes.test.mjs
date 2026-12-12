@@ -220,3 +220,12 @@ test('homepage atmosphere is one continuous scroll-aligned canvas and motion avo
   assert.match(styles, /::view-transition-new\(root\)/);
   assert.match(styles, /prefers-reduced-motion: reduce/);
 });
+
+
+test('light homepage hero feathers the photographic edge and bottom into the warm canvas', async () => {
+  const styles = await read('../src/theme.css');
+  assert.match(styles, /:root\[data-theme="light"\] \.homepage \.hero-artwork img\.is-ready/);
+  assert.match(styles, /mask-image: linear-gradient\(90deg,[\s\S]*rgb\(0 0 0 \/ 8%\)[\s\S]*rgb\(0 0 0 \/ 72%\)/);
+  assert.match(styles, /:root\[data-theme="light"\] \.homepage \.hero-artwork::after\s*\{[^}]*linear-gradient\(0deg,[\s\S]*transparent 23%/);
+  assert.match(styles, /\.homepage \.hero-copy h1,[\s\S]*-webkit-text-fill-color: #302719 !important/);
+});
