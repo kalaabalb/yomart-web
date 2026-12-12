@@ -2031,3 +2031,48 @@ main > * { animation: none !important; }
 :root[data-theme="light"] .homepage .hero-features {
   z-index: 5;
 }
+
+
+/* Remove the low-resolution stepped backdrop baked into the hero photograph.
+   Let a clean studio gradient own the left half and feather the photo in only
+   where the headphones become the focal point. */
+:root[data-theme="light"] .homepage .hero-wrap {
+  background: linear-gradient(112deg, #f3e8d5 0%, #eee1cb 48%, #d8c7a8 72%, #8a7960 100%) !important;
+}
+:root[data-theme="light"] .homepage .hero-artwork {
+  background:
+    radial-gradient(ellipse 62% 92% at 82% 46%, #25221e 0%, #373027 50%, #8b7960 78%, transparent 100%),
+    linear-gradient(112deg, #f3e8d5 0%, #eee1cb 54%, #cdbb9c 100%) !important;
+}
+:root[data-theme="light"] .homepage .hero-artwork img,
+:root[data-theme="light"] .homepage .hero-artwork img.is-ready {
+  object-position: 70% center !important;
+  -webkit-mask-image: linear-gradient(90deg,
+    transparent 0%,
+    transparent 42%,
+    rgb(0 0 0 / 3%) 49%,
+    rgb(0 0 0 / 18%) 56%,
+    rgb(0 0 0 / 58%) 65%,
+    #000 76%) !important;
+  mask-image: linear-gradient(90deg,
+    transparent 0%,
+    transparent 42%,
+    rgb(0 0 0 / 3%) 49%,
+    rgb(0 0 0 / 18%) 56%,
+    rgb(0 0 0 / 58%) 65%,
+    #000 76%) !important;
+}
+:root[data-theme="light"] .homepage .hero-artwork::before {
+  display: none !important;
+  content: none !important;
+}
+:root[data-theme="light"] .homepage .hero-artwork::after {
+  background:
+    linear-gradient(90deg,
+      #f3e8d5 0%,
+      rgb(243 232 213 / 98%) 35%,
+      rgb(243 232 213 / 88%) 47%,
+      rgb(243 232 213 / 48%) 57%,
+      transparent 72%),
+    linear-gradient(0deg, #f3e8d5 0%, rgb(243 232 213 / 52%) 5%, transparent 19%) !important;
+}
