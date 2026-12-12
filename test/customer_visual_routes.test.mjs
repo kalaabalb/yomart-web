@@ -237,3 +237,12 @@ test('light hero suppresses the stepped source backdrop and uses a clean studio 
   assert.match(styles, /:root\[data-theme="light"\] \.homepage \.hero-artwork::before\s*\{[^}]*display: none !important;[^}]*content: none !important/s);
   assert.match(styles, /linear-gradient\(112deg, #f3e8d5 0%, #eee1cb 48%, #d8c7a8 72%, #8a7960 100%\)/);
 });
+
+
+test('light mode shared atmosphere carries warm-to-shadow gradient across every route', async () => {
+  const styles = await read('../src/theme.css');
+  assert.match(styles, /:root\[data-theme="light"\] \.site-atmosphere\s*\{[\s\S]*linear-gradient\(90deg,[\s\S]*#f4ead9 0%[\s\S]*#554d42 100%/);
+  assert.match(styles, /:root\[data-theme="light"\] \.site-frame\s*\{[^}]*background: #f3eadb !important/s);
+  assert.match(styles, /:root\[data-theme="light"\] \.site-atmosphere-orbit-outer/);
+  assert.match(styles, /@media \(max-width: 720px\)\s*\{[\s\S]*:root\[data-theme="light"\] \.site-atmosphere/);
+});
