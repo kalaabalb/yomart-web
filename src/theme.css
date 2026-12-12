@@ -2076,3 +2076,54 @@ main > * { animation: none !important; }
       transparent 72%),
     linear-gradient(0deg, #f3e8d5 0%, rgb(243 232 213 / 52%) 5%, transparent 19%) !important;
 }
+
+
+/* Light mode keeps the same cinematic second-layer atmosphere on every route:
+   warm light remains on the lamp side and falls off into a deep, muted bronze
+   shadow on the far side. This is a shared backdrop, not a page-specific panel. */
+:root[data-theme="light"] .site-frame {
+  background: #f3eadb !important;
+}
+:root[data-theme="light"] .site-atmosphere {
+  background:
+    radial-gradient(ellipse 46% 54% at 76% 34%,
+      rgb(231 208 164 / 22%) 0%,
+      rgb(154 132 99 / 10%) 42%,
+      transparent 76%),
+    radial-gradient(ellipse 58% 72% at 98% 82%,
+      rgb(39 36 31 / 28%) 0%,
+      rgb(61 54 44 / 20%) 42%,
+      transparent 78%),
+    linear-gradient(90deg,
+      #f4ead9 0%,
+      #f0e4d0 34%,
+      #e1d2b8 51%,
+      #b7a789 67%,
+      #81745f 82%,
+      #554d42 100%);
+  opacity: 1;
+}
+:root[data-theme="light"] .site-atmosphere-orbit {
+  border-color: rgb(248 237 215 / 16%);
+  box-shadow: 0 0 76px rgb(45 39 31 / 9%), inset 0 0 52px rgb(255 239 207 / 7%);
+}
+:root[data-theme="light"] .site-atmosphere-orbit-outer { opacity: .26; }
+:root[data-theme="light"] .site-atmosphere-orbit-inner { opacity: .18; }
+:root[data-theme="light"] .site-atmosphere-sweep {
+  border-top-color: rgb(255 246 225 / 18%);
+  border-bottom-color: rgb(39 35 29 / 10%);
+  background: linear-gradient(90deg,
+    transparent,
+    rgb(255 244 220 / 7%) 28%,
+    rgb(255 240 207 / 13%) 52%,
+    rgb(39 35 29 / 8%) 82%,
+    transparent);
+  opacity: .48;
+}
+@media (max-width: 720px) {
+  :root[data-theme="light"] .site-atmosphere {
+    background:
+      radial-gradient(ellipse 90% 42% at 90% 42%, rgb(57 49 39 / 20%), transparent 78%),
+      linear-gradient(90deg, #f4ead9 0%, #e7d9c1 52%, #887a64 100%);
+  }
+}
