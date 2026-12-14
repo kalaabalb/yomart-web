@@ -15,7 +15,6 @@ export function SiteShell({ children }) {
   const [search, setSearch] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const [theme, setTheme] = useState(readThemePreference);
-  const [themeWave, setThemeWave] = useState(0);
   const categoryMenuRef = useRef(null);
   const categoryTriggerRef = useRef(null);
   const navigate = useNavigate();
@@ -113,6 +112,26 @@ export function SiteShell({ children }) {
   }
   const count = itemCount > 99 ? '99+' : itemCount;
 
+  function toggleLighting() {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const bulb = document.querySelector('.vintage-lamp .lamp-bulb-art');
+    const bounds = bulb?.getBoundingClientRect();
+    const x = bounds ? bounds.left + bounds.width / 2 : 56;
+    const y = bounds ? bounds.top + bounds.height / 2 : 178;
+    const root = document.documentElement;
+    root.style.setProperty('--theme-wave-x', x + 'px');
+    root.style.setProperty('--theme-wave-y', y + 'px');
+    const applyTheme = () => {
+      setTheme(next);
+      saveThemePreference(next);
+    };
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(applyTheme);
+    } else {
+      applyTheme();
+    }
+  }
+
   const isHome = location.pathname === '/';
   const isCatalog = location.pathname === '/products';
   const isShopIndex = isCatalog;
@@ -123,7 +142,7 @@ export function SiteShell({ children }) {
   const isAuth = location.pathname === '/login' || location.pathname === '/register';
   const atmosphereTone = isHome ? 'home' : isCatalog ? 'catalog' : isCollections ? 'collections' : isAuth ? 'auth' : isSupport ? 'support' : 'store';
   return <div className={`site-frame${isHome ? ' home-site-frame' : ''}${isCatalog ? ' catalog-site-frame' : ''}${isShopIndex ? ' shop-index-site-frame' : ''}${isCollections ? ' collections-site-frame' : ''}${isSupport ? ' support-site-frame' : ''}${isAuth ? ' auth-site-frame' : ''}`}>
-    <VintageLampSwitch theme={theme} onToggle={() => { const next = theme === 'dark' ? 'light' : 'dark'; setTheme(next); setThemeWave((wave) => wave + 1); saveThemePreference(next); }} />
+    <VintageLampSwitch theme={theme} onToggle={toggleLighting} />
     <div className={`site-atmosphere tone-${atmosphereTone}`} aria-hidden="true">
       <span className="site-atmosphere-orbit site-atmosphere-orbit-outer" />
       <span className="site-atmosphere-orbit site-atmosphere-orbit-inner" />
