@@ -81,3 +81,25 @@ test('homepage hero and atmosphere enter as coordinated living layers', async ()
   assert.match(scene, /yomart-hero-object-breathe 11s/);
   assert.match(scene, /prefers-reduced-motion: reduce/);
 });
+
+
+test('theme changes reveal radially from the actual lamp bulb', async () => {
+  const shell = await readFile(new URL('../src/components/SiteShell.jsx', import.meta.url), 'utf8');
+  const styles = await readFile(new URL('../src/theme.css', import.meta.url), 'utf8');
+  assert.match(shell, /getBoundingClientRect\(\)/);
+  assert.match(shell, /document\.startViewTransition\(applyTheme\)/);
+  assert.doesNotMatch(shell, /lamp-theme-wave/);
+  const reveal = styles.slice(styles.lastIndexOf('/* Reveal the new theme as a true circular wave'));
+  assert.match(reveal, /circle\(0 at var\(--theme-wave-x\) var\(--theme-wave-y\)\)/);
+  assert.match(reveal, /circle\(220vmax at var\(--theme-wave-x\) var\(--theme-wave-y\)\)/);
+  assert.match(reveal, /1850ms/);
+});
+
+test('secondary Glasswave scene moves in independent slow layers', async () => {
+  const styles = await readFile(new URL('../src/theme.css', import.meta.url), 'utf8');
+  const scene = styles.slice(styles.lastIndexOf('/* Give the secondary Glasswave artwork'));
+  assert.match(scene, /yomart-atmosphere-breathe 48s/);
+  assert.match(scene, /yomart-glass-ribbon-one 37s/);
+  assert.match(scene, /yomart-glass-ribbon-two 53s/);
+  assert.match(scene, /prefers-reduced-motion: reduce/);
+});
