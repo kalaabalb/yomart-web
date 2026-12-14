@@ -2080,3 +2080,60 @@ html, body,
   .homepage .hero-artwork img.is-ready,
   .lamp-theme-wave { animation: none !important; }
 }
+
+
+/* Reveal the new theme as a true circular wave from the physical lamp bulb.
+   The browser snapshots the entire rendered page, avoiding box-by-box header,
+   footer and card transitions. */
+:root { --theme-wave-x: 56px; --theme-wave-y: 178px; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: none !important; z-index: 0; }
+  ::view-transition-new(root) {
+    z-index: 1;
+    animation: yomart-lamp-light-travel 1850ms cubic-bezier(.18,.72,.18,1) both !important;
+  }
+  @keyframes yomart-lamp-light-travel {
+    from { clip-path: circle(0 at var(--theme-wave-x) var(--theme-wave-y)); }
+    to { clip-path: circle(220vmax at var(--theme-wave-x) var(--theme-wave-y)); }
+  }
+}
+
+/* Give the secondary Glasswave artwork independent, extremely slow movement:
+   the background breathes while the two glass ribbons drift at different rates. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-atmosphere {
+    background-size: 106% 106%;
+    animation: yomart-atmosphere-breathe 48s ease-in-out infinite alternate !important;
+    will-change: background-position;
+  }
+  @keyframes yomart-atmosphere-breathe {
+    from { background-position: 47% 52%; }
+    to { background-position: 54% 46%; }
+  }
+  .site-atmosphere-glass-ribbon-one {
+    display: block !important;
+    animation: yomart-glass-ribbon-one 37s cubic-bezier(.42,0,.58,1) infinite alternate;
+    will-change: transform, opacity;
+  }
+  .site-atmosphere-glass-ribbon-two {
+    display: block !important;
+    animation: yomart-glass-ribbon-two 53s cubic-bezier(.42,0,.58,1) infinite alternate;
+    will-change: transform, opacity;
+  }
+  @keyframes yomart-glass-ribbon-one {
+    from { transform: translate3d(-1.1%, -1.2%, 0) rotate(-23deg) scale(1); opacity: .68; }
+    to { transform: translate3d(1.8%, 1.4%, 0) rotate(-20deg) scale(1.035); opacity: 1; }
+  }
+  @keyframes yomart-glass-ribbon-two {
+    from { transform: translate3d(1.2%, 1.1%, 0) rotate(-23deg) scale(1.015); opacity: .48; }
+    to { transform: translate3d(-1.6%, -1.3%, 0) rotate(-26deg) scale(.985); opacity: .82; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-atmosphere,
+  .site-atmosphere-glass-ribbon-one,
+  .site-atmosphere-glass-ribbon-two {
+    animation: none !important;
+    will-change: auto;
+  }
+}
