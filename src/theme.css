@@ -1989,3 +1989,94 @@ main > * { animation: none !important; }
 /* Light mode keeps the same cinematic second-layer atmosphere on every route:
    warm light remains on the lamp side and falls off into a deep, muted bronze
    shadow on the far side. This is a shared backdrop, not a page-specific panel. */
+
+
+/* Living scene entrance: the approved hero assets remain unchanged, but are
+   revealed as coordinated layers instead of appearing as one finished bitmap. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-atmosphere {
+    animation: yomart-atmosphere-drift 42s ease-in-out infinite alternate;
+    transform-origin: 50% 45%;
+  }
+  @keyframes yomart-atmosphere-drift {
+    from { background-position: 50% 50%; }
+    to { background-position: 53% 47%; }
+  }
+  .homepage .hero-copy {
+    animation: yomart-hero-copy-arrive 1050ms cubic-bezier(.2,.72,.2,1) 90ms both;
+  }
+  .homepage .hero-features {
+    animation: yomart-hero-features-arrive 1100ms cubic-bezier(.2,.72,.2,1) 520ms both;
+  }
+  .homepage .hero-artwork img.is-ready {
+    animation:
+      yomart-hero-object-arrive 1450ms cubic-bezier(.16,.84,.24,1) both,
+      yomart-hero-object-breathe 11s ease-in-out 1450ms infinite alternate !important;
+    transform-origin: 70% 55%;
+    will-change: opacity, clip-path, translate;
+  }
+  @keyframes yomart-hero-copy-arrive {
+    from { opacity: 0; translate: 0 18px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes yomart-hero-features-arrive {
+    from { opacity: 0; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes yomart-hero-object-arrive {
+    from { opacity: 0; clip-path: inset(8% 0 0 13%); translate: 2.2% 1.4%; }
+    to { opacity: 1; clip-path: inset(0); translate: 0 0; }
+  }
+  @keyframes yomart-hero-object-breathe {
+    from { translate: 0 0; }
+    to { translate: 0 -8px; }
+  }
+}
+
+/* Lamp lighting travels as a soft, transparent illumination field. It never
+   paints an opaque disc over the page; the actual theme surfaces transition
+   underneath it, so nearby details feel reached before distant details. */
+.lamp-theme-wave {
+  z-index: 41;
+  background: radial-gradient(circle at 78px 154px,
+    rgb(255 239 195 / 30%) 0%,
+    rgb(255 226 165 / 19%) 16%,
+    rgb(255 220 148 / 9%) 34%,
+    rgb(255 220 148 / 3%) 54%,
+    transparent 72%) !important;
+  mix-blend-mode: screen;
+  clip-path: circle(0 at 78px 154px);
+  animation: lamp-theme-wave-spread 1900ms cubic-bezier(.16,.72,.18,1) both !important;
+}
+.lamp-theme-wave[data-theme="dark"] {
+  background: radial-gradient(circle at 78px 154px,
+    rgb(4 6 11 / 42%) 0%,
+    rgb(4 6 11 / 25%) 18%,
+    rgb(4 6 11 / 12%) 38%,
+    rgb(4 6 11 / 4%) 58%,
+    transparent 74%) !important;
+  mix-blend-mode: multiply;
+}
+@keyframes lamp-theme-wave-spread {
+  0% { clip-path: circle(0 at 78px 154px); opacity: .95; }
+  100% { clip-path: circle(180vmax at 78px 154px); opacity: .82; }
+}
+
+/* Let material and typography respond over a longer, eased lighting change. */
+html, body,
+.site-frame, .site-header, .site-footer, .homepage-footer,
+.cart-line, .cart-summary, .checkout-card, .order-card, .account-card,
+.confirmation-card, .state-panel, .catalog-controls, .catalog-mobile-category,
+.brand-mark, .collection-editorial-card, .catalog-category-list,
+.payment-method, .payment-method-details, .cart-empty, .quantity-control,
+.order-payment-snapshot {
+  transition-duration: 1900ms !important;
+  transition-timing-function: cubic-bezier(.2,.68,.18,1) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-atmosphere { animation: none !important; }
+  .homepage .hero-copy,
+  .homepage .hero-features,
+  .homepage .hero-artwork img.is-ready,
+  .lamp-theme-wave { animation: none !important; }
+}
