@@ -61,3 +61,23 @@ test('Shop route wrapper stays transparent so the shared atmosphere is not cover
   assert.match(styles, /:root\[data-theme="dark"\] \.catalog-page\s*\{\s*background: transparent !important;/);
   assert.doesNotMatch(styles, /:root\[data-theme="light"\] \.catalog-page\s*\{\s*background: linear-gradient/);
 });
+
+
+test('lamp lighting is a transparent expanding field rather than an opaque screen cover', async () => {
+  const styles = await readFile(new URL('../src/theme.css', import.meta.url), 'utf8');
+  const wave = styles.slice(styles.lastIndexOf('/* Lamp lighting travels as a soft'));
+  assert.match(wave, /radial-gradient\(circle at 78px 154px/);
+  assert.match(wave, /clip-path: circle\(180vmax at 78px 154px\)/);
+  assert.match(wave, /animation: lamp-theme-wave-spread 1900ms/);
+  assert.doesNotMatch(wave, /background: #f2e6d2/);
+  assert.match(wave, /mix-blend-mode: screen/);
+});
+
+test('homepage hero and atmosphere enter as coordinated living layers', async () => {
+  const styles = await readFile(new URL('../src/theme.css', import.meta.url), 'utf8');
+  const scene = styles.slice(styles.lastIndexOf('/* Living scene entrance'));
+  assert.match(scene, /yomart-atmosphere-drift 42s/);
+  assert.match(scene, /yomart-hero-object-arrive 1450ms/);
+  assert.match(scene, /yomart-hero-object-breathe 11s/);
+  assert.match(scene, /prefers-reduced-motion: reduce/);
+});
