@@ -163,10 +163,7 @@ body { background: #08090a; }
   --shadow-popover: 0 18px 50px rgb(52 42 26 / 22%);
 }
 :root[data-theme="light"], :root[data-theme="light"] body { color-scheme: light; color: #2c2822; background: #f4ecdf; }
-:root[data-theme="light"] .site-frame { color: #2c2822; background: linear-gradient(145deg, #f8f1e7, #efe4d2 68%, #f4ecdf); }
-:root[data-theme="light"] .site-atmosphere { background: radial-gradient(ellipse at 72% 45%, rgb(219 186 119 / 22%), transparent 42%), radial-gradient(ellipse at 14% 78%, rgb(190 166 123 / 16%), transparent 38%), linear-gradient(132deg, transparent 0 48%, rgb(150 123 76 / 8%) 48.1%, transparent 50.2%); }
-:root[data-theme="light"] .site-atmosphere-orbit { border-color: rgb(133 105 58 / 22%); box-shadow: 0 0 68px rgb(181 146 85 / 10%), inset 0 0 50px rgb(181 146 85 / 5%); }
-:root[data-theme="light"] .site-atmosphere-sweep { border-color: rgb(134 107 65 / 20%); background: linear-gradient(90deg, transparent, rgb(194 163 106 / 9%) 25%, rgb(214 186 133 / 20%) 50%, rgb(194 163 106 / 8%) 73%, transparent); }
+:root[data-theme="light"] .site-frame { color: #2c2822; }
 :root[data-theme="light"] .site-header, :root[data-theme="light"] .site-header.is-scrolled { border-color: #d8cbb6; color: #302a21; background: rgb(250 245 236 / 94%); box-shadow: 0 8px 24px rgb(81 62 31 / 9%); }
 :root[data-theme="light"] .wordmark, :root[data-theme="light"] .main-nav a, :root[data-theme="light"] .nav-logout, :root[data-theme="light"] .account-link { color: #3a3124; }
 :root[data-theme="light"] .wordmark img { filter: sepia(.25) saturate(.8); }
@@ -184,11 +181,6 @@ body { background: #08090a; }
 :root[data-theme="light"] .menu-toggle, :root[data-theme="light"] .account-link { border-color: #d2c2a7; color: #443a2b; background: #fffaf2; }
 :root[data-theme="light"] .main-nav a.active, :root[data-theme="light"] .main-nav .nav-dropdown-trigger.active { box-shadow: 0 -1px #e9ddc9; }
 :root[data-theme="light"] .homepage { color: #382f22; background: transparent; }
-:root[data-theme="light"] .homepage .hero-wrap { background: linear-gradient(112deg, #f4ead8 0%, #ead9bc 44%, #67543a 79%, #211d18 100%); }
-:root[data-theme="light"] .homepage .hero-artwork { background: radial-gradient(60% 100% at 78% 52%, #5a4a35 0%, #352c21 55%, #d8c4a2 100%); }
-:root[data-theme="light"] .homepage .hero-artwork img.is-ready { opacity: .94; mask-image: linear-gradient(90deg, transparent 2%, rgb(0 0 0 / 14%) 27%, #000 49%); }
-:root[data-theme="light"] .homepage .hero-artwork::before { background: linear-gradient(108deg, transparent 35%, rgb(255 236 191 / 18%) 49%, rgb(255 228 167 / 27%) 51%, transparent 62%); }
-:root[data-theme="light"] .homepage .hero-artwork::after { background: linear-gradient(90deg, #f4ead8 0%, rgb(244 234 216 / 93%) 25%, rgb(244 234 216 / 48%) 44%, transparent 67%); }
 :root[data-theme="light"] .homepage .hero-copy h1 { color: #302719; }
 :root[data-theme="light"] .homepage .hero-copy > p { color: #594a34; }
 :root[data-theme="light"] .homepage .hero-shop-button { color: #fffaf1; border: 1px solid #6f5933; background: #5c4828; box-shadow: 0 10px 24px rgb(76 55 24 / 18%); }
@@ -242,7 +234,7 @@ body { background: #08090a; }
 :root[data-theme="light"] .checkout-fields input, :root[data-theme="light"] .account-form input { border-color: #cbbc9f; color: #302a21; background: #fffdf8; }
 :root[data-theme="light"] .payment-method.selected { border-color: #987b4e; background: #f2e7d4; }
 :root[data-theme="light"] .order-card-icon, :root[data-theme="light"] .account-icon { color: #665234; background: #eee1ca; }
-:root[data-theme="light"] .auth-site-frame { color: #302a21; background: linear-gradient(145deg, #f7efe2, #ecdfca 58%, #f4ecdf); }
+:root[data-theme="light"] .auth-site-frame { color: #302a21; }
 :root[data-theme="light"] .account-page.auth-page { color: #332b20; border-color: #d5c4a4; background: linear-gradient(135deg, #f6eddf, #e9dcc6); box-shadow: 0 28px 72px rgb(86 64 31 / 14%); }
 :root[data-theme="light"] .auth-page .auth-side-brand, :root[data-theme="light"] .auth-page .auth-side-help { color: #f3f0e9; background: radial-gradient(90% 85% at 90% 15%, rgb(201 165 103 / 19%), transparent 68%), linear-gradient(145deg, #202124, #111315 58%, #0b0d0f); }
 :root[data-theme="light"] .auth-page .auth-side-brand::before { background: linear-gradient(135deg, transparent 43%, rgb(211 177 117 / 12%) 44%, transparent 69%); }
@@ -282,7 +274,7 @@ body { background: #08090a; }
 :root[data-theme="light"] .buy-bar { border-color: #d9c9ae; background: rgb(250 245 235 / 95%); }
 
 /* Route-specific editorial panels retain their layout, but follow the selected warm lighting. */
-:root[data-theme="light"] .site-frame:has(.product-detail) { color: #302a21; background: radial-gradient(105% 90% at 105% 100%, rgb(196 165 112 / 22%), transparent 48%), radial-gradient(95% 90% at -8% 105%, rgb(198 174 134 / 18%), transparent 52%), linear-gradient(145deg, #f7efe2, #eadcc5 68%, #f4ecdf); }
+:root[data-theme="light"] .site-frame:has(.product-detail) { color: #302a21; }
 :root[data-theme="light"] .product-detail .detail-layout { border-color: #d6c6aa; color: #332d24; background: linear-gradient(135deg, #fffaf2 0%, #f4ead9 58%, #eadcc5 100%); box-shadow: 0 24px 70px rgb(81 62 31 / 16%); }
 :root[data-theme="light"] .product-detail .detail-breadcrumb, :root[data-theme="light"] .product-detail .detail-breadcrumb a { color: #65543a; }
 :root[data-theme="light"] .product-detail .detail-kicker, :root[data-theme="light"] .product-detail .detail-overview p, :root[data-theme="light"] .product-detail .detail-tabs button { color: #665b49; }
@@ -299,7 +291,6 @@ body { background: #08090a; }
 :root[data-theme="light"] .product-retailer-section .state-panel strong, :root[data-theme="light"] .product-retailer-section .state-panel p { color: #514735; }
 :root[data-theme="light"] .catalog-page, :root[data-theme="light"] .products-page, :root[data-theme="light"] .cart-page, :root[data-theme="light"] .account-page, :root[data-theme="light"] .orders-page, :root[data-theme="light"] .checkout-page, :root[data-theme="light"] .order-confirmation-page { color: #302a21; }
 :root[data-theme="light"] .catalog-page .page-intro, :root[data-theme="light"] .products-page .page-intro, :root[data-theme="light"] .support-page .page-intro { color: #514735; }
-:root[data-theme="light"] .support-site-frame { background: linear-gradient(145deg, #f8f1e7, #efe4d2 68%, #f4ecdf); }
 :root[data-theme="light"] .support-page .state-panel, :root[data-theme="light"] .collections-page .state-panel { border-color: #d6c6aa; color: #514735; background: #fffaf2; }
 :root[data-theme="light"] .support-page .state-panel strong, :root[data-theme="light"] .support-page .state-panel p, :root[data-theme="light"] .collections-page .state-panel strong, :root[data-theme="light"] .collections-page .state-panel p { color: #514735; }
 :root[data-theme="light"] .support-page .state-error, :root[data-theme="light"] .collections-page .state-error { border-color: #d8aaa1; color: #792f27; background: #fae9e3; }
@@ -364,6 +355,27 @@ body { background: #08090a; }
     linear-gradient(135deg, transparent 0 42%, var(--atmosphere-ribbon-a) 42.08%, transparent 43.3% 61%, var(--atmosphere-ribbon-a) 61.1%, transparent 62.3%),
     var(--atmosphere-base);
   isolation: isolate;
+}
+:root[data-theme="light"] .site-atmosphere {
+  background-image: url('/yomart-champagne-glasswave.webp');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 1;
+  filter: none;
+}
+:root[data-theme="light"] .site-atmosphere::before,
+:root[data-theme="light"] .site-atmosphere::after,
+:root[data-theme="light"] .site-atmosphere-orbit,
+:root[data-theme="light"] .site-atmosphere-sweep {
+  display: none;
+}
+:root[data-theme="light"] .homepage .hero-wrap,
+:root[data-theme="light"] .homepage .hero-artwork {
+  background: transparent !important;
+}
+:root[data-theme="light"] .homepage .hero-artwork::after {
+  background: linear-gradient(90deg, rgb(255 250 240 / 10%), transparent 68%) !important;
 }
 .site-atmosphere::before,
 .site-atmosphere::after {
@@ -623,13 +635,6 @@ body { background: #08090a; }
   .homepage-footer { grid-template-columns: 1fr; gap: 18px; padding: 22px 18px 14px; }
   .homepage-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 700px) {
-  :root[data-theme="light"] .homepage .hero-artwork::after {
-    background:
-      linear-gradient(180deg, #f4ead8 0%, rgb(244 234 216 / 86%) 11%, transparent 42%),
-      linear-gradient(90deg, #f4ead8 0%, rgb(244 234 216 / 88%) 20%, rgb(244 234 216 / 36%) 49%, transparent 76%);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .site-atmosphere::before,
   .site-atmosphere::after { animation: none !important; transform: none !important; }
@@ -656,7 +661,7 @@ body { background: #08090a; }
 :root[data-theme="light"] .site-footer, :root[data-theme="light"] .homepage-footer { border-color: #cdbc9c; color: #382f21; background: linear-gradient(180deg, #eee2ce, #e6d8c1); }
 
 /* Warm light styling for the full Shop surface; product photos retain their original colors. */
-:root[data-theme="light"] .catalog-page { color: #302a21; background: linear-gradient(180deg, #f7f0e5 0%, #f1e7d6 45%, #f4ecdf 100%); }
+:root[data-theme="light"] .catalog-page { color: #302a21; }
 :root[data-theme="light"] .catalog-hero { border-color: #d4c3a4; background: radial-gradient(65% 120% at 78% 44%, rgb(190 157 104 / 24%), transparent 76%), linear-gradient(110deg, #f7efe2 0%, #eee1cb 62%, #e5d5bb 100%); }
 :root[data-theme="light"] .catalog-hero-copy { text-shadow: 0 1px rgb(255 250 242 / 34%); }
 :root[data-theme="light"] .catalog-breadcrumb { color: #62543f; }
@@ -1095,13 +1100,6 @@ body { background: #08090a; }
 }
 
 /* Shared layered-glass atmosphere. The vector artwork sits behind every route, not only Home. */
-.site-atmosphere {
-  background-image: url('/yomart-glass-atmosphere.svg'), radial-gradient(ellipse at 72% 45%, rgb(219 186 119 / 18%), transparent 42%), radial-gradient(ellipse at 14% 78%, rgb(190 166 123 / 12%), transparent 38%);
-  background-size: cover, auto, auto;
-  background-position: center, center, center;
-  background-repeat: no-repeat;
-  opacity: .92;
-}
 .site-atmosphere-glass-ribbon {
   position: absolute;
   display: block;
@@ -1127,10 +1125,6 @@ body { background: #08090a; }
   border-color: rgb(221 211 193 / 10%);
   background: linear-gradient(105deg, transparent 4%, rgb(255 255 255 / 3%) 28%, rgb(188 164 124 / 8%) 49%, rgb(255 255 255 / 4%) 72%, transparent 96%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 30px 100px rgb(255 255 255 / 3%);
-}
-:root[data-theme="light"] .site-atmosphere {
-  opacity: .95;
-  filter: sepia(.12) saturate(.94);
 }
 :root[data-theme="dark"] .site-atmosphere { opacity: .82; }
 
@@ -1346,17 +1340,6 @@ body { background: #08090a; }
 }
 
 /* One consistent glass atmosphere across every route and both themes. */
-.site-atmosphere {
-  background-image:
-    url('/yomart-glass-atmosphere.svg'),
-    radial-gradient(ellipse at 72% 45%, rgb(219 186 119 / 18%), transparent 42%),
-    radial-gradient(ellipse at 14% 78%, rgb(190 166 123 / 12%), transparent 38%) !important;
-  background-size: cover, auto, auto !important;
-  background-position: center, center, center !important;
-  background-repeat: no-repeat !important;
-  opacity: .9 !important;
-  filter: none;
-}
 .site-atmosphere.tone-home .site-atmosphere-orbit-outer,
 .site-atmosphere.tone-catalog .site-atmosphere-orbit-outer,
 .site-atmosphere.tone-collections .site-atmosphere-orbit-outer,
@@ -1379,14 +1362,6 @@ body { background: #08090a; }
   right: -16vw;
   transform: rotate(-24deg);
   opacity: .27;
-}
-:root[data-theme="light"] .site-atmosphere {
-  background-image:
-    url('/yomart-glass-atmosphere.svg'),
-    radial-gradient(ellipse at 72% 45%, rgb(219 186 119 / 22%), transparent 42%),
-    radial-gradient(ellipse at 14% 78%, rgb(190 166 123 / 16%), transparent 38%) !important;
-  opacity: .95 !important;
-  filter: sepia(.12) saturate(.94);
 }
 :root[data-theme="dark"] .site-atmosphere { opacity: .9 !important; }
 
@@ -1426,16 +1401,6 @@ body { background: #08090a; }
 
 /* December visual correction: keep the shared glass layer visible instead of
    replacing it with opaque route panels. */
-:root[data-theme="light"] .site-atmosphere {
-  background-image:
-    url('/yomart-glass-atmosphere.svg'),
-    radial-gradient(ellipse at 76% 36%, rgb(205 166 101 / 30%), transparent 48%),
-    radial-gradient(ellipse at 16% 78%, rgb(188 153 96 / 22%), transparent 42%),
-    linear-gradient(132deg, transparent 34%, rgb(160 127 76 / 9%) 48%, transparent 62%) !important;
-  background-size: cover, auto, auto, auto !important;
-  opacity: 1 !important;
-  filter: sepia(.08) saturate(1.18) contrast(1.08) !important;
-}
 :root[data-theme="dark"] .site-atmosphere {
   background-image:
     url('/yomart-glass-atmosphere.svg'),
@@ -1446,19 +1411,6 @@ body { background: #08090a; }
 
 /* Homepage hero: headphone artwork floats above the atmosphere; the hero itself
    no longer paints a solid slab over the shared background. */
-.homepage .hero-wrap,
-:root[data-theme="light"] .homepage .hero-wrap {
-  background: transparent !important;
-}
-.homepage .hero-artwork,
-:root[data-theme="light"] .homepage .hero-artwork {
-  background:
-    radial-gradient(ellipse at 78% 52%, rgb(19 22 28 / 35%), transparent 58%),
-    linear-gradient(112deg, transparent 28%, rgb(9 11 15 / 12%) 58%, transparent 100%) !important;
-}
-:root[data-theme="light"] .homepage .hero-artwork::after {
-  background: linear-gradient(90deg, rgb(244 236 223 / 12%) 0%, transparent 58%) !important;
-}
 :root[data-theme="light"] .homepage .hero-artwork img.is-ready {
   opacity: 1 !important;
   mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 34%) 18%, #000 42%) !important;
@@ -1823,7 +1775,7 @@ body { background: #08090a; }
 /* Unified motion + one continuous homepage canvas.
    The hero artwork stays anchored to its own section; the ambient artwork scrolls
    with the full page so the two layers cannot drift apart. */
-.home-site-frame .site-atmosphere {
+:root[data-theme="dark"] .home-site-frame .site-atmosphere {
   position: absolute;
   inset: 0;
   transform: none !important;
@@ -1860,18 +1812,9 @@ body { background: #08090a; }
   opacity: 1 !important;
   will-change: auto;
 }
-:root[data-theme="light"] .homepage .hero-wrap {
-  background: transparent !important;
-}
-:root[data-theme="light"] .homepage .hero-artwork {
-  background: radial-gradient(70% 110% at 78% 50%, #51432f 0%, #30271d 58%, #e8dcc8 100%);
-}
 :root[data-theme="light"] .homepage .hero-artwork img.is-ready {
   opacity: 1;
   mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 18%) 23%, #000 48%);
-}
-:root[data-theme="light"] .homepage .hero-artwork::after {
-  background: linear-gradient(90deg, #f4ead8 0%, rgb(244 234 216 / 96%) 24%, rgb(244 234 216 / 66%) 42%, transparent 66%);
 }
 :root[data-theme="light"] .homepage .hero-copy h1,
 :root[data-theme="light"] .homepage .hero-copy h1 span,
@@ -1962,12 +1905,9 @@ main > * { animation: none !important; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #f2e7d4 !important;
 }
 :root[data-theme="light"] .homepage .hero-artwork {
   inset: 0;
-  background:
-    radial-gradient(ellipse 68% 100% at 82% 46%, #25221d 0%, #393126 50%, #b7a384 82%, #f2e7d4 100%);
 }
 :root[data-theme="light"] .homepage .hero-artwork img,
 :root[data-theme="light"] .homepage .hero-artwork img.is-ready {
@@ -1999,20 +1939,6 @@ main > * { animation: none !important; }
   display: none !important;
   animation: none !important;
 }
-:root[data-theme="light"] .homepage .hero-artwork::after {
-  background:
-    linear-gradient(90deg,
-      #f2e7d4 0%,
-      rgb(242 231 212 / 99%) 22%,
-      rgb(242 231 212 / 91%) 34%,
-      rgb(242 231 212 / 62%) 46%,
-      rgb(242 231 212 / 18%) 60%,
-      transparent 73%),
-    linear-gradient(0deg,
-      #f2e7d4 0%,
-      rgb(242 231 212 / 68%) 5%,
-      transparent 23%);
-}
 :root[data-theme="light"] .homepage .hero-copy {
   z-index: 4;
   width: min(47%, 650px);
@@ -2036,14 +1962,6 @@ main > * { animation: none !important; }
 /* Remove the low-resolution stepped backdrop baked into the hero photograph.
    Let a clean studio gradient own the left half and feather the photo in only
    where the headphones become the focal point. */
-:root[data-theme="light"] .homepage .hero-wrap {
-  background: linear-gradient(112deg, #f3e8d5 0%, #eee1cb 48%, #d8c7a8 72%, #8a7960 100%) !important;
-}
-:root[data-theme="light"] .homepage .hero-artwork {
-  background:
-    radial-gradient(ellipse 62% 92% at 82% 46%, #25221e 0%, #373027 50%, #8b7960 78%, transparent 100%),
-    linear-gradient(112deg, #f3e8d5 0%, #eee1cb 54%, #cdbb9c 100%) !important;
-}
 :root[data-theme="light"] .homepage .hero-artwork img,
 :root[data-theme="light"] .homepage .hero-artwork img.is-ready {
   object-position: 70% center !important;
@@ -2066,64 +1984,8 @@ main > * { animation: none !important; }
   display: none !important;
   content: none !important;
 }
-:root[data-theme="light"] .homepage .hero-artwork::after {
-  background:
-    linear-gradient(90deg,
-      #f3e8d5 0%,
-      rgb(243 232 213 / 98%) 35%,
-      rgb(243 232 213 / 88%) 47%,
-      rgb(243 232 213 / 48%) 57%,
-      transparent 72%),
-    linear-gradient(0deg, #f3e8d5 0%, rgb(243 232 213 / 52%) 5%, transparent 19%) !important;
-}
 
 
 /* Light mode keeps the same cinematic second-layer atmosphere on every route:
    warm light remains on the lamp side and falls off into a deep, muted bronze
    shadow on the far side. This is a shared backdrop, not a page-specific panel. */
-:root[data-theme="light"] .site-frame {
-  background: #f3eadb !important;
-}
-:root[data-theme="light"] .site-atmosphere {
-  background:
-    radial-gradient(ellipse 46% 54% at 76% 34%,
-      rgb(231 208 164 / 22%) 0%,
-      rgb(154 132 99 / 10%) 42%,
-      transparent 76%),
-    radial-gradient(ellipse 58% 72% at 98% 82%,
-      rgb(39 36 31 / 28%) 0%,
-      rgb(61 54 44 / 20%) 42%,
-      transparent 78%),
-    linear-gradient(90deg,
-      #f4ead9 0%,
-      #f0e4d0 34%,
-      #e1d2b8 51%,
-      #b7a789 67%,
-      #81745f 82%,
-      #554d42 100%);
-  opacity: 1;
-}
-:root[data-theme="light"] .site-atmosphere-orbit {
-  border-color: rgb(248 237 215 / 16%);
-  box-shadow: 0 0 76px rgb(45 39 31 / 9%), inset 0 0 52px rgb(255 239 207 / 7%);
-}
-:root[data-theme="light"] .site-atmosphere-orbit-outer { opacity: .26; }
-:root[data-theme="light"] .site-atmosphere-orbit-inner { opacity: .18; }
-:root[data-theme="light"] .site-atmosphere-sweep {
-  border-top-color: rgb(255 246 225 / 18%);
-  border-bottom-color: rgb(39 35 29 / 10%);
-  background: linear-gradient(90deg,
-    transparent,
-    rgb(255 244 220 / 7%) 28%,
-    rgb(255 240 207 / 13%) 52%,
-    rgb(39 35 29 / 8%) 82%,
-    transparent);
-  opacity: .48;
-}
-@media (max-width: 720px) {
-  :root[data-theme="light"] .site-atmosphere {
-    background:
-      radial-gradient(ellipse 90% 42% at 90% 42%, rgb(57 49 39 / 20%), transparent 78%),
-      linear-gradient(90deg, #f4ead9 0%, #e7d9c1 52%, #887a64 100%);
-  }
-}

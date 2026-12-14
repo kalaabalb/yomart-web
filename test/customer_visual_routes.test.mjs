@@ -173,7 +173,8 @@ test('lamp lighting transition is a translucent backdrop effect, atmosphere is s
   assert.match(styles, /\.lamp-theme-wave\s*\{[^}]*z-index: 0 !important/);
   assert.match(styles, /\.lamp-theme-wave\s*\{[^}]*pointer-events: none !important/);
   assert.match(styles, /\.lamp-theme-wave\s*\{[\s\S]*?mix-blend-mode: soft-light/);
-  assert.match(styles, /:root\[data-theme="light"\] \.site-atmosphere\s*\{[\s\S]*?url\('\/yomart-glass-atmosphere\.svg'\)/);
+  assert.match(styles, /:root\[data-theme="light"\] \.site-atmosphere\s*\{[^}]*url\('\/yomart-champagne-glasswave\.webp'\)[^}]*background-size: cover/);
+  assert.doesNotMatch(styles, /:root\[data-theme="light"\] \.site-atmosphere\s*\{[^}]*yomart-glass-atmosphere\.svg/);
   assert.match(styles, /:root\[data-theme="dark"\] \.site-atmosphere \{ opacity: \.9 !important; \}/);
   assert.match(styles, /\.site-atmosphere\.tone-home \.site-atmosphere-orbit-outer,[\s\S]*?\.site-atmosphere\.tone-store \.site-atmosphere-orbit-outer/);
   assert.match(styles, /\.homepage-footer\s*\{[\s\S]*?padding: 26px[\s\S]*?!important/);
@@ -210,9 +211,9 @@ test('Shop category query changes use route transitions where supported and keep
 });
 
 
-test('homepage atmosphere is one continuous scroll-aligned canvas and motion avoids stacked transforms', async () => {
+test('homepage atmosphere preserves its dark scroll canvas and motion avoids stacked transforms', async () => {
   const styles = await read('../src/theme.css');
-  assert.match(styles, /\.home-site-frame \.site-atmosphere\s*\{[^}]*position: absolute;[^}]*transform: none !important/s);
+  assert.match(styles, /:root\[data-theme="dark"\] \.home-site-frame \.site-atmosphere\s*\{[^}]*position: absolute;[^}]*transform: none !important/s);
   assert.match(styles, /\.homepage \.hero-artwork img,\s*\.homepage \.hero-artwork img\.is-ready\s*\{[^}]*animation: none !important;[^}]*transform: none !important/s);
   assert.match(styles, /\.homepage \.hero-copy,\s*\.homepage \.hero-features\s*\{[^}]*transform: none !important;[^}]*opacity: 1 !important/s);
   assert.match(styles, /\.js-reveal \[data-reveal\]\s*\{[^}]*translate: 0 16px;[^}]*filter: none !important/s);
@@ -222,27 +223,38 @@ test('homepage atmosphere is one continuous scroll-aligned canvas and motion avo
 });
 
 
-test('light homepage hero feathers the photographic edge and bottom into the warm canvas', async () => {
+test('light homepage headphone artwork feathers into the shared champagne atmosphere', async () => {
   const styles = await read('../src/theme.css');
   assert.match(styles, /:root\[data-theme="light"\] \.homepage \.hero-artwork img\.is-ready/);
-  assert.match(styles, /mask-image: linear-gradient\(90deg,[\s\S]*rgb\(0 0 0 \/ 8%\)[\s\S]*rgb\(0 0 0 \/ 72%\)/);
-  assert.match(styles, /:root\[data-theme="light"\] \.homepage \.hero-artwork::after\s*\{[^}]*linear-gradient\(0deg,[\s\S]*transparent 23%/);
+  assert.match(styles, /mask-image: linear-gradient\(90deg,[\s\S]*rgb\(0 0 0 \/ 3%\)[\s\S]*rgb\(0 0 0 \/ 58%\)[\s\S]*#000 76%/);
+  assert.match(styles, /:root\[data-theme="light"\] \.homepage \.hero-wrap,[\s\S]*?background: transparent !important/);
+  assert.match(styles, /:root\[data-theme="light"\] \.homepage \.hero-artwork::after\s*\{[^}]*rgb\(255 250 240 \/ 10%\)/);
   assert.match(styles, /\.homepage \.hero-copy h1,[\s\S]*-webkit-text-fill-color: #302719 !important/);
 });
 
 
-test('light hero suppresses the stepped source backdrop and uses a clean studio gradient', async () => {
+test('light hero does not paint an opaque background over the supplied shared artwork', async () => {
   const styles = await read('../src/theme.css');
   assert.match(styles, /transparent 42%,[\s\S]*rgb\(0 0 0 \/ 3%\) 49%[\s\S]*#000 76%/);
   assert.match(styles, /:root\[data-theme="light"\] \.homepage \.hero-artwork::before\s*\{[^}]*display: none !important;[^}]*content: none !important/s);
-  assert.match(styles, /linear-gradient\(112deg, #f3e8d5 0%, #eee1cb 48%, #d8c7a8 72%, #8a7960 100%\)/);
+  assert.doesNotMatch(styles, /:root\[data-theme="light"\] \.homepage \.hero-(?:wrap|artwork)\s*\{[^}]*background:\s*linear-gradient/);
 });
 
 
-test('light mode shared atmosphere carries warm-to-shadow gradient across every route', async () => {
+test('light mode uses one exact champagne image across route canvases without duplicate gradients', async () => {
   const styles = await read('../src/theme.css');
-  assert.match(styles, /:root\[data-theme="light"\] \.site-atmosphere\s*\{[\s\S]*linear-gradient\(90deg,[\s\S]*#f4ead9 0%[\s\S]*#554d42 100%/);
-  assert.match(styles, /:root\[data-theme="light"\] \.site-frame\s*\{[^}]*background: #f3eadb !important/s);
-  assert.match(styles, /:root\[data-theme="light"\] \.site-atmosphere-orbit-outer/);
-  assert.match(styles, /@media \(max-width: 720px\)\s*\{[\s\S]*:root\[data-theme="light"\] \.site-atmosphere/);
+  const lightAtmosphereRules = [...styles.matchAll(/:root\[data-theme="light"\] \.site-atmosphere\s*\{([^}]*)\}/g)];
+  assert.equal(lightAtmosphereRules.length, 1);
+  assert.match(lightAtmosphereRules[0][1], /url\('\/yomart-champagne-glasswave\.webp'\)/);
+  assert.match(lightAtmosphereRules[0][1], /background-size: cover/);
+  assert.match(styles, /:root\[data-theme="light"\] \.site-atmosphere::before,[\s\S]*?\.site-atmosphere-sweep\s*\{[^}]*display: none/);
+  assert.doesNotMatch(styles, /:root\[data-theme="light"\] \.site-frame\s*\{[^}]*background: #f3eadb/);
+  assert.match(styles, /\.catalog-page,\s*:root\[data-theme="light"\] \.catalog-page,[\s\S]*?background: transparent !important/);
+});
+
+test('approved champagne atmosphere asset is a lossless WebP at the source dimensions', async () => {
+  const artwork = await readFile(new URL('../public/yomart-champagne-glasswave.webp', import.meta.url));
+  assert.equal(artwork.subarray(0, 4).toString('ascii'), 'RIFF');
+  assert.equal(artwork.subarray(8, 12).toString('ascii'), 'WEBP');
+  assert.ok(artwork.length > 500_000, 'the full-resolution approved artwork should be retained');
 });

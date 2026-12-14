@@ -24,7 +24,7 @@ test('homepage hero uses monochrome illustrative artwork and preserves real shop
   assert.doesNotMatch(shell, /preview-catalog-notice|Preview catalogue.*Prices and availability/);
   assert.doesNotMatch(shell, /catalog-topline|SHOP SMARTER\. LIVE BETTER\./);
   assert.match(themeStyles, /@media \(min-width: 901px\)[\s\S]*?:root\[data-theme="dark"\] \.site-header \.main-nav,[\s\S]*?\.site-header \.main-nav \{ background: transparent; \}/);
-  assert.match(themeStyles, /@media \(max-width: 700px\)[\s\S]*?:root\[data-theme="light"\] \.homepage \.hero-artwork::after/);
+  assert.match(themeStyles, /:root\[data-theme="light"\] \.homepage \.hero-artwork::after\s*\{[^}]*rgb\(255 250 240 \/ 10%\)/);
   assert.doesNotMatch(styles, /\.announcement\s*\{|\.preview-catalog-notice\s*\{/);
   assert.match(styles, /html \{[^}]*overscroll-behavior-y: none/);
   assert.match(styles, /body \{[^}]*overscroll-behavior-y: none/);
