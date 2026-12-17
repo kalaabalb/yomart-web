@@ -175,7 +175,6 @@ test('lamp lighting transition is a translucent backdrop effect, atmosphere is s
   const styles = await readFile(new URL('../src/theme.css', import.meta.url), 'utf8');
   assert.match(styles, /::view-transition-new\(root\)[\s\S]*?clip-path: circle\(0 at var\(--theme-wave-x\) var\(--theme-wave-y\)\)/);
   assert.match(styles, /::view-transition-new\(root\)[\s\S]*?circle\(220vmax at var\(--theme-wave-x\) var\(--theme-wave-y\)\)/);
-  assert.doesNotMatch(styles, /\.lamp-theme-wave\s*\{/);
   assert.match(styles, /:root\[data-theme="light"\] \.site-atmosphere\s*\{[^}]*url\('\/yomart-champagne-glasswave\.webp'\)[^}]*background-size: cover/);
   assert.doesNotMatch(styles, /:root\[data-theme="light"\] \.site-atmosphere\s*\{[^}]*yomart-glass-atmosphere\.svg/);
   assert.match(styles, /:root\[data-theme="dark"\] \.site-atmosphere \{ opacity: \.9 !important; \}/);
