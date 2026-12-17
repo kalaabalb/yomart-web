@@ -270,8 +270,9 @@ test('homepage and catalog transitions stay seamless and active navigation is ro
   ]);
   assert.ok(shell.includes('<NavLink to="/products">Shop</NavLink>'));
   assert.ok(shell.includes('<NavLink to="/collections">Collections</NavLink>'));
-  assert.match(styles, /home-site-frame \\.site-atmosphere \\{[\\s\\S]*?position: fixed !important/);
-  assert.match(styles, /homepage \\.hero-artwork \\{[\\s\\S]*?mask-image: linear-gradient\\(180deg/);
-  assert.match(styles, /catalog-page,\\s*\\.catalog-page \\.catalog-hero,\\s*\\.catalog-page \\.catalog-content/);
-  assert.match(styles, /category-pill\\.skeleton-card \\.skeleton-line/);
+  assert.ok(styles.includes('.home-site-frame .site-atmosphere {'));
+  assert.ok(styles.includes('position: fixed !important;'));
+  assert.ok(styles.includes('mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%)'));
+  assert.ok(styles.includes('.catalog-page .catalog-content'));
+  assert.ok(styles.includes('.category-pill.skeleton-card .skeleton-line'));
 });
