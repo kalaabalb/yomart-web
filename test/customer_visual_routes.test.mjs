@@ -261,3 +261,17 @@ test('approved champagne atmosphere asset is a lossless WebP at the source dimen
   assert.equal(artwork.subarray(8, 12).toString('ascii'), 'WEBP');
   assert.ok(artwork.length > 500_000, 'the full-resolution approved artwork should be retained');
 });
+
+
+test('homepage and catalog transitions stay seamless and active navigation is route-consistent', async () => {
+  const [shell, styles] = await Promise.all([
+    read('../src/components/SiteShell.jsx'),
+    read('../src/theme.css'),
+  ]);
+  assert.match(shell, /<NavLink to="\\/products">Shop<\\/NavLink>/);
+  assert.match(shell, /<NavLink to="\\/collections">Collections<\\/NavLink>/);
+  assert.match(styles, /home-site-frame \\.site-atmosphere \\{[\\s\\S]*?position: fixed !important/);
+  assert.match(styles, /homepage \\.hero-artwork \\{[\\s\\S]*?mask-image: linear-gradient\\(180deg/);
+  assert.match(styles, /catalog-page,\\s*\\.catalog-page \\.catalog-hero,\\s*\\.catalog-page \\.catalog-content/);
+  assert.match(styles, /category-pill\\.skeleton-card \\.skeleton-line/);
+});
