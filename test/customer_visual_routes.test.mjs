@@ -159,9 +159,12 @@ test('storefront product cards lift on hover, Shop photography is full-bleed, an
   assert.match(theme, /\.catalog-page,\s*:root\[data-theme="light"\] \.catalog-page,\s*:root\[data-theme="dark"\] \.catalog-page\s*\{\s*background: transparent !important;/);
   assert.match(theme, /:root\[data-theme="dark"\] \.catalog-page \.catalog-controls \{[\s\S]*?background: transparent/);
   assert.match(theme, /url\('\/yomart-glass-atmosphere\.svg'\)/);
-  assert.match(theme, /@keyframes lamp-theme-wave-spread/);
+  assert.match(shell, /document\.querySelector\('\.vintage-lamp \.lamp-bulb-art'\)/);
+  assert.match(shell, /document\.startViewTransition\(applyTheme\)/);
+  assert.doesNotMatch(shell, /themeWave|lamp-theme-wave/);
+  assert.match(theme, /::view-transition-new\(root\)[\s\S]*?clip-path: circle\(0 at var\(--theme-wave-x\) var\(--theme-wave-y\)\)/);
+  assert.match(theme, /circle\(220vmax at var\(--theme-wave-x\) var\(--theme-wave-y\)\)/);
   assert.match(shell, /key=\{location\.pathname\}/);
-  assert.match(shell, /className="lamp-theme-wave"/);
   assert.match(styles, /@keyframes yomart-route-enter/);
   assert.doesNotMatch(home, /getPosters\(|homepage-poster-rail/);
   assert.match(atmosphere, /linearGradient id="glassA"/);
@@ -170,9 +173,9 @@ test('storefront product cards lift on hover, Shop photography is full-bleed, an
 
 test('lamp lighting transition is a translucent backdrop effect, atmosphere is shared across themes and routes, and footer spacing is compact', async () => {
   const styles = await readFile(new URL('../src/theme.css', import.meta.url), 'utf8');
-  assert.match(styles, /\.lamp-theme-wave\s*\{[^}]*z-index: 0 !important/);
-  assert.match(styles, /\.lamp-theme-wave\s*\{[^}]*pointer-events: none !important/);
-  assert.match(styles, /\.lamp-theme-wave\s*\{[\s\S]*?mix-blend-mode: soft-light/);
+  assert.match(styles, /::view-transition-new\(root\)[\s\S]*?clip-path: circle\(0 at var\(--theme-wave-x\) var\(--theme-wave-y\)\)/);
+  assert.match(styles, /::view-transition-new\(root\)[\s\S]*?circle\(220vmax at var\(--theme-wave-x\) var\(--theme-wave-y\)\)/);
+  assert.doesNotMatch(styles, /\.lamp-theme-wave\s*\{/);
   assert.match(styles, /:root\[data-theme="light"\] \.site-atmosphere\s*\{[^}]*url\('\/yomart-champagne-glasswave\.webp'\)[^}]*background-size: cover/);
   assert.doesNotMatch(styles, /:root\[data-theme="light"\] \.site-atmosphere\s*\{[^}]*yomart-glass-atmosphere\.svg/);
   assert.match(styles, /:root\[data-theme="dark"\] \.site-atmosphere \{ opacity: \.9 !important; \}/);
