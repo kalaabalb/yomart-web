@@ -155,7 +155,7 @@ export function SiteShell({ children }) {
       <Link className="wordmark" to="/" aria-label="YoMart home"><img src="/yomart_gold_mark.png" alt="" /><span>YoMart</span></Link>
       <nav id="main-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
         <NavLink to="/" end>Home</NavLink>
-        <Link className={isShop ? 'active' : undefined} aria-current={isShop ? 'page' : undefined} to="/products">Shop</Link>
+        <NavLink to="/products">Shop</NavLink>
         <div className={`nav-dropdown${categoriesOpen ? ' is-open' : ''}`} ref={categoryMenuRef} onPointerEnter={() => setCategoriesOpen(true)} onPointerLeave={() => {
           if (!categoryMenuRef.current?.contains(document.activeElement)) setCategoriesOpen(false);
         }}>
@@ -171,7 +171,7 @@ export function SiteShell({ children }) {
           </div>
         </div>
         <NavLink to="/support">Contact</NavLink>
-        <Link className={isCollections ? 'active' : undefined} aria-current={isCollections ? 'page' : undefined} to="/collections">Collections</Link>
+        <NavLink to="/collections">Collections</NavLink>
         {user && <NavLink to="/orders">Orders</NavLink>}
         {user && <NavLink to="/account">Account</NavLink>}
         {!user && <NavLink className={isHome ? 'home-nav-auth-link' : undefined} to="/login">Login</NavLink>}
