@@ -150,7 +150,7 @@ export function SiteShell({ children }) {
       <span className="site-atmosphere-glass-ribbon site-atmosphere-glass-ribbon-one" />
       <span className="site-atmosphere-glass-ribbon site-atmosphere-glass-ribbon-two" />
     </div>
-    {themeWave > 0 && <span key={themeWave} className="lamp-theme-wave" data-theme={theme} aria-hidden="true" />}
+
     <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
       <Link className="wordmark" to="/" aria-label="YoMart home"><img src="/yomart_gold_mark.png" alt="" /><span>YoMart</span></Link>
       <nav id="main-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
