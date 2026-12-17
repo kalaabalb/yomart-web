@@ -2318,3 +2318,50 @@ html, body,
     animation: yomart-lamp-light-travel 1850ms cubic-bezier(.18,.72,.18,1) both !important;
   }
 }
+
+
+/* 2026-12-18 refinement: keep the Glasswave atmosphere continuous beyond
+   the homepage hero and blend editorial artwork into the shared canvas. */
+.home-site-frame .site-atmosphere {
+  position: fixed !important;
+  inset: -22vh -4vw !important;
+  transform: translate3d(0, var(--ambient-scroll-shift, 0px), 0) !important;
+  background-attachment: fixed !important;
+}
+.home-site-frame .homepage .hero-artwork {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+}
+.catalog-page,
+.catalog-page .catalog-hero,
+.catalog-page .catalog-content {
+  background: transparent !important;
+}
+.catalog-page .catalog-hero {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+.catalog-page .catalog-hero-artwork {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%) !important;
+  mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%) !important;
+}
+:root[data-theme="light"] .skeleton,
+:root[data-theme="light"] .skeleton-card .product-photo,
+:root[data-theme="light"] .category-pill.skeleton-card .category-orb {
+  background-color: #e7dcc9 !important;
+}
+:root[data-theme="light"] .skeleton::after {
+  background: linear-gradient(105deg, transparent 24%, rgb(255 255 255 / 68%) 48%, transparent 72%) !important;
+}
+:root[data-theme="dark"] .skeleton,
+:root[data-theme="dark"] .skeleton-card .product-photo,
+:root[data-theme="dark"] .category-pill.skeleton-card .category-orb {
+  background-color: #292b30 !important;
+}
+:root[data-theme="dark"] .skeleton::after {
+  background: linear-gradient(105deg, transparent 24%, rgb(255 255 255 / 11%) 48%, transparent 72%) !important;
+}
+.category-pill.skeleton-card .skeleton-line,
+.product-card.skeleton-card .skeleton-line {
+  background-color: color-mix(in srgb, var(--color-gold-600) 22%, var(--color-surface-muted)) !important;
+}
