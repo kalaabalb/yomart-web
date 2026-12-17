@@ -2402,3 +2402,78 @@ html, body,
     height: 38% !important;
   }
 }
+
+
+/* 2026-12-18: make the approved Glasswave second hero clearly visible and alive.
+   Keep the source artwork crisp; animate its camera position and the glass light
+   separately so the scene moves even while the visitor is idle. */
+.home-site-frame .site-atmosphere {
+  z-index: 0 !important;
+  position: fixed !important;
+  inset: -9vh -7vw !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: translate3d(0, var(--ambient-scroll-shift, 0px), 0) !important;
+  background-repeat: no-repeat !important;
+  background-size: 118% 118% !important;
+  background-position: 48% 52% !important;
+  will-change: background-position, background-size, transform;
+  pointer-events: none !important;
+}
+:root[data-theme="light"] .home-site-frame .site-atmosphere {
+  background-image: url('/yomart-champagne-glasswave.webp') !important;
+}
+:root[data-theme="dark"] .home-site-frame .site-atmosphere {
+  opacity: 1 !important;
+  background-size: 118% 118% !important;
+  background-position: 48% 52% !important;
+}
+.home-site-frame .site-atmosphere-glass-ribbon {
+  filter: none !important;
+  mix-blend-mode: screen;
+  pointer-events: none !important;
+}
+.home-site-frame .site-atmosphere-glass-ribbon-one {
+  border-color: rgb(255 246 222 / 32%) !important;
+  background: linear-gradient(112deg, transparent 7%, rgb(255 245 219 / 5%) 28%, rgb(255 224 166 / 22%) 50%, rgb(255 255 255 / 12%) 64%, transparent 91%) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%), 0 24px 90px rgb(255 222 165 / 12%) !important;
+}
+.home-site-frame .site-atmosphere-glass-ribbon-two {
+  border-color: rgb(255 244 216 / 24%) !important;
+  background: linear-gradient(105deg, transparent 4%, rgb(255 255 255 / 5%) 25%, rgb(255 211 143 / 19%) 49%, rgb(255 255 255 / 9%) 70%, transparent 96%) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%), 0 30px 100px rgb(255 222 165 / 10%) !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-site-frame .site-atmosphere {
+    animation: yomart-glasswave-camera 31s cubic-bezier(.42,0,.58,1) infinite alternate !important;
+  }
+  .home-site-frame .site-atmosphere-glass-ribbon-one {
+    animation: yomart-glasswave-ribbon-front 23s cubic-bezier(.42,0,.58,1) infinite alternate !important;
+  }
+  .home-site-frame .site-atmosphere-glass-ribbon-two {
+    animation: yomart-glasswave-ribbon-back 37s cubic-bezier(.42,0,.58,1) infinite alternate !important;
+  }
+  @keyframes yomart-glasswave-camera {
+    0% { background-position: 43% 48%; background-size: 116% 116%; }
+    50% { background-position: 52% 53%; background-size: 121% 121%; }
+    100% { background-position: 58% 46%; background-size: 117% 117%; }
+  }
+  @keyframes yomart-glasswave-ribbon-front {
+    0% { transform: translate3d(-3.2%, -2.4%, 0) rotate(-25deg) scale(1); opacity: .48; }
+    50% { transform: translate3d(1.8%, 1.6%, 0) rotate(-19deg) scale(1.055); opacity: 1; }
+    100% { transform: translate3d(4.2%, -1.4%, 0) rotate(-22deg) scale(1.025); opacity: .72; }
+  }
+  @keyframes yomart-glasswave-ribbon-back {
+    0% { transform: translate3d(3.5%, 2.5%, 0) rotate(-27deg) scale(1.02); opacity: .32; }
+    50% { transform: translate3d(-2.4%, -1.6%, 0) rotate(-21deg) scale(.98); opacity: .86; }
+    100% { transform: translate3d(-4.5%, 2%, 0) rotate(-25deg) scale(1.045); opacity: .54; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-site-frame .site-atmosphere,
+  .home-site-frame .site-atmosphere-glass-ribbon-one,
+  .home-site-frame .site-atmosphere-glass-ribbon-two {
+    animation: none !important;
+    will-change: auto !important;
+  }
+}
