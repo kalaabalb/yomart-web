@@ -2365,3 +2365,40 @@ html, body,
 .product-card.skeleton-card .skeleton-line {
   background-color: color-mix(in srgb, var(--color-gold-600) 22%, var(--color-surface-muted)) !important;
 }
+
+
+/* Keep the pendant clear of the page eyebrow and breadcrumb while retaining
+   an easy-to-reach pull target. */
+.vintage-lamp {
+  top: 78px !important;
+  left: 12px !important;
+  right: auto !important;
+  width: 42px !important;
+  height: 110px !important;
+}
+.lamp-pull {
+  top: 55% !important;
+  left: 30% !important;
+  width: 40% !important;
+  height: 34% !important;
+  min-width: 26px !important;
+  min-height: 38px !important;
+}
+.vintage-lamp.is-pulled .lamp-cord-art,
+.vintage-lamp.is-pulled .lamp-handle-art {
+  transform: translateY(25px) !important;
+}
+@media (max-width: 900px) {
+  .vintage-lamp {
+    top: 74px !important;
+    left: 6px !important;
+    width: 32px !important;
+    height: 84px !important;
+  }
+  .lamp-pull {
+    top: 54% !important;
+    left: 22% !important;
+    width: 56% !important;
+    height: 38% !important;
+  }
+}
