@@ -2404,32 +2404,28 @@ html, body,
 }
 
 
-/* 2026-12-18: make the approved Glasswave second hero clearly visible and alive.
-   Keep the source artwork crisp; animate its camera position and the glass light
-   separately so the scene moves even while the visitor is idle. */
+/* Responsive Glasswave framing: fit the entire approved composition to the
+   viewport instead of zooming/cropping it as browser dimensions change. */
 .home-site-frame .site-atmosphere {
   z-index: 0 !important;
   position: fixed !important;
-  inset: -9vh -7vw !important;
+  inset: 0 !important;
   opacity: 1 !important;
   filter: none !important;
   transform: translate3d(0, var(--ambient-scroll-shift, 0px), 0) !important;
   background-repeat: no-repeat !important;
-  background-size: 108% auto;
-  background-position: 50% 74%;
-  will-change: background-position, background-size, transform;
+  background-size: 100% 100% !important;
+  background-position: 50% 50% !important;
+  will-change: background-position, transform;
   pointer-events: none !important;
 }
 :root[data-theme="light"] .home-site-frame .site-atmosphere {
   background-image: url('/yomart-champagne-glasswave.webp') !important;
-  /* Frame the lower glass arcs and dark bronze sweep, not the empty beige
-     middle of the source artwork. */
-  background-position: 50% 74%;
 }
 :root[data-theme="dark"] .home-site-frame .site-atmosphere {
   opacity: 1 !important;
-  background-size: 108% auto;
-  background-position: 50% 74%;
+  background-size: 100% 100% !important;
+  background-position: 50% 50% !important;
 }
 .home-site-frame .site-atmosphere-glass-ribbon {
   filter: none !important;
@@ -2446,9 +2442,9 @@ html, body,
   background: linear-gradient(105deg, transparent 4%, rgb(255 255 255 / 5%) 25%, rgb(255 211 143 / 19%) 49%, rgb(255 255 255 / 9%) 70%, transparent 96%) !important;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%), 0 30px 100px rgb(255 222 165 / 10%) !important;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-motion: no-preference) {
   .home-site-frame .site-atmosphere {
-    animation: yomart-glasswave-camera 31s cubic-bezier(.42,0,.58,1) infinite alternate !important;
+    animation: yomart-glasswave-pan 52s ease-in-out infinite alternate !important;
   }
   .home-site-frame .site-atmosphere-glass-ribbon-one {
     animation: yomart-glasswave-ribbon-front 23s cubic-bezier(.42,0,.58,1) infinite alternate !important;
@@ -2456,10 +2452,10 @@ html, body,
   .home-site-frame .site-atmosphere-glass-ribbon-two {
     animation: yomart-glasswave-ribbon-back 37s cubic-bezier(.42,0,.58,1) infinite alternate !important;
   }
-  @keyframes yomart-glasswave-camera {
-    0% { background-position: 46% 68%; background-size: 106% auto; }
-    50% { background-position: 54% 78%; background-size: 112% auto; }
-    100% { background-position: 49% 72%; background-size: 108% auto; }
+  @keyframes yomart-glasswave-pan {
+    0% { background-position: 49% 48%; }
+    50% { background-position: 51% 52%; }
+    100% { background-position: 50% 49%; }
   }
   @keyframes yomart-glasswave-ribbon-front {
     0% { transform: translate3d(-3.2%, -2.4%, 0) rotate(-25deg) scale(1); opacity: .48; }
