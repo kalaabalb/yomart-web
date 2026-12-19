@@ -2415,18 +2415,21 @@ html, body,
   filter: none !important;
   transform: translate3d(0, var(--ambient-scroll-shift, 0px), 0) !important;
   background-repeat: no-repeat !important;
-  background-size: 118% 118%;
-  background-position: 48% 52%;
+  background-size: 108% auto;
+  background-position: 50% 74%;
   will-change: background-position, background-size, transform;
   pointer-events: none !important;
 }
 :root[data-theme="light"] .home-site-frame .site-atmosphere {
   background-image: url('/yomart-champagne-glasswave.webp') !important;
+  /* Frame the lower glass arcs and dark bronze sweep, not the empty beige
+     middle of the source artwork. */
+  background-position: 50% 74%;
 }
 :root[data-theme="dark"] .home-site-frame .site-atmosphere {
   opacity: 1 !important;
-  background-size: 118% 118%;
-  background-position: 48% 52%;
+  background-size: 108% auto;
+  background-position: 50% 74%;
 }
 .home-site-frame .site-atmosphere-glass-ribbon {
   filter: none !important;
@@ -2454,9 +2457,9 @@ html, body,
     animation: yomart-glasswave-ribbon-back 37s cubic-bezier(.42,0,.58,1) infinite alternate !important;
   }
   @keyframes yomart-glasswave-camera {
-    0% { background-position: 43% 48%; background-size: 116% 116%; }
-    50% { background-position: 52% 53%; background-size: 121% 121%; }
-    100% { background-position: 58% 46%; background-size: 117% 117%; }
+    0% { background-position: 46% 68%; background-size: 106% auto; }
+    50% { background-position: 54% 78%; background-size: 112% auto; }
+    100% { background-position: 49% 72%; background-size: 108% auto; }
   }
   @keyframes yomart-glasswave-ribbon-front {
     0% { transform: translate3d(-3.2%, -2.4%, 0) rotate(-25deg) scale(1); opacity: .48; }
