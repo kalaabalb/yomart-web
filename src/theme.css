@@ -2442,7 +2442,7 @@ html, body,
   background: linear-gradient(105deg, transparent 4%, rgb(255 255 255 / 5%) 25%, rgb(255 211 143 / 19%) 49%, rgb(255 255 255 / 9%) 70%, transparent 96%) !important;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%), 0 30px 100px rgb(255 222 165 / 10%) !important;
 }
-@media (prefers-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .home-site-frame .site-atmosphere {
     animation: yomart-glasswave-pan 52s ease-in-out infinite alternate !important;
   }
